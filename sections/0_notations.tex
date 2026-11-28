@@ -1,0 +1,253 @@
+\section{Notation and Conventions}
+\label{sec:notation}
+
+This section fixes, once and for all, the notation used for every
+classical-mechanics / multibody expression in this document. Every rule
+below is implemented as a \LaTeX{} macro in \texttt{commands.tex}; the
+table at the end of the section cross-references each rule to its macro.
+No convention is ever changed silently later in the text --- if a
+derivation needs a different convention locally, it will be stated
+explicitly.
+
+\subsection{Frames and bases}
+Reference frames are denoted by upright italic capital letters
+$I, A, B, \dots$, with corresponding origins $\origin{I}, \origin{A},
+\origin{B}, \dots$. Each frame carries its own right-handed orthonormal
+basis,
+\begin{equation}
+  \big(\ihat{I}, \jhat{I}, \khat{I}\big), \qquad
+  \big(\ihat{A}, \jhat{A}, \khat{A}\big), \qquad
+  \big(\ihat{B}, \jhat{B}, \khat{B}\big),
+  \label{eq:notation-bases}
+\end{equation}
+where the subscript on a basis vector identifies the frame to which it
+belongs.
+
+\subsection{Vectors and frame of expression}
+The frame in which a vector's components are expressed is written as a
+\emph{right superscript}:
+\[
+  \vect{r}^{I}, \qquad \vect{v}^{B}, \qquad \vect{\omega}^{I}.
+\]
+For example,
+\[
+  \vect{a}^{I} = a_x^{I}\,\ihat{I} + a_y^{I}\,\jhat{I} + a_z^{I}\,\khat{I}.
+\]
+The superscript indicates \emph{only} the coordinate basis in which the
+vector is represented --- it does not change the underlying
+physical/geometric vector. A vector $\vect a$ expressed in two different
+frames, $\vect a^{I}$ and $\vect a^{B}$, is the same arrow in space, just
+written with different components.
+
+\subsection{Positions}
+Both points defining a position vector are always identified. The
+notation
+\[
+  \pos{P}{Q}{I}
+\]
+denotes the position of point $P$ relative to point $Q$, expressed in
+frame $I$:
+\begin{equation}
+  \vect{r}_{P/Q} = \vect{r}_P - \vect{r}_Q .
+  \label{eq:notation-position-def}
+\end{equation}
+The reference point is never omitted when it matters, which is
+essentially always in a multibody configuration.
+
+\subsection{Velocities and accelerations}
+The same point-to-point convention is used for velocity,
+\begin{equation}
+  \vel{P}{Q}{I} = \fder{\vect{r}_{P/Q}}{I},
+  \label{eq:notation-velocity-def}
+\end{equation}
+and acceleration,
+\begin{equation}
+  \acc{P}{Q}{I} = \fder{\vect{v}_{P/Q}}{I}.
+  \label{eq:notation-accel-def}
+\end{equation}
+Velocity is thus always associated with \emph{two} points whenever
+relative motion is being described. Writing simply ``$\vect{v}^{B}$''
+is avoided whenever more than one body or reference point is in play.
+
+For absolute velocity, i.e.\ velocity relative to the inertial origin
+$\origin{I}$, the shorthand
+\begin{equation}
+  \avel{P}{I} \;\equiv\; \vel{P}{\origin{I}}{I}
+  \label{eq:notation-absvel-def}
+\end{equation}
+is used (and analogously $\aacc{P}{I} \equiv \acc{P}{\origin{I}}{I}$,
+$\apos{P}{I} \equiv \pos{P}{\origin{I}}{I}$).
+
+\subsection{Angular velocity and angular acceleration}
+The angular velocity of frame/body $A$ relative to frame/body $B$,
+expressed in frame $I$, is written
+\[
+  \angvel{A}{B}{I},
+\]
+and analogously for angular acceleration,
+\begin{equation}
+  \angacc{A}{B}{I} = \fder{\vect{\omega}_{A/B}}{I}.
+  \label{eq:notation-angacc-def}
+\end{equation}
+The ordering of the subscript is always significant:
+\begin{equation}
+  \vect{\omega}_{A/B} = -\,\vect{\omega}_{B/A}.
+  \label{eq:notation-angvel-antisym}
+\end{equation}
+Angular velocities compose according to
+\begin{equation}
+  \vect{\omega}_{A/C} = \vect{\omega}_{A/B} + \vect{\omega}_{B/C}.
+  \label{eq:notation-angvel-compose}
+\end{equation}
+
+\subsection{Direction-cosine (rotation) matrices}
+The direction-cosine matrix that converts vector components from frame
+$B$ to frame $A$ is written with slash notation,
+\[
+  \dcm{A}{B},
+\]
+so that
+\begin{equation}
+  \vect{v}^{A} = \dcm{A}{B}\,\vect{v}^{B}.
+  \label{eq:notation-dcm-def}
+\end{equation}
+Consequently,
+\begin{equation}
+  \dcm{A}{A} = \eye, \qquad
+  \big(\dcm{A}{B}\big)^{-1} = \dcm{B}{A} = \big(\dcm{A}{B}\big)^{\!\mathsf T},
+  \label{eq:notation-dcm-properties}
+\end{equation}
+and rotations compose as
+\begin{equation}
+  \dcm{A}{C} = \dcm{A}{B}\,\dcm{B}{C}.
+  \label{eq:notation-dcm-compose}
+\end{equation}
+The frame \emph{after} the slash is always the input frame; the frame
+\emph{before} the slash is always the output frame. This ordering is
+never silently reversed or transposed later in the document.
+
+\subsection{Time derivatives and rotating frames}
+Whenever the frame with respect to which a derivative is taken must be
+identified, it is written as a superscript on the whole derivative
+operator:
+\[
+  \fder{\vect{a}}{I}, \qquad \fder{\vect{a}}{B}.
+\]
+For a frame $B$ rotating relative to $I$, the transport theorem relates
+the two:
+\begin{equation}
+  \fder{\vect{a}}{I} = \fder{\vect{a}}{B} + \vect{\omega}_{B/I} \cross \vect{a}.
+  \label{eq:notation-transport}
+\end{equation}
+Scalar quantities that carry no frame dependence of their own (e.g.\
+generalized coordinates) are differentiated with plain overdot notation,
+$\sdot{q}$, $\sddot{q}$, without a frame label.
+
+\subsection{Rigid-body relative kinematics}
+For two points $P, Q$ fixed on the same rigid body $B$,
+\begin{equation}
+  \avel{P}{I} = \avel{Q}{I} + \vect{\omega}_{B/I}\cross \pos{P}{Q}{I},
+  \label{eq:notation-rigidbody-vel}
+\end{equation}
+\begin{equation}
+  \aacc{P}{I} = \aacc{Q}{I}
+    + \vect{\alpha}_{B/I}\cross \pos{P}{Q}{I}
+    + \vect{\omega}_{B/I}\cross\big(\vect{\omega}_{B/I}\cross \pos{P}{Q}{I}\big).
+  \label{eq:notation-rigidbody-accel}
+\end{equation}
+Point references are retained in every term, even where this makes an
+expression longer than a coordinate-free shorthand would.
+
+\subsection{Cross-product (skew-symmetric) matrix}
+For a vector $\vect a$ with components $(a_x, a_y, a_z)$ in some frame,
+\begin{equation}
+  \crossmat{\vect a} =
+  \begin{bmatrix}
+    0 & -a_z & a_y \\
+    a_z & 0 & -a_x \\
+    -a_y & a_x & 0
+  \end{bmatrix},
+  \qquad\text{such that}\qquad
+  \crossmat{\vect a}\,\vect b = \vect a \cross \vect b.
+  \label{eq:notation-crossmat}
+\end{equation}
+
+\subsection{Forces, moments, angular momentum, inertia}
+The same point/frame logic is extended to the dynamics quantities used
+later in the document:
+\[
+  \force{P}{I}, \qquad
+  \moment{B}{P}{I}, \qquad
+  \angmom{B}{P}{I}, \qquad
+  \inertia{B}{I},
+\]
+denoting, respectively: the resultant external force acting at/on
+reference $P$, expressed in frame $I$; the resultant moment of the
+forces on body $B$ about point $P$, expressed in frame $I$; the angular
+momentum of body $B$ about point $P$, expressed in frame $I$; and the
+inertia tensor of body $B$, expressed in frame $I$. Note that $\eye$
+(the identity matrix, Eq.~\eqref{eq:notation-dcm-properties}) and the
+inertia-tensor symbol $\tens I$ are deliberately kept typographically
+distinct so the two are never confused.
+
+\subsection{General rule}
+Every quantity written in this document makes the following five things
+unambiguous:
+\begin{enumerate}
+  \item What physical quantity it represents.
+  \item Which point(s) or body(ies) it refers to.
+  \item Which frame(s) are involved in its definition.
+  \item Which frame its \emph{components} are expressed in.
+  \item For a derivative, which frame the derivative is taken with
+        respect to.
+\end{enumerate}
+The general pattern is
+\[
+  \text{quantity}_{\text{ reference point}}^{\text{ frame}}
+\]
+with representative examples
+\[
+  \pos{P}{Q}{I}, \quad \vel{P}{Q}{I}, \quad \acc{P}{Q}{I}, \quad
+  \angvel{B}{I}{I}, \quad \angacc{B}{I}{I}, \quad \dcm{I}{B}, \quad
+  \ihat{B}, \ \jhat{B}, \ \khat{B}.
+\]
+Conventions are never changed silently, DCMs are never transposed
+implicitly, reference points are never omitted, and the frame of
+expression is never switched mid-derivation. If an ambiguity could
+arise, the frame and reference point are restated explicitly at that
+point in the text.
+
+
+\subsection{Command reference}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Command & Renders as & Meaning \\
+\midrule
+\verb|\vect{r}| & $\vect{r}$ & vector (bold italic) \\
+\verb|\tens{I}| & $\tens{I}$ & tensor / matrix (bold upright) \\
+\verb|\eye| & $\eye$ & identity matrix \\
+\verb|\ihat{B}|, \verb|\jhat{B}|, \verb|\khat{B}| &
+  $\ihat{B}, \jhat{B}, \khat{B}$ & basis triad of frame $B$ \\
+\verb|\origin{I}| & $\origin{I}$ & origin of frame $I$ \\
+\verb|\vecf{F}{I}| & $\vecf{F}{I}$ & generic vector, expressed in frame $I$ \\
+\verb|\pos{P}{Q}{I}| & $\pos{P}{Q}{I}$ & position of $P$ rel.\ $Q$, in frame $I$ \\
+\verb|\vel{P}{Q}{I}| & $\vel{P}{Q}{I}$ & velocity of $P$ rel.\ $Q$, in frame $I$ \\
+\verb|\acc{P}{Q}{I}| & $\acc{P}{Q}{I}$ & acceleration of $P$ rel.\ $Q$, in frame $I$ \\
+\verb|\avel{P}{I}|, \verb|\aacc{P}{I}|, \verb|\apos{P}{I}| &
+  $\avel{P}{I}, \aacc{P}{I}, \apos{P}{I}$ & absolute vel./accel./pos.\ (rel.\ $\origin{I}$) \\
+\verb|\angvel{A}{B}{I}| & $\angvel{A}{B}{I}$ & angular velocity of $A$ rel.\ $B$, in frame $I$ \\
+\verb|\angacc{A}{B}{I}| & $\angacc{A}{B}{I}$ & angular acceleration of $A$ rel.\ $B$, in frame $I$ \\
+\verb|\dcm{A}{B}| & $\dcm{A}{B}$ & DCM, converts components $B \to A$ \\
+\verb|\fder{\vect a}{I}| & $\fder{\vect a}{I}$ & time derivative of $\vect a$, taken in frame $I$ \\
+\verb|\sdot{q}|, \verb|\sddot{q}| & $\sdot q, \sddot q$ & scalar time derivatives (frame-independent) \\
+\verb|\cross| & $\cross$ & vector cross product \\
+\verb|\crossmat{\vect a}| & $\crossmat{\vect a}$ & skew-symmetric matrix equivalent of $\vect a \cross(\cdot)$ \\
+\verb|\force{P}{I}| & $\force{P}{I}$ & force at/on $P$, expressed in frame $I$ \\
+\verb|\moment{B}{P}{I}| & $\moment{B}{P}{I}$ & moment on $B$ about $P$, in frame $I$ \\
+\verb|\angmom{B}{P}{I}| & $\angmom{B}{P}{I}$ & angular momentum of $B$ about $P$, in frame $I$ \\
+\verb|\inertia{B}{I}| & $\inertia{B}{I}$ & inertia tensor of $B$, expressed in frame $I$ \\
+\verb|\ssv{U}| & $\ssv{U}$ & steady-state (trim) value of a scalar \\
+\bottomrule
+\end{tabular}
+\end{center}

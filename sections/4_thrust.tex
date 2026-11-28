@@ -1,0 +1,163 @@
+\section{Thrust Force and Moment}
+\label{sec:thrust}
+
+This section derives the pitch-plane force and moment produced by a cluster of $N_e$ independently gimballed engines, mounted with offsets from the vehicle centreline. A sketch with the relevant parameters is exposed in Figure \ref{fig:thrustforcepitch}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/thrust/M5ThrustDiagram.pdf}
+    \caption{Thrust vectoring force perturbation diagrams in the pitch plane. The first image refers to the trimmed condition and the second one to the perturbed one.}
+    \label{fig:thrustforcepitch}
+\end{figure}
+
+The vehicle carries $N_e$ engines, indexed $j=1,\dots,N_e$, each gimballed independently in the pitch plane and each producing a thrust of magnitude $T_c^{(j)}$. The position of engine $j$'s gimbal point $G^{(j)}$ relative to $\origin B$, in body-frame components, is
+\begin{equation}
+  \pos{G^{(j)}}{\origin{B}}{B}
+  = \pos{G_0^{(j)}}{\origin{B}}{B} + \vect{\xi}^B_{G^{(j)}} ,
+  \label{eq:t-eta}
+\end{equation}
+where $\pos{G_0^{(j)}}{\origin{B}}{B}$ is the position of engine $j$'s gimbal point with respect to $\origin{B}$ for the undeformed vehicle, and $\vect{\xi}^B_{G^{(j)}}$ is the flexible displacement of that gimbal point, restricted to the transverse direction since deformation along the body axial direction is not considered. Expanding this expression and retaining the pitch-plane components leads to
+\begin{align}
+  \pos{G^{(j)}}{\origin{B}}{B}
+  &= \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} \end{pmatrix}
+     + \begin{pmatrix} 0 \\ 0 \\ \xi_{zG^{(j)}} \end{pmatrix}
+  = \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} + \xi_{zG^{(j)}} \end{pmatrix} ,
+  \label{eq:t-pos-comp}
+\end{align}
+where $l_{G^{(j)}}$ and $z_{G^{(j)}}$ are the distances between the centre of mass and engine $j$'s gimbal point along the longitudinal and transverse axes, respectively, of the undeformed vehicle.
+
+The total angle of engine $j$'s thrust vector relative to the undeformed vehicle centreline, about $\jhat B$, is
+\begin{equation}
+  \Phi_y^{(j)} = \beta_{y0}^{(j)} + \beta_{y}^{(j)} + \beta_{dy}^{(j)} + \vartheta_{yG^{(j)}} ,
+  \label{eq:t-Phi-def}
+\end{equation}
+where $\beta_{y0}^{(j)}$ is the trimmed nozzle deflection in the pitch plane, $\beta_{y}^{(j)}$ is the nozzle deflection relative to the trimmed value, $\beta_{dy}^{(j)}$ is a thrust deflection disturbance, and $\vartheta_{yG^{(j)}}$ is the $y$-component, in body axes, of the flexibility-related rotation at engine $j$'s gimbal point. Deflection disturbances are found in practice due to the appearance of engine flow misalignments.
+
+With the previous, from Figure \ref{fig:thrustforcepitch} the thrust force at $G^{(j)}$ in steady state is derived as
+\begin{equation}
+  \ssv{\force{T}{G^{(j)}}{B}}
+  = \begin{pmatrix}\cos\beta_{y0}^{(j)} \\ 0 \\ -\sin\beta_{y0}^{(j)} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-trim-force}
+\end{equation}
+
+Similarly, the instantaneous thrust force at the gimbal point $G^{(j)}$ is
+\begin{equation}
+  \force{T}{G^{(j)}}{B}
+  = \begin{pmatrix} \cos\Phi_y^{(j)} \\ 0 \\ -\sin\Phi_y^{(j)} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-total-force}
+\end{equation}
+
+The perturbation thrust force at $G^{(j)}$ is defined as the difference between the total and trim force vectors of Eqs.~\eqref{eq:t-total-force} and \eqref{eq:t-trim-force},
+\begin{equation}
+  \Delta\force{T}{G^{(j)}}{B}
+  = \force{T}{G^{(j)}}{B} - \ssv{\force{T}{G^{(j)}}{B}}
+  = \begin{pmatrix} \cos\Phi_y^{(j)}-\cos\beta_{y0}^{(j)} \\ 0 \\ -\sin\Phi_y^{(j)}+\sin\beta_{y0}^{(j)} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-force-diff}
+\end{equation}
+
+All of $\beta_{y0}^{(j)}$, $\beta_y^{(j)}$, $\beta_{dy}^{(j)}$, and $\vartheta_{yG^{(j)}}$ are small angles, and therefore so is their sum, reducing Eq.~\eqref{eq:t-force-diff} to
+\begin{equation}
+  \Delta\force{T}{G^{(j)}}{B}
+  = \begin{pmatrix} 0 \\ 0 \\ \beta_{y0}^{(j)}-\Phi_y^{(j)} \end{pmatrix} T_c^{(j)}
+  = -\begin{pmatrix} 0 \\ 0 \\ \beta_{y}^{(j)} + \beta_{dy}^{(j)} + \vartheta_{yG^{(j)}} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-force-smallangle}
+\end{equation}
+Expanding the flexible rotation $\vartheta_{yG^{(j)}}$ using the modal definition of Eq.~\eqref{eq:eb-61-disp} gives
+\begin{equation}
+  \Delta\force{T}{G^{(j)}}{B}
+  = \begin{pmatrix} \Delta F_{xT}^{(j)} \\ \Delta F_{yT}^{(j)} \\ \Delta F_{zT}^{(j)} \end{pmatrix}= -\begin{pmatrix} 0 \\ 0 \\ \beta_{y}^{(j)} + \beta_{dy}^{(j)} + \displaystyle\sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-force-lin}
+\end{equation}
+
+Under the assumption that all $N_e$ engines act independently, the total perturbation thrust force of the cluster is the sum of the individual engine contributions of Eq.~\eqref{eq:t-force-lin},
+\begin{equation}
+  \Delta\force{T}{}{B}
+  = \sum_{j=1}^{N_e} \Delta\force{T}{G^{(j)}}{B}
+  = -\sum_{j=1}^{N_e} \begin{pmatrix} 0 \\ 0 \\ \beta_{y}^{(j)} + \beta_{dy}^{(j)} + \displaystyle\sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)} \end{pmatrix} T_c^{(j)} .
+  \label{eq:t-force-cluster}
+\end{equation}
+
+This force, written per body-axis component, is
+\begin{align}
+  \Delta F_{xT} &= 0 ,
+  \label{eq:t-FxT-cluster} \\
+  \Delta F_{yT} &= 0 ,
+  \label{eq:t-FyT-cluster} \\
+  \Delta F_{zT} &= -\sum_{j=1}^{N_e} T_c^{(j)}
+    \left[\beta_{y}^{(j)} + \beta_{dy}^{(j)} + \sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)}\right] .
+  \label{eq:t-FzT-cluster}
+\end{align}
+
+The moment produced by engine $j$'s thrust force about $\origin{B}$, in body-frame components, is defined by the general moment relation
+\begin{equation}
+  \moment{T}{G^{(j)}}{\origin{B}}{B}
+  = \pos{G^{(j)}}{\origin{B}}{B} \cross \force{T}{G^{(j)}}{B} .
+  \label{eq:t-moment-def}
+\end{equation}
+At trim, the gimbal point occupies its undeformed position and carries the trim thrust force, so the trim moment is
+\begin{equation}
+  \ssv{\moment{T}{G^{(j)}}{\origin{B}}{B}}
+  = \pos{G_0^{(j)}}{\origin{B}}{B} \cross \ssv{\force{T}{G^{(j)}}{B}} .
+  \label{eq:t-moment-trim}
+\end{equation}
+
+The perturbation moment is defined, as for the force, as the difference between the total and trim moments. Substituting the total position $\pos{G^{(j)}}{\origin{B}}{B}$ of Eq.~\eqref{eq:t-eta} and the total force $\force{T}{G^{(j)}}{B}$ into Eq.~\eqref{eq:t-moment-def} and expanding the cross product,
+\begin{align}
+  \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
+  &= \moment{T}{G^{(j)}}{\origin{B}}{B} - \ssv{\moment{T}{G^{(j)}}{\origin{B}}{B}} \notag\\
+  &= \Big(\pos{G_0^{(j)}}{\origin{B}}{B}+\vect{\xi}^B_{G^{(j)}}\Big)
+     \cross \Big(\ssv{\force{T}{G^{(j)}}{B}}+\Delta\force{T}{G^{(j)}}{B}\Big)
+     - \pos{G_0^{(j)}}{\origin{B}}{B}\cross\ssv{\force{T}{G^{(j)}}{B}} \notag\\
+  &= \pos{G_0^{(j)}}{\origin{B}}{B}\cross\Delta\force{T}{G^{(j)}}{B}
+     + \vect{\xi}^B_{G^{(j)}}\cross\ssv{\force{T}{G^{(j)}}{B}}
+     + \vect{\xi}^B_{G^{(j)}}\cross\Delta\force{T}{G^{(j)}}{B} .
+  \label{eq:t-moment-diff}
+\end{align}
+The last term is the cross product of two perturbation quantities, $\vect{\xi}^B_{G^{(j)}}$ and $\Delta\force{T}{G^{(j)}}{B}$, and is therefore dropped, leaving the linearised vector form of the per-engine perturbation moment,
+\begin{equation}
+  \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
+  = \pos{G_0^{(j)}}{\origin{B}}{B}\cross\Delta\force{T}{G^{(j)}}{B}
+     + \vect{\xi}^B_{G^{(j)}}\cross\ssv{\force{T}{G^{(j)}}{B}} .
+  \label{eq:t-moment-lin-vec}
+\end{equation}
+
+Substituting the undeformed position of Eq.~\eqref{eq:t-pos-comp}, the perturbation force $\Delta F_{zT}^{(j)}$ of Eq.~\eqref{eq:t-force-lin}, and the linearised trim force of Eq.~\eqref{eq:t-trim-force} into Eq.~\eqref{eq:t-moment-lin-vec}, and expanding the cross products, gives
+\begin{align}
+  \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
+  &= \pos{G_0^{(j)}}{\origin{B}}{B}\cross\Delta\force{T}{G^{(j)}}{B}
+     + \vect{\xi}^B_{G^{(j)}}\cross\ssv{\force{T}{G^{(j)}}{B}} \notag\\
+  &= \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} \end{pmatrix}
+     \cross
+     \begin{pmatrix} 0 \\ 0 \\ \Delta F_{zT}^{(j)} \end{pmatrix}
+     +
+     \begin{pmatrix} 0 \\ 0 \\ \xi_{zG^{(j)}} \end{pmatrix}
+     \cross
+     \begin{pmatrix} 1 \\ 0 \\ -\beta_{y0}^{(j)} \end{pmatrix} T_c^{(j)} \notag\\
+  &= \begin{pmatrix} 0 \\ l_{G^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)} \\ 0 \end{pmatrix} .
+  \label{eq:t-moment-per-engine}
+\end{align}
+The perturbation moment for engine $j$ is therefore purely about $\jhat B$, and combines the moment of the perturbation force due to nozzle deflection with the moment caused by the elastic displacement of the gimbal point.
+
+Under the same independence assumption used for the force, the total perturbation moment of the cluster about $\origin{B}$ is the sum of the individual engine contributions of Eq.~\eqref{eq:t-moment-per-engine},
+\begin{equation}
+  \Delta\moment{T}{}{\origin{B}}{B}
+  = \sum_{j=1}^{N_e} \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix} 0 \\[0.3ex] \displaystyle\sum_{j=1}^{N_e}\Big[l_{G^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)}\Big] \\[1.5ex] 0 \end{pmatrix} .
+  \label{eq:t-moment-cluster}
+\end{equation}
+
+Written per component and expanding the lumped terms give
+\begin{align}
+  \Delta M_{xT} &= 0 , \label{eq:t-MxT-cluster}\\
+  \Delta M_{yT} &= \sum_{j=1}^{N_e} \Big[-l_{G^{(j)}}\,  T_c^{(j)}    \left[\beta_{y}^{(j)} + \beta_{dy}^{(j)} + \sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)}\right]  +\sum_{i=1}^{N_m} \eta^{(i)}\, \psi_{zG^{(j)}}^{(i)} \,T_c^{(j)}\Big] , \label{eq:t-MyT-cluster}\\
+  \Delta M_{zT} &= 0 . \label{eq:t-MzT-cluster}
+\end{align}
+
+With respect to the contribution of the engine's thrust to flexibility, only the force enters the generalised force. The moment of Eq.~\eqref{eq:t-moment-cluster} is not an additional load, but the same thrust force translated to the centre of mass, as required by the rigid-body rotational equation. With this in mind, the generalised force due to engine's thrust is defined as
+\begin{equation}
+  Q_{p,T}^{(i)}
+  = \sum_{j=1}^{N_e} \psi_{zG^{(j)}}^{(i)}\,\Delta F_{zT}^{(j)}
+  = -\sum_{j=1}^{N_e} T_c^{(j)}\,\psi_{zG^{(j)}}^{(i)}
+    \left[\beta_{y}^{(j)} + \beta_{dy}^{(j)} + \sum_{k=1}^{N_m} \eta^{(k)}\, \sigma_{yG^{(j)}}^{(k)}\right] .
+  \label{eq:t-Q-cluster}
+\end{equation}

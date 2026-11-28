@@ -1,0 +1,423 @@
+\section{Fuel Slosh Force and Moment}
+\label{sec:slosh}
+
+This section derives the pitch-plane force and moment produced by a set of $N_s$ propellant slosh masses, each modelled as an equivalent spring-mass-damper oscillator mounted to the vehicle structure. A sketch of the propellant sloshing problem with the relevant parameters is exposed in Figure~\ref{fig:sloshforce}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/slosh/M5slosh.png}
+    \caption{Propellant slosh dynamics diagrams in the pitch plane. The first image refers to the trimmed sloshing dynamics, and the second one to the perturbed one. It should be noted that forces have only been included to the second figure.}
+    \label{fig:sloshforce}
+\end{figure}
+
+The vehicle carries $N_s$ slosh masses, indexed $k=1,\dots,N_s$, each of mass $m_s^{(k)}$, natural frequency $\omega_s^{(k)}$, and damping ratio $\zeta_s^{(k)}$. Each slosh mass is attached, through a spring and damper, to a point $T^{(k)}$ on the vehicle tank's centreline. In this section the translation of the sloshing masses is reduced to along $\khat{B}$ due to the pitch-plane assumption and the selected modelling approach, the spring-mass damper formulation. With the previous in mind, the position of $T^{(k)}$ relative to $\origin{B}$, in body-frame components is defined as
+\begin{equation}
+  \pos{T^{(k)}}{\origin{B}}{B}
+  = \begin{pmatrix} l_{xS^{(k)}} \\ 0 \\ \xi_{zS^{(k)}} \end{pmatrix} ,
+  \label{eq:slosh-nominal-pos}
+\end{equation}
+where $l_{xS^{(k)}}$ is the longitudinal distance from the mass centre to the mount point of sloshing mass $k$, and $\xi_{zS^{(k)}}$ is the deformation of the vehicle centreline in the $\khat{B}$ direction. Adding the sloshing displacement, the total position of $S^{(k)}$ relative to $\origin{B}$ is defined by
+\begin{equation}
+  \pos{S^{(k)}}{\origin{B}}{B}
+  = \begin{pmatrix} l_{xS^{(k)}} \\ 0 \\ \xi_{zS^{(k)}}+\delta_s^{(k)} \end{pmatrix} ,
+  \label{eq:slosh-total-pos}
+\end{equation}
+where $\delta_s^{(k)}$ is the relative displacement from $T^{(j)}$ and $S^{(j)}$, the sloshing degree of freedom. 
+
+%To derive the kinematics and dynamics of the system, a recapitulation on the frozen body assumption has to be done. During Section \ref{sec:rigidbody} the vehicle is considered as a rigid body accelerating through space with a mass and centre of mass, which already considers sloshing masses. This mandates that the sloshing dynamics need to be derived relative to that rigid body condition to avoid duplicating inertial terms. Following the same approach as with elasticity, the sloshing steady-state condition has been selected with all the masses on the centreline, making the rigid body condition the same as the trimmed one.
+
+Because $S^{(k)}$ is not fixed in $B$, it carries both the elastic bending and the slosh degree of freedom, its absolute velocity is obtained by applying the transport theorem to Eq.~\eqref{eq:slosh-total-pos}. Writing $\apos{S^{(k)}}{B}=\apos{\origin{B}}{B}+\pos{S^{(k)}}{\origin{B}}{B}$ and differentiating in $I$,
+\begin{align}
+  \avel{S^{(k)}}{B}
+  &= \fder{\apos{S^{(k)}}{B}}{I} = \avel{\origin{B}}{B} + \fder{\pos{S^{(k)}}{\origin{B}}{B}}{I} \notag\\
+  &= \avel{\origin{B}}{B} + \fder{\pos{S^{(k)}}{\origin{B}}{B}}{B} + \angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} \notag\\
+  &= \avel{\origin{B}}{B} + \vel{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} .
+  \label{eq:slosh-vel-transport}
+\end{align}
+
+Differentiating Eq.~\eqref{eq:slosh-vel-transport} again in $I$, applying the transport theorem to $\vel{S^{(k)}}{\origin{B}}{B}$, leads to
+\begin{align}
+  &\aacc{S^{(k)}}{B}
+  = \fder{\avel{\origin{B}}{B}}{I} + \fder{\vel{S^{(k)}}{\origin{B}}{B}}{I} + \fder{\Big(\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big)}{I} = \notag\\
+   &\aacc{\origin{B}}{B} + \acc{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B}
+   + \angacc{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\vel{S^{(k)}}{\origin{B}}{B}+\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big) = \notag\\
+  & \aacc{\origin{B}}{B} + \acc{S^{(k)}}{\origin{B}}{B} + 2\,\angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B} + \angacc{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big) .
+  \label{eq:slosh-acc-transport}
+\end{align}
+
+The relative velocity and acceleration of $S^{(k)}$ with respect to
+$\origin{B}$ are extracted from Eq.~\eqref{eq:slosh-total-pos}. Since $l_{xS^{(k)}}$ is a fixed parameter, the relative velocity and acceleration, taken in $B$, reduce to
+\begin{equation}
+  \vel{S^{(k)}}{\origin{B}}{B} = \begin{pmatrix}0\\0\\\sdot{\xi}_{zS^{(k)}}+\sdot{\delta}_s^{(k)}\end{pmatrix},
+  \label{eq:slosh-relvel}
+\end{equation}
+\begin{equation}
+  \acc{S^{(k)}}{\origin{B}}{B} = \begin{pmatrix}0\\0\\\sddot{\xi}_{zS^{(k)}}+\sddot{\delta}_s^{(k)}\end{pmatrix}.
+  \label{eq:slosh-relacc}
+\end{equation}
+
+
+From the free body diagram exposed in Figure~\ref{fig:sloshforce}, three force contributions act on the slosh mass: an external one, the gravity force, the force communicated through the spring and damper, and a reaction force that blocks the movement on the $\ihat{B}$ direction. Newton's second law for the mass, in vector form, is
+\begin{equation}
+\force{ext}{S^{(k)}}{B} + \force{sd}{S^{(k)}}{B} + \force{R}{S^{(k)}}{B} = m_s^{(k)}\,\aacc{S^{(k)}}{B} .
+  \label{eq:slosh-newton2}
+\end{equation}
+
+The only external force affecting the sloshing mass is the gravity effect, which resolved in body axes leads to
+\begin{equation}
+  \force{ext}{S^{(k)}}{B}=\force{g}{S^{(k)}}{B} = -m_s^{(k)}\;g\,\begin{pmatrix}\cos\left(\ssv\theta + \theta\right) \\ 0 \\\sin\left(\ssv\theta + \theta\right)\end{pmatrix}.
+  \label{eq:slosh-gravity}
+\end{equation}
+Linearizing this effect considering small $\theta$, the external force due to gravity is defined as
+\begin{equation}
+  \force{ext}{S^{(k)}}{B}=\force{g}{S^{(k)}}{B} = -m_s^{(k)}\;g\,\begin{pmatrix}\cos\left(\ssv\theta\right) - \theta\sin\left(\ssv\theta\right)  \\ 0 \\\sin\left(\ssv\theta\right) + \theta \cos\left(\ssv\theta\right)\end{pmatrix}.
+  \label{eq:slosh-gravity-lin}
+\end{equation}
+
+The spring and damper forces are defined as
+\begin{equation}
+  \force{sd}{S^{(k)}}{B} = \begin{pmatrix}
+      0 \\ 0 \\ - k_{S^{(k)}} \delta_s^{(k)} - c_{S^{(k)}}\,\sdot{\delta}_s^{(k)}
+  \end{pmatrix},
+  \label{eq:slosh-sd}
+\end{equation}
+where $k_{S^{(k)}}$ is the stiffness of the spring acting on $S^{(k)}$ and $c_{S^{(k)}}$ is the damping parameter. For convenience, these parameters are defined as a function of the natural frequency and damping coefficient of the sloshing dynamics such that
+\begin{equation}
+    k_{S^{(k)}} = m_s^{(k)}\,\omega_s^{(k)2},
+  \qquad
+  c_{S^{(k)}} = 2\,m_s^{(k)}\,\zeta_s^{(k)}\,\omega_s^{(k)}.
+  \label{eq:slosh-sd-params}
+\end{equation}
+Substituting these into \eqref{eq:slosh-sd} gives
+\begin{equation}
+  \force{sd}{S^{(k)}}{B} = -  m_s^{(k)} \begin{pmatrix}
+      0 \\ 0 \\\omega_s^{(k)2}\, \delta_s^{(k)} + 2\,\omega_s^{(k)}\zeta_s^{(k)}\,\sdot{\delta}_s^{(k)}
+  \end{pmatrix} .
+  \label{eq:slosh-sd-def}
+\end{equation}
+
+The reaction force that restricts the movement of the sloshing mass is defined as
+\begin{equation}
+  \force{R}{S^{(k)}}{B} = \begin{pmatrix}
+      F_{xR} \\ 0 \\0
+  \end{pmatrix},
+  \label{eq:slosh-R-def}
+\end{equation}
+as the restriction only applies to the $\ihat{B}$ direction.
+
+Taking all the previous into account, the perturbed sloshing dynamics from the
+trimmed condition are defined using Eq.~\eqref{eq:slosh-newton2} as
+\begin{equation}
+\Delta \force{ext}{S^{(k)}}{B} + \Delta\force{sd}{S^{(k)}}{B} + \Delta\force{R}{S^{(k)}}{B}  = m_s^{(k)}\,\Delta\aacc{S^{(k)}}{B},
+  \label{eq:slosh-newton2-delta}
+\end{equation}
+with
+\begin{align}
+    \Delta \force{ext}{S^{(k)}}{B} &= \force{ext}{S^{(k)}}{B}-\ssv{\force{ext}{S^{(k)}}{B}}, \\
+    \Delta\force{sd}{S^{(k)}}{B} &= \force{sd}{S^{(k)}}{B}-\ssv{\force{sd}{S^{(k)}}{B}}, \\
+    \Delta\force{R}{S^{(k)}}{B} &= \force{R}{S^{(k)}}{B}-\ssv{\force{R}{S^{(k)}}{B}}, \\
+    \Delta\aacc{S^{(k)}}{B} &= \aacc{S^{(k)}}{B}-\ssv{\aacc{S^{(k)}}{B}}.
+\end{align}
+
+The gravity term is extracted straightforwardly as,
+\begin{equation}
+  \Delta \force{ext}{S^{(k)}}{B} =  -m_s^{(k)}\;g\,\begin{pmatrix}\cos\left(\ssv\theta\right) - \theta\sin\left(\ssv\theta\right)  \\ 0 \\\sin\left(\ssv\theta\right) + \theta \cos\left(\ssv\theta\right)\end{pmatrix} + m_s^{(k)}\;g\,\begin{pmatrix}\cos\left(\ssv\theta\right)  \\ 0 \\\sin\left(\ssv\theta\right)\end{pmatrix} = -m_s^{(k)}\begin{pmatrix}- \theta\sin\left(\ssv\theta\right)  \\ 0 \\ \theta \cos\left(\ssv\theta\right)\end{pmatrix} .
+  \label{eq:slosh-ext-delta}
+\end{equation}
+
+With respect to the spring-damper term, for the trimmed condition the sloshing mass displacement and velocity are considered to be zero, leading to
+\begin{equation}
+    \Delta\force{sd}{S^{(k)}}{B} = \force{sd}{S^{(k)}}{B} = -m_s^{(k)}\Big[\omega_s^{(k)2}\, \delta_s^{(k)} + 2\,\omega_s^{(k)}\zeta_s^{(k)}\,\sdot{\delta}_s^{(k)}\Big]\khat{B}.
+  \label{eq:slosh-sd-delta}
+\end{equation}
+
+With respect to the reaction force term, since it is a reaction, its value comes from the required force that the system needs to restrict the motion of the sloshing mass. With this in mind, the difference is defined as follows
+\begin{equation}
+  \Delta\force{R}{S^{(k)}}{B} = \begin{pmatrix}
+      \Delta F_{xR} \\ 0 \\0
+  \end{pmatrix}.
+  \label{eq:slosh-R-delta}
+\end{equation}
+
+The term related to the acceleration is extracted for both trimmed and perturbed cases to ensure traceability. With this in mind, from Eq.~\eqref{eq:slosh-acc-transport}, it is clear that the last term can be dropped, as it is nonlinear, leading to,
+\begin{align}
+  \aacc{S^{(k)}}{B}
+  = 
+  \aacc{\origin{B}}{B} + \acc{S^{(k)}}{\origin{B}}{B} + 2\,\angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B} + \angacc{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}.
+  \label{eq:slosh-acc-transport-lin}
+\end{align}
+Now, substituting the translational dynamics of $\origin{B}$ from Eqs.~\eqref{eq:Fx}--\eqref{eq:Fz} in the pitch plane ($V=P=R=0$), the angular
+velocity and acceleration of the body frame, the linearised relative velocity and acceleration of $S^{(k)}$, Eqs.~\eqref{eq:slosh-relvel} and
+\eqref{eq:slosh-relacc}, and the position of $S^{(k)}$ from Eq.~\eqref{eq:slosh-total-pos} leads to
+\begin{equation}
+    \aacc{S^{(k)}}{B}
+    =\begin{pmatrix}
+        \sdot{U} + QW\\[2pt] 0\\[2pt] \sdot{W} - QU
+      \end{pmatrix}
+    + \begin{pmatrix}
+        0\\[2pt] 0\\[2pt]
+        \sddot{\xi}_{zS^{(k)}}+\sddot{\delta}_s^{(k)}
+      \end{pmatrix} + 2Q\begin{pmatrix}
+        \sdot{\xi}_{zS^{(k)}}+\sdot{\delta}_s^{(k)}\\[2pt] 0\\[2pt] 0
+      \end{pmatrix}
+    + \sdot{Q}\begin{pmatrix}
+        \xi_{zS^{(k)}}+\delta_s^{(k)} \\[2pt]
+        0\\[2pt]
+        -l_{xS^{(k)}}
+      \end{pmatrix}.
+  \label{eq:twd-acc-sub-lin}
+\end{equation}
+For the trimmed case, the same expression is used with the trimmed components. At the trimmed condition the elastic and sloshing dynamics are considered zero, $\ssv{{\xi}_{zS^{(k)}}}=\ssv{\sdot{\xi}_{zS^{(k)}}}=\ssv{\sddot{\xi}_{zS^{(k)}}}=\ssv{{\delta}_{zS^{(k)}}}=\ssv{\sdot{\delta}_{zS^{(k)}}}=\ssv{\sddot{\delta}_{zS^{(k)}}}=0$, and the pitch rate is considered constant, $\sdot{Q}=0$, leading to
+\begin{equation}
+    \ssv{\aacc{S^{(k)}}{B}}
+    =\begin{pmatrix}
+        \ssv{\sdot{U}} + \ssv{Q}\ssv{W}\\[2pt] 0\\[2pt] \ssv{\sdot{W}} - \ssv{Q}\ssv{U}
+      \end{pmatrix}.
+  \label{eq:twd-acc-sub-trim}
+\end{equation}
+Subtracting both equations, neglecting the products of perturbations and expanding the $\khat{B}$ term, the final result is
+\begin{equation}
+  \Delta\aacc{S^{(k)}}{B}
+  =\begin{pmatrix}
+     \sdot{u}  \\[2pt]
+      0\\[2pt]
+      \sdot{w} - \ssv{U}\,\sdot{\theta}
+      + \sddot{\xi}_{zS^{(k)}}+\sddot{\delta}_s^{(k)} - l_{xS^{(k)}}\,\sddot{\theta}
+    \end{pmatrix}.
+  \label{eq:twd-acc-delta}
+\end{equation}
+
+
+Substituting
+Eqs.~\eqref{eq:slosh-ext-delta}, \eqref{eq:slosh-sd-delta}, and
+\eqref{eq:twd-acc-delta} in
+Eq.~\eqref{eq:slosh-newton2-delta} and retaining the terms on the $\khat{B}$ direction leads to the sloshing characteristic equation
+\begin{equation}
+  \sddot{\delta}_s^{(k)} + 2\,\zeta_s^{(k)}\omega_s^{(k)}\,\sdot{\delta}_s^{(k)} + \omega_s^{(k)2}\,\delta_s^{(k)}
+  = -\big(\sdot{w}-\ssv{U}\,\sdot{\theta}\big) - \sddot{\xi}_{zS^{(k)}} + l_{xS^{(k)}}\,\sddot{\theta} - g\cos\!\big(\ssv{\theta}\big)\,\theta .
+  \label{eq:slosh-eom}
+\end{equation}
+
+In Section~\ref{sec:rigidbody} the vehicle is modelled as a rigid body whose mass, centre of mass and inertia already include the propellant, with the sloshing masses fixed at their trim positions. The motion of these masses relative to the body is therefore not captured. To couple these dynamics,  the reaction forces and moments that the sloshing masses exert on the vehicle are imposed as perturbations about the rigid body condition.
+
+To extract the reaction force that the sloshing mass exerts on the rest of the vehicle, the relative dynamics between two perturbed cases are compared: one in which the sloshing mass remains attached to the trimmed deflection $\ssv{\delta_s^{(k)}}=0$, which is how the sloshing has been considered in the rigid body equations of Section \ref{sec:rigidbody}, and one in which it is free to oscillate by $\delta_s^{(k)}$. 
+
+The sloshing mass is connected to the body in two points, through $T^{(k)}$, using the spring and mass, and $S^{(k)}$, where it is rolled supported.
+
+Using the free-body diagram of Figure~\ref{fig:sloshforce}, the force at point $T^{(k)}$ is defined as
+\begin{equation}
+  \force{S,R1}{T^{(k)}}{B} = - \force{sd}{S^{(k)}}{B} = \force{g}{S^{(k)}}{B} + \force{R}{S^{(k)}}{B} - m_s^{(k)}\,\aacc{S^{(k)}}{B}.
+  \label{eq:slosh-R1-newton2}
+\end{equation}
+
+On the other hand, the force at $S^{(k)}$ is defined as
+\begin{equation}
+  \force{S,R2}{S^{(k)}}{B} = - \force{R}{S^{(k)}}{B} = \force{g}{S^{(k)}}{B} + \force{sd}{S^{(k)}}{B} - m_s^{(k)}\,\aacc{S^{(k)}}{B}.
+  \label{eq:slosh-R2-newton2}
+\end{equation}
+
+From the previous set of equations, it seems that both forces are coupled; however, leveraging the knowledge of the system by only working out the components of interest, the system decouples. The reaction at $S^{(k)}$ since it works as a rolling support, it only has components in $\ihat{B}$, whereas the reaction at $T^{(k)}$ only acts on $\khat{B}$. With this in mind, the reaction forces are written as
+\begin{equation}
+  \force{S,R1}{T^{(k)}}{B} = \begin{pmatrix}
+      0 \\ 0 \\ F_{zS,R1}^{(k)}
+  \end{pmatrix}.
+  \label{eq:slosh-R1-comp}
+\end{equation}
+\begin{equation}
+  \force{S,R2}{S^{(k)}}{B} = \begin{pmatrix}
+      F_{xS,R2}^{(k)} \\ 0 \\ 0
+  \end{pmatrix}.
+  \label{eq:slosh-R2-comp}
+\end{equation}
+
+With this in mind, the reaction forces of the sloshing masses on the vehicle are computed as the difference between the exposed states which lead to
+\begin{equation}
+  \Delta F_{zS,R1}^{(k)} = \Delta\force{g}{S^{(k)}}{B}·\khat{B} + \Delta\force{R}{S^{(k)}}{B}·\khat{B} - m_s^{(k)}\, \Delta\aacc{S^{(k)}}{B}·\khat{B},
+  \label{eq:slosh-R1-delta}
+\end{equation}
+\begin{equation}
+ \Delta F_{xS,R2}^{(k)} = \Delta\force{g}{S^{(k)}}{B} · \ihat{B} + \Delta\force{sd}{S^{(k)}}{B} · \ihat{B} - m_s^{(k)}\, \Delta\aacc{S^{(k)}}{B} · \ihat{B},
+  \label{eq:slosh-R2-delta}
+\end{equation}
+where 
+\begin{align}
+    \Delta F_{zS,R1}^{(k)} &= F_{zS,R1}^{(k)}-F_{{xS,R1}_r}, \\ \Delta F_{xS,R2}^{(k)} &= F_{xS,R2}^{(k)}-F_{{xS,R2}_r},\\
+    \Delta\force{g}{S^{(k)}}{B} &= \force{g}{S^{(k)}}{B}-\force{g}{S_r^{(k)}}{B}, \\
+    \Delta\force{sd}{S^{(k)}}{B} &= \force{sd}{S^{(k)}}{B}-\force{sd}{S_r^{(k)}}{B}, \\
+    \Delta\force{R}{S^{(k)}}{B} &= \force{R}{S^{(k)}}{B}-\force{R}{S_r^{(k)}}{B}, \\
+    \Delta\aacc{S^{(k)}}{B} &= \aacc{S^{(k)}}{B}-\aacc{S_r^{(k)}}{B}.
+\end{align}
+
+The gravity term is extracted trivially, as in both conditions the pitch state is the same, leading to
+\begin{equation}
+  \Delta\force{g}{S^{(k)}}{B}= \tens {0}_{3\times1},
+  \label{eq:slosh-grav-reaction}
+\end{equation}
+which in the components of interest
+\begin{equation}
+  \Delta\force{g}{S^{(k)}}{B}·\ihat{B} = 0,
+  \label{eq:slosh-grav-reaction-x}
+\end{equation}
+\begin{equation}
+  \Delta\force{g}{S^{(k)}}{B}·\khat{B}=0.
+  \label{eq:slosh-grav-reaction-z}
+\end{equation}
+
+The spring damper term, since we are only interested in the $\ihat{B}$ component, is obtained trivially from Eq.~\eqref{eq:slosh-sd-delta} leading to
+\begin{equation}
+  \Delta\force{sd}{S^{(k)}}{B}·\ihat{B} = 0.
+  \label{eq:slosh-sd-reaction-x}
+\end{equation}
+
+The reaction force that limits the sloshing mass movement in the $\ihat{B}$ component, when projected into the $\khat{B}$ direction, leads to
+\begin{equation}
+  \Delta\force{R}{S^{(k)}}{B}·\khat{B} = 0.
+  \label{eq:roll-reaction}
+\end{equation}
+
+The acceleration term follows directly from Eq.~\eqref{eq:twd-acc-delta}, considering that between the two conditions the only variables varying are the slosh-related degrees of freedom, the acceleration is reduced to
+\begin{equation}
+  \Delta\aacc{S^{(k)}}{B}
+  = \begin{pmatrix}
+     0 \\[2pt]
+      0\\[2pt]
+      \sddot{\delta}_s^{(k)}
+    \end{pmatrix},
+  \label{eq:slosh-acc-reac}
+\end{equation}
+which in the components of interest
+\begin{equation}
+  \Delta\aacc{S^{(k)}}{B}·\ihat{B}
+  = 0,
+  \label{eq:slosh-acc-reac-x}
+\end{equation}
+\begin{equation}
+  \Delta\aacc{S^{(k)}}{B}·\khat{B}
+  = \sddot{\delta}_s^{(k)}.
+  \label{eq:slosh-acc-reac-z}
+\end{equation}
+
+Substituting
+Eqs.~\eqref{eq:slosh-grav-reaction-z}, \eqref{eq:roll-reaction} and \eqref{eq:slosh-acc-reac-z} in
+Eq.~\eqref{eq:slosh-R1-delta}, and Eqs.~\eqref{eq:slosh-grav-reaction-x}, \eqref{eq:slosh-sd-reaction-x} and
+\eqref{eq:slosh-acc-reac-x} in Eq.~\eqref{eq:slosh-R2-delta}
+leads to the sloshing perturbation forces
+\begin{equation}
+  \Delta F_{zS,R1}^{(k)} = - m_s^{(k)}\, \sddot{\delta}_s^{(k)}.
+  \label{eq:slosh-R1-result}
+\end{equation}
+\begin{equation}
+  \Delta F_{xS,R2}^{(k)} = 0.
+  \label{eq:slosh-R2-result}
+\end{equation}
+
+The total reaction force per tank is computed as
+\begin{equation}
+    \force{S,R}{{}^{(k)}}{B} = \force{S,R1}{T^{(k)}}{B} + \force{S,R2}{S^{(k)}}{B} = - m_s^{(k)} \begin{pmatrix}
+        0 \\ 0 \\ \sddot{\delta}_s^{(k)}
+    \end{pmatrix}.
+  \label{eq:slosh-reaction}
+\end{equation}
+
+Under the assumption that the $N_s$ tanks act independently, the total perturbation reaction force of the slosh tanks on the vehicle is the sum of the per-tank contributions of Eq.~\eqref{eq:slosh-reaction},
+\begin{equation}
+  \Delta\force{s}{}{B} = \sum_{k=1}^{N_s} \force{S,R}{{}^{(k)}}{B} = -\sum_{k=1}^{N_s} m_s^{(k)} \begin{pmatrix}
+        0 \\ 0 \\ \sddot{\delta}_s^{(k)}
+    \end{pmatrix}.
+  \label{eq:slosh-reaction-set}
+\end{equation}
+Written per body-axis component,
+\begin{align}
+  \Delta F_{x,\text{slosh}} &= 0 , \label{eq:slosh-FxT-set}\\
+  \Delta F_{y,\text{slosh}} &= 0 , \label{eq:slosh-FyT-set}\\
+  \Delta F_{z,\text{slosh}} &= -\sum_{k=1}^{N_s} m_s^{(k)}\,\sddot{\delta}_s^{(k)} . \label{eq:slosh-FzT-set}
+\end{align}
+
+With the reaction force of Eq.~\eqref{eq:slosh-reaction} established, the reaction moment about $\origin{B}$ is obtained by extracting the moment contribution of each of the two reaction forces. With this in mind, the reaction moment on the vehicle is defined as
+\begin{equation}
+    \moment{S,R}{{}^{(k)}}{\origin{B}}{B} = \pos{T^{(k)}}{\origin{B}}{B} \cross \force{S,R1}{T^{(k)}}{B} + \pos{S^{(k)}}{\origin{B}}{B} \cross \force{S,R2}{S^{(k)}}{B}.
+  \label{eq:slosh-moment-reaction}
+\end{equation}
+
+Computing the difference between the two exposed conditions, the reaction moment follows as
+\begin{equation}
+    \Delta \moment{S,R}{{}^{(k)}}{\origin{B}}{B} = \Delta \left( \pos{T^{(k)}}{\origin{B}}{B} \cross \force{S,R1}{T^{(k)}}{B} \right) + \Delta \left( \pos{S^{(k)}}{\origin{B}}{B} \cross \force{S,R2}{S^{(k)}}{B} \right).
+  \label{eq:slosh-moment-delta}
+\end{equation}
+From Eq.~\eqref{eq:slosh-nominal-pos}, it is clear that the position of $T^{(k)}$ is independent of the sloshing states. Moreover, the reaction force due to the rolling support from Eq.~\eqref{eq:slosh-R2-result}, it is clear that is also independent from the sloshing dynamics. With this in mind, both terms can be extracted out of the difference computation reducing the reaction moment expression to
+\begin{equation}
+    \Delta \moment{S,R}{{}^{(k)}}{\origin{B}}{B} = \pos{T^{(k)}}{\origin{B}}{B} \cross  \Delta \left( \force{S,R1}{T^{(k)}}{B} \right) + \Delta \left( \pos{S^{(k)}}{\origin{B}}{B}  \right) \cross \force{S,R2}{S^{(k)}}{B} .
+  \label{eq:slosh-moment-delta-red}
+\end{equation}
+
+The first term is computed straightforwardly substituting from Eq.~\eqref{eq:slosh-nominal-pos} and Eq.~\eqref{eq:slosh-R1-result} leading to
+\begin{equation}
+     \pos{T^{(k)}}{\origin{B}}{B} \cross  \Delta \left( \force{S,R1}{T^{(k)}}{B} \right) = \begin{pmatrix} l_{xS^{(k)}} \\ 0 \\ \xi_{zS^{(k)}} \end{pmatrix} \cross \begin{pmatrix} 0 \\ 0 \\ - m_s^{(k)}\, \sddot{\delta}_s^{(k)} \end{pmatrix} = \begin{pmatrix} 0 \\ m_s^{(k)}\, l_{xS^{(k)}}\, \sddot{\delta}_s^{(k)} \\ 0 \end{pmatrix} .
+  \label{eq:slosh-moment-R1}
+\end{equation}
+
+To extract the second term, first the difference of the position of $S^{(k)}$ between the exposed states is computed, leading to
+\begin{equation}
+     \Delta \left( \pos{S^{(k)}}{\origin{B}}{B}  \right) = \begin{pmatrix} l_{xS^{(k)}} \\ 0 \\ \xi_{zS^{(k)}}+\delta_s^{(k)} \end{pmatrix} - \begin{pmatrix} l_{xS^{(k)}} \\ 0 \\ \xi_{zS^{(k)}}\end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ \delta_s^{(k)} \end{pmatrix}.
+  \label{eq:slosh-dpos-S}
+\end{equation}
+Now, the reaction force at $S^{(k)}$ is derived from Eq.~\eqref{eq:slosh-R2-newton2}. Since it it only has components in the $\ihat{B}$ direction, the spring-damper force does not contribute and only the gravity and acceleration terms contribute. Expanding only the $\ihat{B}$ component leads to
+\begin{equation}
+    F_{xS,R2}^{(k)} = -m_s^{(k)}\;g\, \left( \cos\left(\ssv\theta\right) - \theta\sin\left(\ssv\theta\right) \right) - m_s^{(k)}\, \left( \sdot{U} + QW 
+    + 2Q \left( \sdot{\xi}_{zS^{(k)}}+\sdot{\delta}_s^{(k)} \right)
+    + \sdot{Q} \left(
+        \xi_{zS^{(k)}}+\delta_s^{(k)} \right) \right).
+  \label{eq:slosh-R2-x}
+\end{equation}
+Substituting Eqs.~\eqref{eq:slosh-dpos-S} and \eqref{eq:slosh-R2-x} in Eq.~\eqref{eq:slosh-moment-delta-red}, and retaining the linear terms, the force $F_{xS,R2}^{(k)}$ is evaluated at its trimmed value, as it multiplies the perturbation $\delta_s^{(k)}$, which leads to
+\begin{equation}
+    \Delta \left( \pos{S^{(k)}}{\origin{B}}{B}  \right) \cross \force{S,R2}{S^{(k)}}{B}
+    &= \begin{pmatrix} 0 \\ 0 \\ \delta_s^{(k)} \end{pmatrix} \cross \begin{pmatrix} F_{xS,R2}^{(k)} \\ 0 \\ 0 \end{pmatrix}
+    &= \begin{pmatrix} 0 \\ -m_s^{(k)}\, \delta_s^{(k)} \left( g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}} \right) \\ 0 \end{pmatrix} .
+  \label{eq:slosh-moment-R2}
+\end{equation}
+
+Adding both contributions, Eqs.~\eqref{eq:slosh-moment-R1} and \eqref{eq:slosh-moment-R2}, the perturbation moment about $\origin{B}$ produced by a slosh mass on the vehicle is
+\begin{equation}
+    \Delta \moment{S,R}{{}^{(k)}}{\origin{B}}{B} = \begin{pmatrix}
+        0 \\
+        m_s^{(k)}\, l_{xS^{(k)}}\, \sddot{\delta}_s^{(k)} - m_s^{(k)}\, \delta_s^{(k)} \left( g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}} \right) \\
+        0
+    \end{pmatrix}.
+  \label{eq:slosh-moment-tank}
+\end{equation}
+
+Under the same assumption of independent tanks, the total perturbation moment of the slosh tanks on the vehicle about $\origin{B}$ is the sum of the per-tank contributions of Eq.~\eqref{eq:slosh-moment-tank},
+\begin{equation}
+  \Delta\moment{s}{}{\origin{B}}{B} = \sum_{k=1}^{N_s} \Delta\moment{S,R}{{}^{(k)}}{\origin{B}}{B} = \sum_{k=1}^{N_s} \begin{pmatrix}
+        0 \\
+        m_s^{(k)}\, l_{xS^{(k)}}\, \sddot{\delta}_s^{(k)} - m_s^{(k)}\, \delta_s^{(k)} \left( g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}} \right) \\
+        0
+    \end{pmatrix}.
+  \label{eq:slosh-moment-set}
+\end{equation}
+Written per body-axis component,
+\begin{align}
+  \Delta M_{x,\text{slosh}} &= 0 , \label{eq:slosh-MxT-set}\\
+  \Delta M_{y,\text{slosh}} &= \sum_{k=1}^{N_s} m_s^{(k)}\left[ l_{xS^{(k)}}\,\sddot{\delta}_s^{(k)} - \delta_s^{(k)} \left( g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}} \right) \right] , \label{eq:slosh-MyT-set}\\
+  \Delta M_{z,\text{slosh}} &= 0 . \label{eq:slosh-MzT-set}
+\end{align}
+
+With respect to the contribution of the sloshing masses to flexibility, the reaction force of Eq.~\eqref{eq:slosh-R1-result} is applied at the tank mount point $T^{(k)}$, which is a structural node, and is therefore multiplied with the mode shape at that node. The reaction at $S^{(k)}$ produces no perturbation force, Eq.~\eqref{eq:slosh-R2-result}, but since the rolling support is displaced by $\delta_s^{(k)}$ from $T^{(k)}$, its trimmed force exerts a moment on the node, which is multiplied with the mode slope. This moment is the one about $T^{(k)}$, that is, the $\jhat{B}$ component of Eq.~\eqref{eq:slosh-moment-tank} about $\origin{B}$ minus the moment of the force translated from $T^{(k)}$ to $\origin{B}$, the latter being already accounted for by the weighting of the force with the mode shape,
+\begin{equation}
+  \Delta M_{yT,\text{slosh}}^{(k)}
+  = \Delta M_{y,\text{slosh}}^{(k)} + l_{xS^{(k)}}\,\Delta F_{zS,R1}^{(k)}
+  = -m_s^{(k)}\,\delta_s^{(k)}\left(g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}}\right),
+  \label{eq:slosh-My-node}
+\end{equation}
+with $\Delta M_{y,\text{slosh}}^{(k)}$ the $\jhat{B}$ component of Eq.~\eqref{eq:slosh-moment-tank}. The generalised force of the sloshing masses is then
+\begin{equation}
+  \begin{split}
+    Q_{p,s}^{(i)}
+    &= \sum_{k=1}^{N_s} \left[\psi_{zT^{(k)}}^{(i)}\,\Delta F_{zS,R1}^{(k)}
+      + \sigma_{yT^{(k)}}^{(i)}\,\Delta M_{yT,\text{slosh}}^{(k)}\right] \\
+    &= -\sum_{k=1}^{N_s} m_s^{(k)}\left[\psi_{zT^{(k)}}^{(i)}\,\sddot{\delta}_s^{(k)}
+      + \sigma_{yT^{(k)}}^{(i)}\,\delta_s^{(k)}\left(g\cos\left(\ssv\theta\right) + \ssv{\sdot{U}}\right)\right] .
+  \end{split}
+  \label{eq:slosh-Q-set}
+\end{equation}

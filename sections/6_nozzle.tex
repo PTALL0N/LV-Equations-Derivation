@@ -1,0 +1,969 @@
+\section{Engine Inertia (Tail-Wags-Dog) Force and Moment}
+\label{sec:twd}
+
+This section derives the pitch-plane force and moment produced by a cluster of $N_e$ gimballed nozzles, each modelled as a rigid pendulum swinging about a gimbal point on the thrust mount structure. A sketch of the engine problem is exposed in Figure~\ref{fig:nozzleforcepitch}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/nozzle/M5engineinertia.png}
+    \caption{Engine inertia dynamic diagrams in the pitch plane. The first image refers to the trimmed condition, and the second one to the perturbed one.}
+    \label{fig:nozzleforcepitch}
+\end{figure}
+
+The vehicle carries $N_e$ gimballed nozzles, indexed $j=1,\dots,N_e$, each of mass $m_{E^{(j)}}$, centre of mass $E$, and moment of inertia around their own centre of mass $\inertia{E^{(j)}}{B}$, which has been considered diagonal in body axes. Each nozzle is attached, through its gimbal, to a point $G^{(j)}$, defined in Eq.~\eqref{eq:t-pos-comp}, on the thrust structure, around which the nozzle is free to rotate. In this section the rotation is reduced to around $\jhat{B}$ due to the pitch-plane assumption. With this in mind, the rotation of nozzle $j$ relative to the elastic vehicle centreline is defined as
+\begin{equation}
+  \Phi_{yE^{(j)}} = \ssv{\beta}_y^{(j)} + \beta_y^{(j)},
+  \label{eq:twd-beta-def}
+\end{equation}
+where $\beta_{y0}^{(j)}$ is the trimmed nozzle deflection in the pitch plane and $\beta_{y}^{(j)}$ is the nozzle deflection relative to the trimmed value. Different from Eq.~\eqref{eq:t-Phi-def}, Eq.~\eqref{eq:twd-beta-def} does not include the thrust misalignment term. This happens since the thrust misalignment comes from flow imperfections such as asymmetric combustion or non-uniform nozzle geometry, rather than from the physical nozzle rotation. For upcoming use in the section, the derivatives of the total angle are extracted,
+\begin{equation}
+  \dot\Phi_{yE^{(j)}} = \dot\beta_y^{(j)},
+  \label{eq:twd-beta-dot-def}
+\end{equation}
+\begin{equation}
+  \ddot\Phi_{yE^{(j)}} = \ddot\beta_y^{(j)},
+  \label{eq:twd-beta-ddot-def}
+\end{equation}
+where the trimmed condition time derivatives are considered zero.
+
+With this in mind, the position of each centre of mass $E^{(j)}$ with respect to $G^{(j)}$ in body-fixed frame is defined as
+\begin{equation}
+  \pos{E^{(j)}}{G^{(j)}}{B}
+  = \begin{pmatrix}-l_E^{(j)} \cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\\0\\l_E^{(j)} \sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\end{pmatrix},
+  \label{eq:twd-cg-offset}
+\end{equation}
+where $l_E^{(j)}$ is fixed for each engine throughout the flight. Adding together the $G^{(j)}$ position, $E^{(j)}$ is defined with respect to the vehicle centre of mass as
+\begin{equation}
+  \pos{E^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix}-l_{xG^{(j)}}-l_{E^{(j)}} \cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\\0\\l_{zG^{(j)}} + \xi_{zG^{(j)}} +l_{E^{(j)}} \sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\end{pmatrix}.
+  \label{eq:twd-total-pos}
+\end{equation}
+Considering small angles $\Phi_{yE^{(j)}}$ and $\vartheta_{yG^{(j)}}$ and retaining only the terms that are linear in the nozzle deflection and in the elastic variables, the position of $E^{(j)}$ is reduced to
+\begin{equation}
+  \pos{E^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix}-l_{xG^{(j)}}-l_{E^{(j)}}\\0\\l_{zG^{(j)}} + \xi_{zG^{(j)}} +l_{E^{(j)}} \left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\end{pmatrix}.
+  \label{eq:twd-total-pos-lin}
+\end{equation}
+
+Because $E^{(j)}$ is not fixed in $B$, it carries both the elastic gimbal displacement and the engine rotation degree of freedom, its absolute velocity is obtained by applying the transport theorem to Eq.~\eqref{eq:twd-total-pos}. Writing $\apos{E^{(j)}}{B}=\apos{\origin{B}}{B}+\pos{E^{(j)}}{\origin{B}}{B}$ and differentiating in $I$,
+\begin{align}
+  \avel{E^{(j)}}{B}
+  &= \fder{\apos{E^{(j)}}{B}}{I} \notag
+  = \avel{\origin{B}}{B} + \fder{\pos{E^{(j)}}{\origin{B}}{B}}{I} \notag\\
+  &= \avel{\origin{B}}{B} + \fder{\pos{E^{(j)}}{\origin{B}}{B}}{B} + \angvel{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B} \notag\\
+  &= \avel{\origin{B}}{B} + \vel{E^{(j)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B}.
+  \label{eq:twd-vel-transport}
+\end{align}
+
+Differentiating Eq.~\eqref{eq:twd-vel-transport} again in $I$, and applying the transport theorem to $\vel{E^{(j)}}{\origin{B}}{B}$, leads to
+\begin{align}
+  &\aacc{E^{(j)}}{B}
+  = \fder{\avel{\origin{B}}{B}}{I} + \fder{\vel{E^{(j)}}{\origin{B}}{B}}{I} + \fder{\Big(\angvel{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B}\Big)}{I} = \notag\\
+   &\aacc{\origin{B}}{B} + \acc{E^{(j)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\vel{E^{(j)}}{\origin{B}}{B}
+   + \angacc{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\vel{E^{(j)}}{\origin{B}}{B}+\angvel{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B}\Big) = \notag\\
+  & \aacc{\origin{B}}{B} + \acc{E^{(j)}}{\origin{B}}{B} + 2\,\angvel{B}{I}{B}\cross\vel{E^{(j)}}{\origin{B}}{B} + \angacc{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B}\Big) .
+  \label{eq:twd-acc-transport}
+\end{align}
+
+The relative velocity and acceleration of $E^{(j)}$ with respect to
+$\origin{B}$ are extracted from Eq.~\eqref{eq:twd-total-pos}. Since
+$l_{xG^{(j)}}$, $l_{zG^{(j)}}$ and $l_{E^{(j)}}$ are fixed parameters, the
+relative velocity, taken in $B$, is
+\begin{equation}
+  \vel{E^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix}
+      l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}}+\sdot{\vartheta}_{yG^{(j)}}\right)\sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\\[4pt]
+      0\\[4pt]
+      \sdot{\xi}_{zG^{(j)}}
+        + l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}}+\sdot{\vartheta}_{yG^{(j)}}\right)\cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)
+    \end{pmatrix}.
+  \label{eq:twd-relvel}
+\end{equation}
+
+The relative acceleration is obtained by differentiating
+Eq.~\eqref{eq:twd-relvel} in $B$, which, by definition, yields
+\begin{equation}
+  \begin{split}
+    \acc{E^{(j)}}{\origin{B}}{B}
+    ={}& \begin{pmatrix}
+        \begin{aligned}
+          &l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}}+\sddot{\vartheta}_{yG^{(j)}}\right)\sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right) \\
+          &+ l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}}+\sdot{\vartheta}_{yG^{(j)}}\right)^{2}\cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)
+        \end{aligned}\\[4pt]
+        0\\[4pt]
+        \begin{aligned}
+          &l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}}+\sddot{\vartheta}_{yG^{(j)}}\right)\cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right) \\
+          &- l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}}+\sdot{\vartheta}_{yG^{(j)}}\right)^{2}\sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)
+        \end{aligned}
+      \end{pmatrix} \\[8pt]
+    &+ \begin{pmatrix}
+        0\\[4pt]
+        0\\[4pt]
+        \sddot{\xi}_{zG^{(j)}}
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-relacc}
+\end{equation}
+
+Assuming small angles $\Phi_{yE^{(j)}}$ and $\vartheta_{yG^{(j)}}$ and retaining only the terms that are linear in the nozzle deflection and in the elastic variables, the relative velocity and acceleration reduce to
+\begin{equation}
+  \vel{E^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix}
+      0\\
+      0\\
+      \sdot{\xi}_{zG^{(j)}}
+        + l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}} + \sdot{\vartheta}_{yG^{(j)}}\right)
+    \end{pmatrix},
+  \label{eq:twd-relvel-lin}
+\end{equation}
+\begin{equation}
+  \acc{E^{(j)}}{\origin{B}}{B}
+  = \begin{pmatrix}
+      0\\[4pt]
+      0\\[4pt]
+      \sddot{\xi}_{zG^{(j)}}
+        + l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}} + \sddot{\vartheta}_{yG^{(j)}}\right)
+    \end{pmatrix}.
+  \label{eq:twd-relacc-lin}
+\end{equation}
+
+Considering that the nozzle dynamics are defined as a pendulum model, the mechanics are more straightforward to extract using the moment equation than the force equation. With this in mind, the moment equation around the gimbal point is defined as the moment around the engine centre of mass plus the transport term from the centre of mass of the nozzle and the gimbal point, leading to
+\begin{equation}
+  \sum\vect{M}_{G^{(j)}}
+  = \sum\vect{M}_{E^{(j)}}
+  + \pos{E^{(j)}}{G^{(j)}}{B}\cross(m_{E^{(j)}}\aacc{E}{B}).
+  \label{eq:twd-moment-G}
+\end{equation}
+
+The moment around $E^{(j)}$ is defined using the Euler equation leading to
+\begin{equation}
+  \sum\vect{M}_{E^{(j)}}
+  = \fder{\inertia{E^{(j)}}{B}\,\angvel{E^{(j)}}{I}{B}}{B}
+  + \angvel{E^{(j)}}{I}{B}\cross\left(\inertia{E^{(j)}}{B}\,\angvel{E^{(j)}}{I}{B}\right),
+  \label{eq:twd-moment-E}
+\end{equation}
+which, retaining only the linear terms, leads to
+\begin{equation}
+  \sum\vect{M}_{E^{(j)}}
+  = \inertia{E^{(j)}}{B}\,\angacc{E^{(j)}}{I}{B}.
+  \label{eq:twd-moment-E-lin}
+\end{equation} 
+
+From the free body diagram exposed in Figure~\ref{fig:nozzleforcepitch}, the torques acting on the nozzle about the gimbal point are the actuator torque, the gimbal damping torque, gravity and the thrust misalignment disturbance torque, such that
+\begin{equation}
+  \sum\vect{M}_{G^{(j)}}
+  = \moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+  + \moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B}
+  + \moment{g}{E^{(j)}}{G^{(j)}}{B}
+  + \moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}.
+  \label{eq:twd-moment-G-sum}
+\end{equation}
+One may ask, why is there no nominal thrust component in this expression, and that is because ideally it is directly directed in the direction of $\pos{E^{(j)}}{G^{(j)}}{}$, leading to no moment. However, flow imperfections such as asymmetric combustion or non-uniform nozzle geometry make the thrust deviate from that direction by a thrust misalignment angle $\beta_{dy}^{(j)}$ in the pitch plane, which is treated as a disturbance separate from the physical nozzle rotation. This misalignment generates a disturbance moment about the gimbal, which plays one of the most important roles, as the actuators need to be properly sized to ensure its impact is mitigated.
+
+The actuator moment depends on the nozzle states, and its exact form is set by the specific actuator type and by the level of fidelity required of the model. Since the nozzle rotation is restricted to the pitch plane, the actuator moment about the gimbal $G^{(j)}$ only has a component along $\jhat{B}$. To simplify the extraction of this term, the linear actuator model is considered to consist of a trimmed component and a perturbed one, such that the final equation is
+\begin{equation}
+  \moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+  = \begin{pmatrix}
+      0 \\
+      \ssv{M_{y,\mathrm{act}}} \\
+      0
+    \end{pmatrix}
+  + \begin{pmatrix}
+      0 \\ M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right) \\
+      0
+    \end{pmatrix}.
+  \label{eq:twd-moment-act}
+\end{equation}
+
+The thrust misalignment moment also acts along $\jhat{B}$ only, due to the pitch-plane assumption. As for the actuator moment, it is considered to be a function of the misalignment disturbance angle, such that
+\begin{equation}
+  \moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}
+  = \begin{pmatrix}
+      0 \\ M_{y,\mathrm{dist}}\left(\beta_{dy}^{(j)}\right) \\
+      0
+    \end{pmatrix}.
+  \label{eq:twd-moment-dist}
+\end{equation}
+In the trimmed condition the thrust misalignment is considered to be zero, and therefore the moment it generates is also zero.
+
+The damping torque is defined using the equation
+\begin{equation}
+  \moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B} = 
+  \begin{pmatrix}
+      0 \\ - c_{E^{(j)}} \dot\beta_y^{(j)} \\ 0
+  \end{pmatrix},
+  \label{eq:twd-moment-damp}
+\end{equation}
+where $c_{E^{(j)}}$ is the viscous coefficient of the device. In this case, the damping device is considered to be installed between the structure and the nozzle, which causes only the relative rotation to be accounted for, discarding the flexible term. 
+
+With respect to the gravity term, it is computed as the torque caused by the gravity perturbation force at $E^{(j)}$, about $G^{(j)}$,
+\begin{equation}
+  \moment{\mathrm{g}}{E^{(j)}}{G^{(j)}}{B}
+  = \pos{E^{(j)}}{G^{(j)}}{B}\cross\force{g}{E^{(j)}}{B},
+  \label{eq:twd-moment-grav-init}
+\end{equation}
+where the gravity force follows from Eq.~\eqref{eq:gr-steady}, as
+\begin{equation}
+  \force{g}{E^{(j)}}{B} = -m_{E^{(j)}}\;g\,\begin{pmatrix}\cos\left(\ssv\theta + \theta\right) \\ 0 \\\sin\left(\ssv\theta + \theta\right)\end{pmatrix}.
+  \label{eq:twd-force-grav}
+\end{equation}
+Substituting in Eq.~\eqref{eq:twd-moment-grav-init} and combining the trigonometric functions, leads to
+\begin{equation}
+  \moment{\mathrm{g}}{E^{(j)}}{G^{(j)}}{B}
+  = -m_{E^{(j)}}\,g\,l_E^{(j)}
+  \begin{pmatrix}
+    0\\[2pt]
+    \sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}+\ssv\theta + \theta\right)\\[2pt]
+    0
+  \end{pmatrix}.
+  \label{eq:twd-moment-grav}
+\end{equation}
+
+Taking all the previous into account, the perturbed nozzle dynamics from the
+trimmed condition are defined using Eq.~\eqref{eq:twd-moment-G} as
+\begin{align}
+   \Delta\moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+  + \Delta\moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B}
+  + \Delta\moment{g}{E^{(j)}}{G^{(j)}}{B}
+  + \Delta\moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}
+    =  \notag\\
+    \inertia{E^{(j)}}{B}\,\Delta\angacc{E^{(j)}}{I}{B}
+     + \Delta\left(\pos{E^{(j)}}{G^{(j)}}{B}\cross(m_{E^{(j)}}\,\aacc{E}{B})\right),
+  \label{eq:twd-moment-G-delta}
+\end{align}
+with
+\begin{align}
+  \Delta\moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+    &= \moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+     - \ssv{\moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}}, \\
+  \Delta\moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B}
+    &= \moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B}
+     - \ssv{\moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B}}, \\
+  \Delta\moment{g}{E^{(j)}}{G^{(j)}}{B}
+    &= \moment{g}{E^{(j)}}{G^{(j)}}{B}
+     - \ssv{\moment{g}{E^{(j)}}{G^{(j)}}{B}}, \\
+  \Delta\moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}
+    &= \moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}
+     - \ssv{\moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}}, \\
+  \Delta\angacc{E^{(j)}}{I}{B}
+    &= \angacc{E^{(j)}}{I}{B}
+     - \ssv{\angacc{E^{(j)}}{I}{B}}, \\
+  \Delta\left(\pos{E^{(j)}}{G^{(j)}}{B}\cross(m_{E^{(j)}}\,\aacc{E}{B})\right)
+    &= \pos{E^{(j)}}{G^{(j)}}{B}\cross(m_{E^{(j)}}\,\aacc{E}{B})
+     - \ssv{\pos{E^{(j)}}{G^{(j)}}{B}}\cross \ssv{(m_{E^{(j)}}\,\aacc{E}{B})}.
+\end{align}
+
+The actuator moment term is extracted straightforwardly as
+\begin{align}
+  \Delta \moment{\mathrm{act}}{E^{(j)}}{G^{(j)}}{B}
+    &= \begin{pmatrix}
+      0 \\
+      \ssv{M_{y,\mathrm{act}}} \\
+      0
+    \end{pmatrix}
+    + \begin{pmatrix}
+      0 \\ M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right) \\
+      0
+    \end{pmatrix}
+    - \begin{pmatrix}
+      0 \\
+      \ssv{M_{y,\mathrm{act}}} \\
+      0
+    \end{pmatrix} \notag\\
+    &= \begin{pmatrix}
+      0 \\ M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right) \\
+      0
+    \end{pmatrix}
+  \label{eq:twd-moment-act-delta}
+\end{align}
+
+Since the trimmed thrust misalignment and the moment it generates are zero, the delta of the thrust misalignment moment only contains the perturbation term,
+\begin{equation}
+  \Delta \moment{\mathrm{ma}}{E^{(j)}}{G^{(j)}}{B}
+    = \begin{pmatrix}
+      0 \\ M_{y,\mathrm{dist}}\left(\beta_{dy}^{(j)}\right) \\
+      0
+    \end{pmatrix}.
+  \label{eq:twd-moment-dist-delta}
+\end{equation}
+
+The damping moment term is directly defined as
+\begin{equation}
+  \Delta \moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B} = \moment{\mathrm{damp}}{E^{(j)}}{G^{(j)}}{B} = 
+  \begin{pmatrix}
+      0 \\ - c_{E^{(j)}} \dot\beta_y^{(j)} \\ 0
+  \end{pmatrix}.
+  \label{eq:twd-moment-damp-delta}
+\end{equation}
+
+The gravity term is usually simplified by considering close to straight vertical flight, for which the trimmed pitch angle $\ssv{\theta}$ is much smaller than one and the trimmed elastic rotation is neglected. Expanding to first order in $\beta_y^{(j)}$ and $\theta$ yields
+\begin{align}
+  \Delta\moment{\mathrm{g}}{E^{(j)}}{G^{(j)}}{B}
+    &= \pos{E^{(j)}}{G^{(j)}}{B}\cross\left(m_{E^{(j)}}\,\vecf{g}{B}\right)
+     - \ssv{\pos{E^{(j)}}{G^{(j)}}{B}}\cross\ssv{\left(m_{E^{(j)}}\,\vecf{g}{B}\right)} \notag\\
+    &= -m_{E^{(j)}}\,g\,l_E^{(j)}
+    \begin{pmatrix}
+      0\\[2pt]
+      \sin\left(\ssv{\beta_y}^{(j)}+\beta_y^{(j)}+\vartheta_{yG^{(j)}}+\ssv{\theta}+\theta\right)
+        - \sin\left(\ssv{\beta_y}^{(j)}+\ssv{\theta}\right)\\[2pt]
+      0
+    \end{pmatrix} \notag\\
+    &= -m_{E^{(j)}}\,g\,l_E^{(j)}\cos\left(\ssv{\beta_y}^{(j)}+\ssv{\theta}\right)
+    \begin{pmatrix}
+      0\\[2pt]
+      \beta_y^{(j)} + \vartheta_{yG^{(j)}} + \theta\\[2pt]
+      0
+    \end{pmatrix} \notag\\
+    &= -m_{E^{(j)}}\,g\,l_E^{(j)}
+    \begin{pmatrix}
+      0\\[2pt]
+      \beta_y^{(j)} + \vartheta_{yG^{(j)}} + \theta\\[2pt]
+      0
+    \end{pmatrix}.
+  \label{eq:twd-moment-grav-delta}
+\end{align}
+
+To derive the angular acceleration term, first the nozzle angular velocity with respect to the inertial frame is obtained by
+composing the rotation of the nozzle with respect to the body frame and the
+rotation of the body frame itself
+\begin{equation}
+  \angvel{E^{(j)}}{I}{B}
+  = \angvel{E^{(j)}}{G^{(j)}}{B} + \angvel{G^{(j)}}{B}{B} + \angvel{B}{I}{B}
+  = \begin{pmatrix}
+      0\\
+      \dot\Phi_{yE^{(j)}} + \sdot{\vartheta}_{yG^{(j)}} + Q \\
+      0
+    \end{pmatrix}.
+  \label{eq:twd-omega-E}
+\end{equation}
+Since all rotations take place about $\jhat{B}$, the derivative in $I$ and in $B$ coincide, making the perturbation reduce to
+\begin{equation}
+  \begin{split}
+    \Delta\angacc{E^{(j)}}{I}{B}
+    &= \angacc{E^{(j)}}{I}{B}
+     - \ssv{\angacc{E^{(j)}}{I}{B}} \\
+    &= \begin{pmatrix}
+         0\\
+         \sddot{\theta} + \sddot{\vartheta}_{yG^{(j)}} + \sddot{\beta}_y^{(j)}\\
+         0
+       \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-alpha-E-delta}
+\end{equation}
+
+The last term related to the acceleration is extracted for both trimmed and perturbed cases to ensure traceability. With this in mind, from Eq.~\eqref{eq:twd-acc-transport}, it is clear that the last term can be dropped, as it is nonlinear, leading to
+\begin{equation}
+  \aacc{E}{B}
+  = \aacc{\origin{B}}{B} + \acc{E^{(j)}}{\origin{B}}{B}
+  + 2\,\angvel{B}{I}{B}\cross\vel{E^{(j)}}{\origin{B}}{B}
+  + \angacc{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B}.
+  \label{eq:twd-acc-transport-lin}
+\end{equation}
+Now, substituting the translational dynamics of $\origin{B}$ from
+Eqs.~\eqref{eq:Fx}--\eqref{eq:Fz} in the pitch plane ($V=P=R=0$), the angular
+velocity and acceleration of the body frame, the linearised relative
+velocity and acceleration of $E^{(j)}$, Eqs.~\eqref{eq:twd-relvel-lin} and
+\eqref{eq:twd-relacc-lin}, and the position of $E^{(j)}$ from
+Eq.~\eqref{eq:twd-total-pos} leads to
+\begin{equation}
+  \begin{split}
+    \aacc{E}{B}
+    ={}& \begin{pmatrix}
+        \sdot{U} + QW\\[2pt] 0\\[2pt] \sdot{W} - QU
+      \end{pmatrix}
+    + \begin{pmatrix}
+        0\\[2pt] 0\\[2pt]
+        \sddot{\xi}_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}} + \sddot{\vartheta}_{yG^{(j)}}\right)
+      \end{pmatrix} \\[8pt]
+    &+ 2Q\begin{pmatrix}
+        \sdot{\xi}_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}} + \sdot{\vartheta}_{yG^{(j)}}\right)\\[2pt] 0\\[2pt] 0
+      \end{pmatrix}
+    + \sdot{Q}\begin{pmatrix}
+        l_{zG^{(j)}} + \xi_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\Phi_{yE^{(j)}} + \vartheta_{yG^{(j)}}\right)\\[2pt]
+        0\\[2pt]
+        l_{xG^{(j)}} + l_{E^{(j)}}
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-acc-sub-lin}
+\end{equation}
+Multiplying the acceleration of $E^{(j)}$ by the nozzle mass and taking the cross
+product with the position of $E^{(j)}$ with respect to $G^{(j)}$,
+Eq.~\eqref{eq:twd-cg-offset}, only the component along $\jhat{B}$ survives in the
+pitch plane. Denoting by $a_x$ and $a_z$ the components of $\aacc{E}{B}$ along
+$\ihat{B}$ and $\khat{B}$, this yields
+\begin{equation}
+  \begin{split}
+    \pos{E^{(j)}}{G^{(j)}}{B}\cross\left(m_{E^{(j)}}\,\aacc{E}{B}\right)
+    &= m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      -\cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\\ 0\\ \sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)
+    \end{pmatrix}
+    \cross
+    \begin{pmatrix} a_x\\ 0\\ a_z \end{pmatrix} \\[6pt]
+    &= m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      0\\[2pt]
+      \sin\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\,a_x + \cos\left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\,a_z\\[2pt]
+      0
+    \end{pmatrix},
+  \end{split}
+  \label{eq:twd-transport-cross}
+\end{equation}
+which for small $\Phi_{yE^{(j)}}$ and $\vartheta_{yG^{(j)}}$ reduces to
+\begin{equation}
+  \pos{E^{(j)}}{G^{(j)}}{B}\cross\left(m_{E^{(j)}}\,\aacc{E}{B}\right)
+  = m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      0\\[2pt]
+      \left(\Phi_{yE^{(j)}}+\vartheta_{yG^{(j)}}\right)\,a_x + a_z\\[2pt]
+      0
+    \end{pmatrix}.
+  \label{eq:twd-transport-cross-lin}
+\end{equation}
+Substituting the components of Eq.~\eqref{eq:twd-acc-sub-lin}, and only retaining
+the linear terms leads to
+\begin{equation}
+  \pos{E^{(j)}}{G^{(j)}}{B}\cross\left(m_{E^{(j)}}\,\aacc{E}{B}\right)
+  = m_{E^{(j)}}\,l_{E^{(j)}}
+  \begin{pmatrix}
+    0\\[2pt]
+    \begin{aligned}
+      &\sdot{U} \left(\Phi_{yE^{(j)}} + \vartheta_{yG^{(j)}}\right) + \sdot{W} - QU + \sddot{\xi}_{zG^{(j)}}
+        + l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}} + \sddot{\vartheta}_{yG^{(j)}}\right) \\
+      &+ \sdot{Q}\left(l_{xG^{(j)}} + l_{E^{(j)}}\right)
+    \end{aligned}\\[2pt]
+    0
+  \end{pmatrix}.
+  \label{eq:twd-transport-sub-lin}
+\end{equation}
+For the trimmed case, the same expression is used with the trimmed components.
+At the trimmed condition the nozzle deflection, the elastic deflection and the
+body pitch rate are constant, so that
+$\ssv{\sddot{\xi}_{zG^{(j)}}}=\ssv{\sddot{\vartheta}_{yG^{(j)}}}
+=\ssv{\sddot{\Phi}_{yE^{(j)}}}=\ssv{\sdot{Q}}=0$ and the relative velocity of
+$E^{(j)}$ vanishes. Only the acceleration of $\origin{B}$ remains, leading to
+\begin{equation}
+  \ssv{\pos{E^{(j)}}{G^{(j)}}{B}}\cross\ssv{\left(m_{E^{(j)}}\,\aacc{E}{B}\right)}
+  = m_{E^{(j)}}\,l_{E^{(j)}}
+  \begin{pmatrix}
+    0\\[2pt]
+    \ssv{\sdot{U}} \ssv{\beta}_y^{(j)} + \ssv{\sdot{W}} - \ssv{Q}\,\ssv{U}\\[2pt]
+    0
+  \end{pmatrix}.
+  \label{eq:twd-transport-trim}
+\end{equation}
+subtracting both equations, and neglecting the products of perturbations and considering $\ssv{\beta_y}^{(j)}$ a small value, the
+final result is
+\begin{equation}
+    \Delta\left(\pos{E^{(j)}}{G^{(j)}}{B}\cross\left(m_{E^{(j)}}\,\aacc{E}{B}\right)\right)
+    = m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      0\\[2pt]
+      \begin{aligned}
+        &\ssv{\sdot{U}}\left(\beta_y^{(j)} + \vartheta_{yG^{(j)}}\right) + \sdot{w} - \ssv{U}\, \sdot{\theta} + \sddot{\xi}_{zG^{(j)}} \\
+        &+ l_{E^{(j)}}\left(\sddot{\beta}_y^{(j)} + \sddot{\vartheta}_{yG^{(j)}}\right)
+          + \sddot{\theta}\left(l_{xG^{(j)}} + l_{E^{(j)}}\right)
+      \end{aligned}\\[2pt]
+      0
+    \end{pmatrix}.
+  \label{eq:twd-transport-delta}
+\end{equation}
+
+Since all the moments act along $\jhat{B}$, substituting
+Eqs.~\eqref{eq:twd-moment-damp-delta}, \eqref{eq:twd-moment-grav-delta},
+\eqref{eq:twd-alpha-E-delta} and \eqref{eq:twd-transport-delta} in
+Eq.~\eqref{eq:twd-moment-G-delta} leads to the scalar perturbed nozzle equation
+\begin{equation}
+  \begin{split}
+    &M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right)
+      + M_{y,\mathrm{dist}}\left(\beta_{dy}^{(j)}\right)
+      - c_{E^{(j)}}\sdot{\beta}_y^{(j)}
+      - m_{E^{(j)}}\,g\,l_{E^{(j)}}\left(\beta_y^{(j)} + \vartheta_{yG^{(j)}} + \theta\right) = I_{yy}^{(j)}\left(\sddot{\theta} + \sddot{\vartheta}_{yG^{(j)}}
+      + \sddot{\beta}_y^{(j)}\right) \\
+    &\qquad+ m_{E^{(j)}}\,l_{E^{(j)}}\Big[\ssv{\sdot{U}}\left(\beta_y^{(j)} + \vartheta_{yG^{(j)}}\right) + \sdot{w}
+      - \ssv{U}\,\sdot{\theta} + \sddot{\xi}_{zG^{(j)}}
+      + l_{E^{(j)}}\left(\sddot{\beta}_y^{(j)} + \sddot{\vartheta}_{yG^{(j)}}\right)
+      + \sddot{\theta}\left(l_{xG^{(j)}} + l_{E^{(j)}}\right)\Big].
+  \end{split}
+  \label{eq:twd-perturbed-sub}
+\end{equation}
+Collecting the nozzle deflection terms on the left-hand side and the vehicle,
+elastic, gravity and thrust misalignment terms on the right-hand side, the perturbed dynamics read
+\begin{equation}
+  \begin{split}
+    &I_{yyG^{(j)}}\,\sddot{\beta}_y^{(j)}
+      + c_{E^{(j)}}\,\sdot{\beta}_y^{(j)}
+      + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)} \\
+    &\quad= M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right)
+      + M_{y,\mathrm{dist}}\left(\beta_{dy}^{(j)}\right)
+      - m_{E^{(j)}}\,g\,l_{E^{(j)}}\,\theta
+      + m_{E^{(j)}}\,l_{E^{(j)}}\,\ssv{U}\,\sdot{\theta} \\
+    &\qquad- \left(I_{yyG^{(j)}} + m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\right)\sddot{\theta}
+      - m_{E^{(j)}}\,l_{E^{(j)}}\,\sdot{w} \\
+    &\qquad- m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\vartheta_{yG^{(j)}}
+      - I_{yyG^{(j)}}\,\sddot{\vartheta}_{yG^{(j)}} \\
+    &\qquad- m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\xi}_{zG^{(j)}},
+  \end{split}
+  \label{eq:twd-perturbed-dyn}
+\end{equation}
+where $I_{yyE^{(j)}}$ is the $\jhat{B}\jhat{B}$ component of $\inertia{E^{(j)}}{B}$,
+and $I_{yyG^{(j)}} = I_{yyE^{(j)}} + m_{E^{(j)}}\,l_{E^{(j)}}^{2}$ is the moment of
+inertia of the nozzle about the gimbal $G^{(j)}$. 
+
+These dynamics represent the movement that the nozzle makes around the gimbal. However, because the nozzle mass is small compared with that of the vehicle, these dynamics are commonly neglected, and the actuator is assumed to be stiff enough to impose the commanded deflection, such that $\beta_y^{(j)}$ follows the command through a low-order linear filter. This case is formerly known as the prescribed-motion assumption, through which the nozzle dynamics are defined in a feed-forward path to the vehicle dynamics. This is a reasonable simplification for stiff vehicles, but it may not hold for slender, flexible launchers, where the bending motion at the gimbal station can excite the nozzle, and the resulting reaction can couple the actuator with the bending modes. For the present work, this prescribed motion assumption has been selected to reduce the complexity of the model, avoiding unnecessary actuator dynamics discussions. 
+
+With the previous in mind, the usual actuator linear moment is defined as
+\begin{equation}
+M_{y,\mathrm{act}}\left(\beta_y^{(j)},\,\sdot{\beta}_y^{(j)},\,\sddot{\beta}_y^{(j)}\right) = k_a \left( \beta_{yc}^{(j)} - \beta_y^{(j)} \right) - c_a \beta_y^{(j)},
+\end{equation}
+where $\beta_{yc}^{(j)}$ is the commanded deflection with respect to the trimmed deflection, and $k_a$ and $c_a$ are the linear gains of the actuator model. Substituting the actuator moment into Eq.~\eqref{eq:twd-perturbed-dyn} and collecting the nozzle states on the left-hand side leads to
+\begin{equation}
+  I_{yyG^{(j)}}\,\sddot{\beta}_y^{(j)}
+  + \left(c_{E^{(j)}} + c_a\right)\sdot{\beta}_y^{(j)}
+  + \left[k_a + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\right]\beta_y^{(j)}
+  = k_a\,\beta_{yc}^{(j)}.
+  \label{eq:twd-prescribed-dyn}
+\end{equation}
+Here the vehicle and elastic terms on the right-hand side of Eq.~\eqref{eq:twd-perturbed-dyn} have been neglected, which holds when the resulting deflection error is small compared with the commanded deflection, and the pendulum stiffness is negligible against the actuator stiffness,
+\begin{equation}
+    k_a \gg m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right). 
+    \label{eq:twd-cond-stiff}
+\end{equation}
+Dividing by the nozzle inertia, the nozzle deflection follows the command as a second-order filter,
+\begin{equation}
+  \sddot{\beta}_y^{(j)} + 2\,\zeta_a\,\omega_a\,\sdot{\beta}_y^{(j)} + \omega_a^{2}\,\beta_y^{(j)} = \omega_a^{2}\,\beta_{yc}^{(j)},
+  \label{eq:twd-actuator-filter}
+\end{equation}
+with the natural frequency and damping ratio of the actuator defined as
+\begin{align}
+  \omega_a^{2} &= \frac{k_a}{I_{yyG^{(j)}}} , \label{eq:twd-omega-a}\\
+  2\,\zeta_a\,\omega_a &= \frac{c_{E^{(j)}} + c_a}{I_{yyG^{(j)}}} . \label{eq:twd-zeta-a}
+\end{align}
+
+
+Similarly to the procedure followed in Section~\ref{sec:slosh}, the frozen body derivation is presented next. During Section \ref{sec:rigidbody} the vehicle is considered as a rigid body accelerating through space with a mass and centre of mass, which already considers the nozzles. This mandates that the nozzle dynamics need to be derived relative to that rigid body condition to avoid duplicating inertial terms. 
+
+To extract the reaction force that the nozzle exerts on the rest of the vehicle, the relative dynamics between two perturbed cases are compared: one in which the nozzle remains attached to the trimmed deflection $\ssv{\beta}_y^{(j)}$, which is how the nozzle has been considered in the rigid body equations of Section \ref{sec:rigidbody}, and one in which it is free to rotate by $\beta_y^{(j)}$. 
+
+With this in mind, the reaction force of the nozzle on the vehicle is computed as the difference between these two states. Using the free-body diagram of Figure~\ref{fig:nozzleforcepitch}, the force at point $E^{(j)}$ is defined as
+\begin{equation}
+    \sum \force{E}{E^{(j)}}{B} = m_{E^{(j)}}\,\aacc{E^{(j)}}{B} - \force{g}{E^{(j)}}{B},
+  \label{eq:twd-force-E}
+\end{equation}
+and due to the rigid body connection between $E^{(j)}$ and $G^{(j)}$, the force is directly transmitted into the vehicle structure. This leads to equal and opposite sign reaction forces at the engine gimbal, leading to
+\begin{equation}
+    \force{E,R}{G^{(j)}}{B} = - \sum \force{E}{E^{(j)}}{B} = \force{g}{E^{(j)}}{B} - m_{E^{(j)}}\,\aacc{E^{(j)}}{B}.
+  \label{eq:twd-force-gimbal}
+\end{equation}
+From this expression, the contribution of the nozzle dynamics to the rigid body dynamics is obtained as
+\begin{equation}
+    \Delta \force{E,R}{G^{(j)}}{B} = \Delta \force{g}{E^{(j)}}{B} - m_{E^{(j)}}\, \left( \aacc{E^{(j)}}{B} - \aacc{E^{(j)}}{B}_{r} \right),
+  \label{eq:twd-force-delta}
+\end{equation}
+where the subindex $r$ denotes the acceleration for the acceleration case with perturbed rigid body dynamics and trimmed nozzle deflection. 
+
+The gravitational force term is independent of the engine rotation, as it is strictly dependent on the attitude, leading to
+\begin{equation}
+    \Delta \force{g}{E^{(j)}}{B} = \tens{0_{3\times 1}}.
+\end{equation}
+
+With respect to the acceleration term, expanding and retaining the linear terms leads to
+\begin{equation}
+\begin{split}
+    \aacc{E^{(j)}}{B} - \aacc{E_r^{(j)}}{B} ={}& \aacc{\origin{B}}{B} + \acc{E^{(j)}}{\origin{B}}{B}
+      + 2\,\angvel{B}{I}{B}\cross\vel{E^{(j)}}{\origin{B}}{B}
+      + \angacc{B}{I}{B}\cross\pos{E^{(j)}}{\origin{B}}{B} \\
+    - \left( &\aacc{\origin{B}}{B} + \acc{E_r^{(j)}}{\origin{B}}{B}
+      + 2\,\angvel{B}{I}{B}\cross\vel{E_r^{(j)}}{\origin{B}}{B}
+      + \angacc{B}{I}{B}\cross\pos{E_r^{(j)}}{\origin{B}}{B} \right) \\
+    ={}& \acc{E^{(j)}}{\origin{B}}{B} - \acc{E_r^{(j)}}{\origin{B}}{B}
+      + 2\,\angvel{B}{I}{B}\cross\left( \vel{E^{(j)}}{\origin{B}}{B} - \vel{E_r^{(j)}}{\origin{B}}{B} \right) \\
+    &+ \angacc{B}{I}{B}\cross\left( \pos{E^{(j)}}{\origin{B}}{B} - \pos{E_r^{(j)}}{\origin{B}}{B} \right).
+\end{split}
+  \label{eq:twd-accdiff-expanded}
+\end{equation}
+
+The relative acceleration term is expanded using Eq.~\eqref{eq:twd-relacc-lin}, leading to
+\begin{equation}
+  \begin{split}
+    \acc{E^{(j)}}{\origin{B}}{B} - \acc{E_r^{(j)}}{\origin{B}}{B}
+    ={}& \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        \sddot{\xi}_{zG^{(j)}} + l_{E^{(j)}}\left(\sddot{\beta}_y^{(j)} + \sddot{\vartheta}_{yG^{(j)}}\right)
+      \end{pmatrix}
+      - \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        \sddot{\xi}_{zG^{(j)}} + l_{E^{(j)}}\,\sddot{\vartheta}_{yG^{(j)}}
+      \end{pmatrix} \\[4pt]
+    ={}& \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-relacc-diff}
+\end{equation}
+
+The relative velocity is computed from Eq.~\eqref{eq:twd-relvel-lin}, applied to $E^{(j)}$ and to the reference point $E_r^{(j)}$, giving
+\begin{equation}
+  \begin{split}
+    \vel{E^{(j)}}{\origin{B}}{B} - \vel{E_r^{(j)}}{\origin{B}}{B}
+    ={}& \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        \sdot{\xi}_{zG^{(j)}} + l_{E^{(j)}}\left(\sdot{\beta}_y^{(j)} + \sdot{\vartheta}_{yG^{(j)}}\right)
+      \end{pmatrix}
+      - \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        \sdot{\xi}_{zG^{(j)}} + l_{E^{(j)}}\,\sdot{\vartheta}_{yG^{(j)}}
+      \end{pmatrix} \\[4pt]
+    ={}& \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\sdot{\beta}_y^{(j)}
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-relvel-diff}
+\end{equation}
+The Coriolis term then follows as
+\begin{equation}
+    2\,\angvel{B}{I}{B}\cross\left(\vel{E^{(j)}}{\origin{B}}{B} - \vel{E_r^{(j)}}{\origin{B}}{B}\right)
+    = 2\begin{pmatrix}
+        0\\[2pt]
+        \sdot{\theta}\\[2pt]
+        0
+      \end{pmatrix}
+      \cross
+      \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\sdot{\beta}_y^{(j)}
+      \end{pmatrix} = \begin{pmatrix}
+        2\,l_{E^{(j)}}\,\sdot{\theta}\,\sdot{\beta}_y^{(j)}\\[2pt]
+        0\\[2pt]
+        0
+      \end{pmatrix} \approx \tens {0}_{3\times1},
+  \label{eq:twd-coriolis}
+\end{equation}
+where the pitch rate and nozzle rate have been dropped, as both are of perturbation order. 
+
+The position difference between $E^{(j)}$ and the reference point $E_r^{(j)}$ follows from the linearised positions as
+\begin{equation}
+  \begin{split}
+    \pos{E^{(j)}}{\origin{B}}{B} - \pos{E_r^{(j)}}{\origin{B}}{B}
+    &= \begin{pmatrix}
+        -l_{xG^{(j)}}-l_{E^{(j)}}\\[2pt]
+        0\\[2pt]
+        l_{zG^{(j)}} + \xi_{zG^{(j)}} + l_{E^{(j)}}\left(\ssv{\beta_y}^{(j)} + \beta_y^{(j)}+\vartheta_{yG^{(j)}}\right)
+      \end{pmatrix}
+      -
+      \begin{pmatrix}
+        -l_{xG^{(j)}}-l_{E^{(j)}}\\[2pt]
+        0\\[2pt]
+        l_{zG^{(j)}} + \xi_{zG^{(j)}} + l_{E^{(j)}}\left(\ssv{\beta_y}^{(j)} + \vartheta_{yG^{(j)}}\right)
+      \end{pmatrix} \\[4pt]
+    &= \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\beta_y^{(j)}
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-posdiff}
+\end{equation}
+The angular acceleration term then follows as
+\begin{equation}
+  \begin{split}
+    \angacc{B}{I}{B}\cross\left(\pos{E^{(j)}}{\origin{B}}{B} - \pos{E_r^{(j)}}{\origin{B}}{B}\right)
+    &= \begin{pmatrix}
+        0\\[2pt]
+        \sddot{\theta}\\[2pt]
+        0
+      \end{pmatrix}
+      \cross
+      \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\beta_y^{(j)}
+      \end{pmatrix} = \begin{pmatrix}
+        l_{E^{(j)}}\,\sddot{\theta}\,\beta_y^{(j)}\\[2pt]
+        0\\[2pt]
+        0
+      \end{pmatrix} \approx \tens{0}_{3\times1}.
+  \end{split}
+  \label{eq:twd-euler}
+\end{equation}
+where, as for the Coriolis term, the pitch angular acceleration and nozzle rate have been dropped, as both are of perturbation order.
+
+Combining Eqs.~\eqref{eq:twd-relacc-diff}, \eqref{eq:twd-coriolis} and \eqref{eq:twd-euler}, the acceleration difference reduces at first order to
+\begin{equation}
+    \aacc{E^{(j)}}{B} - \aacc{E_r^{(j)}}{B}
+    = \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}
+      \end{pmatrix}.
+  \label{eq:twd-accdiff}
+\end{equation}
+Substituting into Eq.~\eqref{eq:twd-force-delta} the delta force at the gimbal is
+\begin{equation}
+  \Delta \force{E,R}{G^{(j)}}{B}
+  = \begin{pmatrix}
+      0\\[2pt]
+      0\\[2pt]
+      -\,m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}
+    \end{pmatrix}.
+  \label{eq:twd-force-result}
+\end{equation}
+The components of the tail-wags-dog force effects are therefore
+\begin{align}
+  \Delta F_{x,\text{TWD}}^{(j)} &= 0 , \label{eq:twd-Fx}\\
+  \Delta F_{y,\text{TWD}}^{(j)} &= 0 , \label{eq:twd-Fy}\\
+  \Delta F_{z,\text{TWD}}^{(j)} &= -\,m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)} . \label{eq:twd-Fz}
+\end{align}
+The total force exerted by the cluster of $N_e$ nozzles on the vehicle is the sum of the contributions of all the engines, leading to
+\begin{align}
+  \Delta F_{x,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta F_{x,\text{TWD}}^{(j)} = 0 , \label{eq:twd-Fx-total}\\
+  \Delta F_{y,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta F_{y,\text{TWD}}^{(j)} = 0 , \label{eq:twd-Fy-total}\\
+  \Delta F_{z,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta F_{z,\text{TWD}}^{(j)} = -\sum_{j=1}^{N_e} m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)} . \label{eq:twd-Fz-total}
+\end{align}
+
+After extracting the forces due to the nozzle movement, the moment contribution is also extracted as the difference between these states. Using the free-body diagram of Figure~\ref{fig:nozzleforcepitch}, the moment about $\origin{B}$ is defined as
+\begin{equation}
+  \sum\moment{E}{E^{(j)}}{\origin{B}}{B}
+  = \sum\moment{E}{E^{(j)}}{G^{(j)}}{B}
+  + \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}).
+  \label{eq:twd-moment-OB}
+\end{equation}
+The reaction moments at $\origin{B}$ are equal and opposite sign, such that
+\begin{equation}
+  \sum\moment{E,R}{B}{\origin{B}}{B}
+  = - \sum\moment{E}{E^{(j)}}{G^{(j)}}{B}
+  - \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}).
+  \label{eq:twd-moment-OB-react}
+\end{equation}
+From this expression, the contribution of the nozzle dynamics to the rigid body dynamics is obtained as
+\begin{equation}
+  \Delta \sum\moment{E,R}{B}{\origin{B}}{B}
+  = - \Delta \sum\moment{E}{E^{(j)}}{G^{(j)}}{B}
+  - \Delta \left( \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}) \right).
+  \label{eq:twd-moment-OB-delta}
+\end{equation}
+
+The term related to the moment generated by the nozzle rotation comes from Eq.~\eqref{eq:twd-moment-E-lin}, which, expanded with the linearised angular acceleration of Eq.~\eqref{eq:twd-alpha-E-delta}, leads to
+\begin{align}
+  \Delta \sum\moment{E}{E^{(j)}}{G^{(j)}}{B}
+  &= \inertia{E^{(j)}}{B} \left( \angacc{E^{(j)}}{I}{B} - \angacc{E^{(j)}}{I}{B}_r \right) = \inertia{E^{(j)}}{B}
+    \left[
+    \begin{pmatrix}
+      0\\[2pt]
+      \sddot{\theta} + \sddot{\beta}_y^{(j)} + \sddot{\vartheta}_{yG^{(j)}}\\[2pt]
+      0
+    \end{pmatrix}
+    -
+    \begin{pmatrix}
+      0\\[2pt]
+      \sddot{\theta} + \sddot{\vartheta}_{yG^{(j)}}\\[2pt]
+      0
+    \end{pmatrix}
+    \right] \notag \\[4pt]
+  &= \inertia{E^{(j)}}{B}
+    \begin{pmatrix}
+      0\\[2pt]
+      \sddot{\beta}_y^{(j)}\\[2pt]
+      0
+    \end{pmatrix}
+  = \begin{pmatrix}
+      0\\[2pt]
+      I_{yyE^{(j)}}\,\sddot{\beta}_y^{(j)}\\[2pt]
+      0
+    \end{pmatrix}.
+  \label{eq:twd-moment-E-diff}
+\end{align}
+
+The force lever term is defined as
+\begin{equation}
+    \Delta \left( \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}) \right) = \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}) - \pos{E_r^{(j)}}{\origin{B}}{B} \cross( \force{E}{E_r^{(j)}}{B}).
+  \label{eq:twd-lever-def}
+\end{equation}
+To simplify this computation, the position of each point is split into the position of the gimbal $G^{(j)}$ with respect to $\origin{B}$ and the position of the engine centre of mass with respect to $G^{(j)}$. Since $G^{(j)}$ is common to both conditions, the gimbal lever arm factors out, leading to
+\begin{equation}
+  \begin{split}
+    \Delta \left( \pos{E^{(j)}}{\origin{B}}{B}\cross( \force{E}{E^{(j)}}{B}) \right)
+    ={}& \pos{G^{(j)}}{\origin{B}}{B}\cross\left( \force{E}{E^{(j)}}{B} - \force{E}{E_r^{(j)}}{B}\right) \\
+    &+ \pos{E^{(j)}}{G^{(j)}}{B}\cross( \force{E}{E^{(j)}}{B}) - \pos{E_r^{(j)}}{G^{(j)}}{B}\cross( \force{E}{E_r^{(j)}}{B}).
+  \end{split}
+  \label{eq:twd-lever-split}
+\end{equation}
+Following from Eq.~\eqref{eq:twd-relacc-diff}, the force difference is reduced to
+\begin{equation}
+  \force{E}{E^{(j)}}{B} - \force{E}{E_r^{(j)}}{B}
+  = m_{E^{(j)}}\left(\aacc{E^{(j)}}{B} - \aacc{E_r^{(j)}}{B}\right)
+  = \begin{pmatrix}
+      0\\[2pt]
+      0\\[2pt]
+      m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}
+    \end{pmatrix},
+  \label{eq:twd-force-diff}
+\end{equation}
+so that, introducing the gimbal lever arm, the term is
+\begin{equation}
+  \begin{split}
+    \pos{G^{(j)}}{\origin{B}}{B}\cross\left( \force{E}{E^{(j)}}{B} - \force{E}{E_r^{(j)}}{B}\right)
+    &= \begin{pmatrix}
+        -l_{xG^{(j)}}\\[2pt]
+        0\\[2pt]
+        l_{zG^{(j)}}
+      \end{pmatrix}
+      \cross
+      \begin{pmatrix}
+        0\\[2pt]
+        0\\[2pt]
+        m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}
+      \end{pmatrix} \\[4pt]
+    &= \begin{pmatrix}
+        0\\[2pt]
+        m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\,\sddot{\beta}_y^{(j)}\\[2pt]
+        0
+      \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-moment-lever-gimbal}
+\end{equation}
+The second and third terms can be followed from Eq.~\eqref{eq:twd-acc-sub-lin} and Eq.~\eqref{eq:twd-force-grav}, which, expanded for both conditions, lead to
+\begin{align}
+  \force{E}{E^{(j)}}{B}
+  ={}& m_{E^{(j)}}\,g\begin{pmatrix}\cos\left(\ssv\theta + \theta\right) \\ 0 \\\sin\left(\ssv\theta + \theta\right)\end{pmatrix}
+    + m_{E^{(j)}}\begin{pmatrix}
+        \sdot{U} + QW\\[2pt] 0\\[2pt] \sdot{W} - QU
+      \end{pmatrix} \notag\\
+  &+ m_{E^{(j)}}\begin{pmatrix}
+        0\\[2pt] 0\\[2pt]
+        \sddot{\xi}_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}} + \sddot{\vartheta}_{yG^{(j)}}\right)
+      \end{pmatrix}
+    + 2\,m_{E^{(j)}}\,Q\begin{pmatrix}
+        \sdot{\xi}_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\sdot{\Phi}_{yE^{(j)}} + \sdot{\vartheta}_{yG^{(j)}}\right)\\[2pt] 0\\[2pt] 0
+      \end{pmatrix} \notag\\
+  &+ m_{E^{(j)}}\,\sdot{Q}\begin{pmatrix}
+        l_{zG^{(j)}} + \xi_{zG^{(j)}}
+          + l_{E^{(j)}}\left(\Phi_{yE^{(j)}} + \vartheta_{yG^{(j)}}\right)\\[2pt]
+        0\\[2pt]
+        l_{xG^{(j)}} + l_{E^{(j)}}
+      \end{pmatrix}.
+  \label{eq:twd-force-E-exp}
+\end{align}
+Now, computing the moment about $G^{(j)}$ using the linearised relative distance of Eq.~\eqref{eq:twd-cg-offset}, only the component along $\jhat{B}$ survives. Retaining only the linear terms leads to
+\begin{equation}
+  \begin{split}
+    \pos{E^{(j)}}{G^{(j)}}{B}\cross\left(\force{E}{E^{(j)}}{B}\right)
+    = m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      0\\[2pt]
+      \begin{aligned}
+        &g\left(\Phi_{yE^{(j)}} + \vartheta_{yG^{(j)}} + \ssv{\theta} + \theta\right)
+          + \sdot{U}\left(\Phi_{yE^{(j)}} + \vartheta_{yG^{(j)}}\right) + \sdot{W} - QU + \sddot{\xi}_{zG^{(j)}} \\
+        &+ l_{E^{(j)}}\left(\sddot{\Phi}_{yE^{(j)}} + \sddot{\vartheta}_{yG^{(j)}}\right)
+          + \sdot{Q}\left(l_{xG^{(j)}} + l_{E^{(j)}}\right)
+      \end{aligned}\\[2pt]
+      0
+    \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-moment-lever-E}
+\end{equation}
+For the reference point $E_r^{(j)}$, the nozzle is held at the trimmed deflection, so $\Phi_{yE^{(j)}}$ is replaced by $\ssv{\beta_y}^{(j)}$ and the nozzle rates and accelerations vanish, giving
+\begin{equation}
+  \begin{split}
+    \pos{E_r^{(j)}}{G^{(j)}}{B}\cross\left(\force{E}{E_r^{(j)}}{B}\right)
+    = m_{E^{(j)}}\,l_{E^{(j)}}
+    \begin{pmatrix}
+      0\\[2pt]
+      \begin{aligned}
+        &g\left(\ssv{\beta_y}^{(j)} + \vartheta_{yG^{(j)}} + \ssv{\theta} + \theta\right)
+          + \sdot{U}\left(\ssv{\beta_y}^{(j)} + \vartheta_{yG^{(j)}}\right) + \sdot{W} - QU + \sddot{\xi}_{zG^{(j)}} \\
+        &+ l_{E^{(j)}}\,\sddot{\vartheta}_{yG^{(j)}}
+          + \sdot{Q}\left(l_{xG^{(j)}} + l_{E^{(j)}}\right)
+      \end{aligned}\\[2pt]
+      0
+    \end{pmatrix}.
+  \end{split}
+  \label{eq:twd-moment-lever-Er}
+\end{equation}
+Subtracting both expressions, the rigid-body accelerations, the elastic terms and the attitude component of gravity cancel. Neglecting the products of perturbations, the second and third terms of Eq.~\eqref{eq:twd-lever-split} reduce to
+\begin{equation}
+  \pos{E^{(j)}}{G^{(j)}}{B}\cross( \force{E}{E^{(j)}}{B}) - \pos{E_r^{(j)}}{G^{(j)}}{B}\cross( \force{E}{E_r^{(j)}}{B})
+  = m_{E^{(j)}}\,l_{E^{(j)}}
+  \begin{pmatrix}
+    0\\[2pt]
+    \left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)} + l_{E^{(j)}}\,\sddot{\beta}_y^{(j)}\\[2pt]
+    0
+  \end{pmatrix}.
+  \label{eq:twd-moment-lever-diff}
+\end{equation}
+Comparing the obtained results with the usual perturbation terms found in the literature, the term related to the trimmed axial acceleration is usually discarded.
+
+Combining Eqs.~\eqref{eq:twd-moment-E-diff}, \eqref{eq:twd-moment-lever-gimbal} and \eqref{eq:twd-moment-lever-diff}, the moment of the nozzle about $\origin{B}$ reads
+\begin{equation}
+  \begin{split}
+    \Delta\sum\moment{E}{E^{(j)}}{\origin{B}}{B}
+    &= \begin{pmatrix}
+        0\\[2pt]
+        I_{yyE^{(j)}}\,\sddot{\beta}_y^{(j)}\\[2pt]
+        0
+      \end{pmatrix}
+      + \begin{pmatrix}
+        0\\[2pt]
+        m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\,\sddot{\beta}_y^{(j)}\\[2pt]
+        0
+      \end{pmatrix}
+      + \begin{pmatrix}
+        0\\[2pt]
+        m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)} + m_{E^{(j)}}\,l_{E^{(j)}}^{2}\,\sddot{\beta}_y^{(j)}\\[2pt]
+        0
+      \end{pmatrix} \\[4pt]
+    &= \begin{pmatrix}
+        0\\[2pt]
+        \left(I_{yyE^{(j)}} + m_{E^{(j)}}\,l_{E^{(j)}}^{2} + m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\right)\sddot{\beta}_y^{(j)} + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)}\\[2pt]
+        0
+      \end{pmatrix},
+  \end{split}
+  \label{eq:twd-moment-sum}
+\end{equation}
+and, with $I_{yyG^{(j)}}=I_{yyE^{(j)}}+m_{E^{(j)}}\,l_{E^{(j)}}^{2}$, the reaction moment on the vehicle is equal and opposite, with components
+\begin{align}
+  \Delta M_{x,\text{TWD}}^{(j)} &= 0 , \label{eq:twd-Mx}\\
+  \Delta M_{y,\text{TWD}}^{(j)} &= -\left(I_{yyG^{(j)}} + m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\right)\sddot{\beta}_y^{(j)} - m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)} , \label{eq:twd-My}\\
+  \Delta M_{z,\text{TWD}}^{(j)} &= 0 . \label{eq:twd-Mz}
+\end{align}
+Likewise, the total reaction moment of the cluster of $N_e$ nozzles on the vehicle about $\origin{B}$ is obtained by adding the contribution of all the engines, leading to
+\begin{align}
+  \Delta M_{x,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta M_{x,\text{TWD}}^{(j)} = 0 , \label{eq:twd-Mx-total}\\
+  \Delta M_{y,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta M_{y,\text{TWD}}^{(j)}
+    = -\sum_{j=1}^{N_e} \left[\left(I_{yyG^{(j)}} + m_{E^{(j)}}\,l_{E^{(j)}}\,l_{xG^{(j)}}\right)\sddot{\beta}_y^{(j)} + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)}\right] , \label{eq:twd-My-total}\\
+  \Delta M_{z,\text{TWD}} &= \sum_{j=1}^{N_e} \Delta M_{z,\text{TWD}}^{(j)} = 0 . \label{eq:twd-Mz-total}
+\end{align}
+
+With respect to the contribution of the nozzles to flexibility, the reaction force of Eq.~\eqref{eq:twd-Fz} is applied at the gimbal point $G^{(j)}$, which is a structural node and directly excites the flexible dynamics. 
+
+Unlike the thrust, covered in Section~\ref{sec:thrust}, the nozzle also exerts a moment on the node due to its rotational inertia. This moment is directly applied at $G^{(j)}$; however, the TWD moment exposed in Eq.~\eqref{eq:twd-My-total} has been computed with respect to the centre of mass of the vehicle. This moment can be computed straightforwardly by following the same approach, but considering the term of Eq.~\eqref{eq:twd-moment-lever-gimbal} to be zero, or what it is the same $l_{xG^{(j)}} = 0$. This would lead to a moment in $G^{(j)}$ equal to
+\begin{equation}
+  \Delta M_{yG,\text{TWD}}^{(j)}
+  = -\left(I_{yyG^{(j)}}\,\sddot{\beta}_y^{(j)} + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)}\right).
+  \label{eq:twd-My-gimbal}
+\end{equation}
+The generalised force of the nozzles is then
+\begin{equation}
+  \begin{split}
+    Q_{p,N}^{(i)}
+    &= \sum_{j=1}^{N_e} \left[\psi_{zG^{(j)}}^{(i)}\,\Delta F_{z,\text{TWD}}^{(j)}
+      + \sigma_{yG^{(j)}}^{(i)}\,\Delta M_{yG,\text{TWD}}^{(j)}\right] \\
+    &= -\sum_{j=1}^{N_e} \left[m_{E^{(j)}}\,l_{E^{(j)}}\,\psi_{zG^{(j)}}^{(i)}\,\sddot{\beta}_y^{(j)}
+      + \sigma_{yG^{(j)}}^{(i)}\left(I_{yyG^{(j)}}\,\sddot{\beta}_y^{(j)} + m_{E^{(j)}}\,l_{E^{(j)}}\left(g + \ssv{\sdot{U}}\right)\beta_y^{(j)}\right)\right] .
+  \end{split}
+  \label{eq:twd-Q-cluster}
+\end{equation}

@@ -1,0 +1,190 @@
+\section{Fuel Slosh Force and Moment}
+\label{sec:slosh}
+
+This section derives the pitch-plane force and moment produced by a cluster of $N_s$ propellant slosh masses, each modelled as an equivalent spring-mass-damper oscillator mounted to the vehicle structure at a point on the tank wall.
+
+The vehicle carries $N_s$ slosh masses, indexed $k=1,\dots,N_s$, each of mass $m_s^{(k)}$, natural frequency $\omega_s^{(k)}$, and damping ratio $\zeta_s^{(k)}$. Each slosh mass is attached, through its spring and damper, to a nominal mount point $S_0^{(k)}$ on the tank structure; consistent with the pitch-plane, lateral/longitudinal-decoupled formulation of this cluster, the mass is free to translate only along $\khat{B}$ relative to that mount. The undeformed position of $S_0^{(k)}$ relative to $\origin{B}$, in body-frame components, is
+\begin{equation}
+  \pos{S_0^{(k)}}{\origin{B}}{B}
+  = \begin{pmatrix} l_{sx}^{(k)} \\ 0 \\ l_{sz}^{(k)} \end{pmatrix} ,
+  \label{eq:slosh-nominal-pos}
+\end{equation}
+where $l_{sx}^{(k)}$ and $l_{sz}^{(k)}$ are the longitudinal and transverse distances, respectively, from the mass centre to the nominal mount point of tank $k$, and the $\jhat{B}$-component vanishes because the mount lies in the pitch plane. The mount is displaced from $S_0^{(k)}$ by the local elastic bending of the tank wall, restricted to the transverse direction, and the slosh mass itself, denoted $S^{(k)}$, translates along $\khat{B}$ relative to the mount by the generalized slosh coordinate $z_s^{(k)}$. The total position of $S^{(k)}$ relative to $\origin{B}$ is therefore
+\begin{equation}
+  \pos{S^{(k)}}{\origin{B}}{B}
+  = \pos{S_0^{(k)}}{\origin{B}}{B} + \vect{\xi}^B_{S^{(k)}} + z_s^{(k)}\khat{B}
+  = \begin{pmatrix} l_{sx}^{(k)} \\ 0 \\ l_{sz}^{(k)}+\xi_{zS^{(k)}}+z_s^{(k)} \end{pmatrix} ,
+  \label{eq:slosh-total-pos}
+\end{equation}
+with $\vect{\xi}^B_{S^{(k)}}=\big(0,\,0,\,\xi_{zS^{(k)}}\big)^{\!\top}$. Following the same modal expansion used in Eq.~\eqref{eq:eb-61-disp}, the transverse mount displacement is
+\begin{equation}
+  \xi_{zS^{(k)}} = \sum_{i=1}^{N_m}\eta^{(i)}\,\psi_{zS^{(k)}}^{(i)}.
+  \label{eq:slosh-modal-def}
+\end{equation}
+
+To derive the kinematics and dynamics of the system, a recapitulation on the frozen body assumption has to be done. During Section \ref{sec:rigidbody} the vehicle is considered as a rigid body accelerating through space with a mass and centre of mass, which already considers sloshing masses. This mandates that the sloshing dynamics need to be derived relative to that rigid body condition to avoid duplicating inertial terms. Following the same approach as with elasticity, the sloshing steady-state condition has been selected with all the masses on the centreline, making the rigid body condition the same as the trimmed one.
+
+Because $S^{(k)}$ is not fixed in $B$ — it carries both the elastic mount displacement and the internal slosh degree of freedom — its absolute velocity is obtained by applying the transport theorem to Eq.~\eqref{eq:slosh-total-pos} rather than by the two-point rigid-body relation alone. Writing $\apos{S^{(k)}}{I}=\apos{\origin{B}}{I}+\pos{S^{(k)}}{\origin{B}}{B}$ and differentiating in $I$,
+\begin{align}
+  \avel{S^{(k)}}{I}
+  &= \fder{\apos{S^{(k)}}{I}}{I} \notag\\
+  &= \avel{\origin{B}}{I} + \fder{\pos{S^{(k)}}{\origin{B}}{B}}{I} \notag\\
+  &= \avel{\origin{B}}{I} + \fder{\pos{S^{(k)}}{\origin{B}}{B}}{B} + \angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} \notag\\
+  &= \avel{\origin{B}}{I} + \vel{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} .
+  \label{eq:slosh-vel-transport}
+\end{align}
+This reduces to the familiar two-point rigid-body relation only when $\vel{S^{(k)}}{\origin{B}}{B}=\vect 0$, i.e. when $S^{(k)}$ is fixed in $B$; here the term is retained because $S^{(k)}$ moves within $B$ through both the mount elasticity and the slosh degree of freedom. Differentiating Eq.~\eqref{eq:slosh-vel-transport} again in $I$, applying the transport theorem to $\vel{S^{(k)}}{\origin{B}}{B}$ and the product rule to the cross-product term, and substituting $\fder{\pos{S^{(k)}}{\origin{B}}{B}}{I}$ from the third line above,
+\begin{align}
+  &\aacc{S^{(k)}}{I}
+  = \fder{\avel{\origin{B}}{I}}{I} + \fder{\vel{S^{(k)}}{\origin{B}}{B}}{I} + \fder{\Big(\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big)}{I} = \notag\\
+   &\aacc{\origin{B}}{I} + \acc{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B}
+   + \angacc{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\vel{S^{(k)}}{\origin{B}}{B}+\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big) = \notag\\
+  & \aacc{\origin{B}}{I} + \acc{S^{(k)}}{\origin{B}}{B} + 2\,\angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B} + \angacc{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\pos{S^{(k)}}{\origin{B}}{B}\Big) .
+  \label{eq:slosh-acc-transport}
+\end{align}
+
+Since $l_{sx}^{(k)}$ and $l_{sz}^{(k)}$ are fixed in $B$ and $\xi_{zS^{(k)}}$, $z_s^{(k)}$ are scalar generalized coordinates, the relative velocity and acceleration of $S^{(k)}$ with respect to $\origin{B}$, taken in $B$, reduce to
+\begin{equation}
+  \vel{S^{(k)}}{\origin{B}}{B} = \begin{pmatrix}0\\0\\\sdot{\xi}_{zS^{(k)}}+\sdot{z}_s^{(k)}\end{pmatrix} ,
+  \qquad
+  \acc{S^{(k)}}{\origin{B}}{B} = \begin{pmatrix}0\\0\\\sddot{\xi}_{zS^{(k)}}+\sddot{z}_s^{(k)}\end{pmatrix} .
+  \label{eq:slosh-relvel-relacc}
+\end{equation}
+The acceleration of $\origin{B}$ itself follows from Eq.~\eqref{eq:newton2-final}.
+
+Now, from the obtained acceleration, three time points are defined to extract the sloshing dynamics:
+\begin{enumerate}
+    \item The trimmed condition, in which the sloshing mass is in the centreline of the vehicle and the vehicle is in steady state.
+    \item The perturbed rigid body condition, in which the rigid body vehicle is perturbed, but the sloshing mass is fixed in the centreline. This is the frozen condition used to compute the vehicle rigid body dynamics.
+    \item The perturbed condition, in which the body is perturbed and the sloshing mass is allowed to move.
+\end{enumerate}
+This differentiation allows us to extract the sloshing dynamics without duplicating the effects already considered for the rigid body.
+
+With this in mind, three accelerations can be defined.
+
+For points 1 and 2, the sloshing mass coincides with the fixed centreline point $S_0^{(k)}$ of Eq.~\eqref{eq:slosh-nominal-pos}: both $\xi_{zS^{(k)}}$ and $z_s^{(k)}$ are held at zero, so $\vel{S_0^{(k)}}{\origin{B}}{B}=\vect 0$ and $\acc{S_0^{(k)}}{\origin{B}}{B}=\vect 0$, and Eq.~\eqref{eq:slosh-acc-transport} reduces to the two-point rigid-body relation
+\begin{equation}
+  \aacc{S_0^{(k)}}{I}
+  = \aacc{\origin{B}}{I} + \angacc{B}{I}{B}\cross\pos{S_0^{(k)}}{\origin{B}}{B} + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\pos{S_0^{(k)}}{\origin{B}}{B}\Big) .
+  \label{eq:slosh-acc-S0}
+\end{equation}
+Point 1, the trim acceleration, is Eq.~\eqref{eq:slosh-acc-S0} evaluated at the trim condition,
+\begin{equation}
+  \ssv{\aacc{S_0^{(k)}}{I}}
+  = \ssv{\aacc{\origin{B}}{I}} + \ssv{\angacc{B}{I}{B}}\cross\pos{S_0^{(k)}}{\origin{B}}{B} + \ssv{\angvel{B}{I}{B}}\cross\Big(\ssv{\angvel{B}{I}{B}}\cross\pos{S_0^{(k)}}{\origin{B}}{B}\Big) .
+  \label{eq:slosh-acc-trim}
+\end{equation}
+Point 2, the perturbed rigid-body acceleration, is Eq.~\eqref{eq:slosh-acc-S0} itself, with $\aacc{\origin{B}}{I}$, $\angvel{B}{I}{B}$, and $\angacc{B}{I}{B}$ left at their general (perturbed) values rather than restricted to trim — the acceleration $\aacc{\origin{B}}{I}$ of Eq.~\eqref{eq:newton2-final} plus the transport terms produced by the fixed offset $\pos{S_0^{(k)}}{\origin{B}}{B}$.
+
+Point 3, the perturbed acceleration of the moving slosh mass, is Eq.~\eqref{eq:slosh-acc-transport} itself, with the full position, relative velocity, and relative acceleration of Eqs.~\eqref{eq:slosh-total-pos} and \eqref{eq:slosh-relvel-relacc} substituted for $\pos{S^{(k)}}{\origin{B}}{B}$, $\vel{S^{(k)}}{\origin{B}}{B}$, and $\acc{S^{(k)}}{\origin{B}}{B}$, and again with $\aacc{\origin{B}}{I}$, $\angvel{B}{I}{B}$, and $\angacc{B}{I}{B}$ at their general (perturbed) values.
+
+
+Two force contributions act on the slosh mass: an external one, caused by external factors to the vehicle, and an internal one, which is communicated from the vehicle through the spring and mass elements. Newton's second law for the mass, in vector form, is
+\begin{equation}
+  \force{ext}{S^{(k)}}{B} + \force{sd}{S^{(k)}}{B} = m_s^{(k)}\,\aacc{S^{(k)}}{I} .
+  \label{eq:slosh-newton2}
+\end{equation}
+
+The only external force affecting the sloshing mass is the gravity effect, which resolved in body axes leads to
+\begin{equation}
+  \force{ext}{S^{(k)}}{B}=\force{g}{S^{(k)}}{B} = m_s^{(k)}\,\vect{g}^B ,
+  \qquad
+  \vect{g}^B = \begin{pmatrix}g\sin\theta \\ 0 \\ -g\cos\theta\end{pmatrix} .
+  \label{eq:slosh-gravity}
+\end{equation}
+Since $\vect{g}^B$ depends on attitude alone and not on position within the vehicle, the force sensed by the sloshing mass evaluated at conditions 2 and 3 is the same. This can be expressed as
+\begin{equation}
+    {\force{g}{S_0^{(k)}}{B}}_2 = {\force{g}{S^{(k)}}{B}}_3.
+    \label{eq:slosh-gravity-23}
+\end{equation}
+Recovering the gravity perturbation derivation from Section \ref{sec:gravity}, the gravity force at condition 2 is defined as a function of the trimmed force such that
+\begin{equation}
+    {\force{g}{S_0^{(k)}}{B}}_2 =  \big(\dcm{B}{\ssv B}-\eye\big)\, {\force{g}{S_0^{(k)}}{B}}_0.
+    \label{eq:slosh-gravity-dcm}
+\end{equation}
+
+The spring and damper forces are defined as
+\begin{equation}
+  \force{sd}{S^{(k)}}{B} = -m_s^{(k)}\Big[\omega_s^{(k)2}\, z_s^{(k)} + 2\,\omega_s^{(k)}\zeta_s^{(k)}\,\sdot{z}_s^{(k)}\Big]\khat{B} ,
+  \label{eq:slosh-sd-def}
+\end{equation}
+where $z_s^{(k)}$ is the displacement of the mass relative to the vehicle centreline.
+
+For conditions 1 and 2, since the mass is considered fixed in the centreline, $z_s^{(k)}=0$ and $\sdot{z}_s^{(k)}=0$, leading to
+\begin{equation}
+  {\force{sd}{S_0^{(k)}}{B}}_0 = {\force{sd}{S_0^{(k)}}{B}}_2 = \vect{0} .
+  \label{eq:slosh-sd-12}
+\end{equation}
+
+For condition 3, the sloshing mass, since it is allowed to displace in the transverse direction relative to the mount, has the spring and damper force
+\begin{equation}
+  {\force{sd}{S^{(k)}}{B}}_3 = -m_s^{(k)}\Big[\omega_s^{(k)2}\, z_s^{(k)} + 2\,\omega_s^{(k)}\zeta_s^{(k)}\,\sdot{z}_s^{(k)}\Big]\khat{B} .
+  \label{eq:slosh-sd-3}
+\end{equation}
+
+No separate flexibility-induced force is introduced: since $S^{(k)}$ carries the elastic mount displacement $\xi_{zS^{(k)}}$ directly in its position, Eq.~\eqref{eq:slosh-total-pos}, the coupling with flexibility already enters through $\aacc{S^{(k)}}{I}$ and is recovered below from the acceleration terms alone, without being introduced a second time as a force.
+
+To extract now the perturbation force related to sloshing, the relative forces and accelerations between conditions 2 and 3 shall be computed. As previously exposed, this ensures that the forces considered when computing the rigid body perturbation of the full vehicle, considering the sloshing masses in the centreline of the vehicle, are not recomputed and only the dynamics related to the movement of this mass are accounted for. In this way, Eq.~\eqref{eq:slosh-newton2} is now defined as
+\begin{equation}
+  \Delta \force{ext}{S^{(k)}}{B} + \Delta\force{sd}{S^{(k)}}{B} = m_s^{(k)}\,\Delta\aacc{S^{(k)}}{I},
+  \label{eq:slosh-newton2-delta}
+\end{equation}
+with the new terms expressed as
+\begin{align}
+    \Delta \force{ext}{S^{(k)}}{B} &= {\force{ext}{S^{(k)}}{B}}_3 - {\force{ext}{S_0^{(k)}}{B}}_2 ,\\
+    \Delta\force{sd}{S^{(k)}}{B} &= {\force{sd}{S^{(k)}}{B}}_3 - {\force{sd}{S_0^{(k)}}{B}}_2 ,\\
+    \Delta\aacc{S^{(k)}}{I} &= {\aacc{S^{(k)}}{I}}_3 - {\aacc{S_0^{(k)}}{I}}_2 .
+\end{align}
+
+Since $\force{ext}{S^{(k)}}{B}=\force{g}{S^{(k)}}{B}$ by Eq.~\eqref{eq:slosh-gravity}, and $\force{g}{S^{(k)}}{B}$ evaluated at conditions 2 and 3 is equal per Eq.~\eqref{eq:slosh-gravity-23}, the external delta force vanishes,
+\begin{equation}
+  \Delta \force{ext}{S^{(k)}}{B} = {\force{g}{S^{(k)}}{B}}_3 - {\force{g}{S_0^{(k)}}{B}}_2 = \vect{0} .
+  \label{eq:slosh-ext-delta}
+\end{equation}
+
+Substituting Eq.~\eqref{eq:slosh-sd-12}, which sets the spring-damper force to zero at condition 2, the delta spring-damper force reduces to the spring-damper force at condition 3 alone,
+\begin{align}
+  \Delta\force{sd}{S^{(k)}}{B}
+  &= {\force{sd}{S^{(k)}}{B}}_3 - {\force{sd}{S_0^{(k)}}{B}}_2 \notag\\
+  &= {\force{sd}{S^{(k)}}{B}}_3 \notag\\
+  &= -m_s^{(k)}\Big[\omega_s^{(k)2}\, z_s^{(k)} + 2\,\omega_s^{(k)}\zeta_s^{(k)}\,\sdot{z}_s^{(k)}\Big]\khat{B} ,
+  \label{eq:slosh-sd-delta}
+\end{align}
+where the last line follows from Eq.~\eqref{eq:slosh-sd-3}. No $\xi_{zS^{(k)}}$ term appears here, since flexibility now couples into the dynamics solely through $\Delta\aacc{S^{(k)}}{I}$ below.
+
+Turning now to the delta acceleration, Eq.~\eqref{eq:slosh-acc-S0} (condition 2) and Eq.~\eqref{eq:slosh-acc-transport} (condition 3, with Eqs.~\eqref{eq:slosh-total-pos} and \eqref{eq:slosh-relvel-relacc} substituted) both correspond to the same perturbed rigid-body trajectory, so $\aacc{\origin{B}}{I}$, $\angvel{B}{I}{B}$, and $\angacc{B}{I}{B}$ take the same values in both, and only the position, relative velocity, and relative acceleration terms differ between the two points. Subtracting, and using the bilinearity of the cross product to combine the two angular-velocity terms into a single cross product with the position difference,
+\begin{align}
+  \Delta\aacc{S^{(k)}}{I}
+  &= {\aacc{S^{(k)}}{I}}_3 - {\aacc{S_0^{(k)}}{I}}_2 \notag\\
+  &= \acc{S^{(k)}}{\origin{B}}{B} + 2\,\angvel{B}{I}{B}\cross\vel{S^{(k)}}{\origin{B}}{B}
+     + \angacc{B}{I}{B}\cross\Big(\pos{S^{(k)}}{\origin{B}}{B}-\pos{S_0^{(k)}}{\origin{B}}{B}\Big)
+     + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\big(\pos{S^{(k)}}{\origin{B}}{B}-\pos{S_0^{(k)}}{\origin{B}}{B}\big)\Big) \notag\\
+  &= \Big(\sddot{\xi}_{zS^{(k)}}+\sddot{z}_s^{(k)}\Big)\khat{B}
+     + 2\,\angvel{B}{I}{B}\cross\Big(\big(\sdot{\xi}_{zS^{(k)}}+\sdot{z}_s^{(k)}\big)\khat{B}\Big) \notag\\
+  &\quad + \angacc{B}{I}{B}\cross\Big(\big(\xi_{zS^{(k)}}+z_s^{(k)}\big)\khat{B}\Big)
+     + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\big(\big(\xi_{zS^{(k)}}+z_s^{(k)}\big)\khat{B}\big)\Big) ,
+  \label{eq:slosh-acc-delta}
+\end{align}
+where the last line follows from $\pos{S^{(k)}}{\origin{B}}{B}-\pos{S_0^{(k)}}{\origin{B}}{B}=\big(\xi_{zS^{(k)}}+z_s^{(k)}\big)\khat{B}$, obtained directly from Eqs.~\eqref{eq:slosh-total-pos} and \eqref{eq:slosh-nominal-pos}, together with $\acc{S^{(k)}}{\origin{B}}{B}$ and $\vel{S^{(k)}}{\origin{B}}{B}$ of Eq.~\eqref{eq:slosh-relvel-relacc}. Retaining the terms on $\khat{B}$ and dropping the nonlinear terms reduces the relative acceleration to
+\begin{equation}
+  \Delta\aacc{S^{(k)}}{I} = \Big(\sddot{\xi}_{zS^{(k)}}+\sddot{z}_s^{(k)}\Big)\khat{B} .
+  \label{eq:slosh-acc-delta-reduced}
+\end{equation}
+
+Substituting Eqs.~\eqref{eq:slosh-ext-delta} and \eqref{eq:slosh-acc-delta-reduced} into Eq.~\eqref{eq:slosh-newton2-delta} gives
+\begin{equation}
+  \Delta\force{sd}{S^{(k)}}{B} = m_s^{(k)}\Big(\sddot{\xi}_{zS^{(k)}}+\sddot{z}_s^{(k)}\Big)\khat{B} .
+  \label{eq:slosh-eom-build}
+\end{equation}
+Moving the flexibility acceleration term to the left-hand side groups it with the spring-damper force, the two quantities communicated to the sloshing mass by the vehicle, leading to
+\begin{equation}
+  \Delta\force{sd}{S^{(k)}}{B} - m_s^{(k)}\sddot{\xi}_{zS^{(k)}}\khat{B} = m_s^{(k)}\sddot{z}_s^{(k)}\khat{B} .
+  \label{eq:slosh-eom-grouped}
+\end{equation}
+In this way,  the reaction force that the sloshing mass causes on the vehicle is defined as
+\begin{equation}
+  \Delta\force{s}{S^{(k)}}{B} =- m_s^{(k)}\sddot{z}_s^{(k)}.
+  \label{eq:slosh-reaction}
+\end{equation}
+
+To derive the dynamics of the sloshing mass due to perturbations on the trimmed condition, the relative forces and accelerations between conditions 1 and 3 shall be computed. 

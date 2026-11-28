@@ -1,0 +1,538 @@
+\section{Rigid-Body Kinematics and Dynamics}
+\label{sec:rigidbody}
+
+This section develops the kinematic and dynamic equations governing the motion of a generic launcher vehicle. 
+
+\subsection{Assumptions taken}
+
+The derivation follows a hybrid Newton-Euler and Lagrangian approach, where the equations for the system are derived for a frozen rigid-body system and the relative dynamics from the subsystems (e.g., nozzles or sloshing masses) are later coupled. 
+
+Moreover, the model assumes the mass of the vehicle is constant, which for the short time frames is a common assumption, but implements as external forces and moments some of the variable mass effects, such as the jet damping effect or the thrust.
+
+% EXPLAIN THE MULTIBODIES USED
+
+% Recommended works on the modelling can be found in .
+
+
+Let $\origin{I}$ denote a fixed point in inertial space, corresponding to the origin of the inertial frame $I$, and let $\origin{B}$ denote the origin of the body-fixed frame $B$, located at the instantaneous centre of mass of the vehicle. The point $m$ denotes a generic differential mass element $dm$ of the vehicle. 
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=\textwidth]{figures/rigidbody/M5ReferenceFramesDef.pdf}
+    \caption{Vehicle coordinate frame definition for the pitch plane.}
+    \label{fig:pitchframes}
+\end{figure}
+
+
+\subsection{Kinematics of a mass element}
+\label{sec:rb-kinematics}
+
+As established previously, the vehicle is assumed to be rigid. Consequently, the position of any mass element relative to the body-fixed origin is constant when expressed in body-axis components. Thus,
+\begin{equation}
+\fder{\pos{m}{\origin{B}}{B}}{B} = \vect 0.
+\end{equation}
+
+The absolute velocity of the mass element can therefore be obtained from the rigid-body velocity relation. Applying the general rigid-body relation between two points $m$ and $\origin{B}$ fixed on the same body $B$, with all quantities expressed in the body frame, gives
+\begin{equation}
+\avel{m}{B}
+=
+\avel{\origin{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}.
+\label{eq:vel_massel}
+\end{equation}
+
+To obtain the corresponding acceleration, Eq.~\eqref{eq:vel_massel} is differentiated with respect to time in the inertial frame:
+\begin{equation}
+\aacc{m}{B}
+=
+\fder{\avel{m}{B}}{I}
+=
+\fder{\avel{\origin{B}}{B}}{I}
++
+\fder{}{I}\left(\angvel{B}{I}{B}\cross\pos{m}{\origin{B}}{B}\right).
+\label{eq:acc_step1}
+\end{equation}
+
+The transport theorem is applied to each vector term on the right-hand side of Eq.~\eqref{eq:acc_step1}, since these are expressed in the body-fixed frame. For the first term,
+\begin{equation}
+\fder{\avel{\origin{B}}{B}}{I}
+=
+\fder{\avel{\origin{B}}{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\avel{\origin{B}}{B}.
+\label{eq:transport_vel}
+\end{equation}
+
+For the second term, the product rule is applied first, followed by the transport theorem on each factor:
+\begin{equation}
+\fder{}{I}\left(\angvel{B}{I}{B}\cross\pos{m}{\origin{B}}{B}\right)
+=
+\fder{\angvel{B}{I}{B}}{I}
+\cross
+\pos{m}{\origin{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\fder{\pos{m}{\origin{B}}{B}}{I}.
+\label{eq:product_rule}
+\end{equation}
+
+For the first factor in Eq.~\eqref{eq:product_rule}, the transport theorem gives
+\begin{equation}
+\fder{\angvel{B}{I}{B}}{I}
+=
+\fder{\angvel{B}{I}{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\angvel{B}{I}{B}.
+\label{eq:transport_omega_raw}
+\end{equation}
+
+Since the cross product of any vector with itself is zero,
+\begin{equation}
+\angvel{B}{I}{B}\cross\angvel{B}{I}{B} = \vect 0,
+\end{equation}
+
+and therefore Eq.~\eqref{eq:transport_omega_raw} reduces to
+\begin{equation}
+\fder{\angvel{B}{I}{B}}{I}
+=
+\fder{\angvel{B}{I}{B}}{B}
+= 
+\angacc{B}{I}{B}.
+\label{eq:alpha_equiv}
+\end{equation}
+
+Hence, for the angular velocity vector of the body frame relative to the inertial frame, its inertial and body-frame derivatives coincide. This property is specific to the angular velocity vector itself and follows directly from the transport theorem.
+
+For the second factor in Eq.~\eqref{eq:product_rule}, the transport theorem gives
+\begin{equation}
+\fder{\pos{m}{\origin{B}}{B}}{I}
+=
+\fder{\pos{m}{\origin{B}}{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}.
+\label{eq:transport_pos_raw}
+\end{equation}
+
+Since the vehicle is rigid, the first term on the right-hand side of Eq.~\eqref{eq:transport_pos_raw} vanishes, as established at the outset. Thus,
+\begin{equation}
+\fder{\pos{m}{\origin{B}}{B}}{I}
+=
+\angvel{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}.
+\label{eq:transport_pos}
+\end{equation}
+
+Substituting Eqs.~\eqref{eq:alpha_equiv} and \eqref{eq:transport_pos} into Eq.~\eqref{eq:product_rule} gives
+\begin{equation}
+\fder{}{I}\left(\angvel{B}{I}{B}\cross\pos{m}{\origin{B}}{B}\right)
+=
+\angacc{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\left(
+\angvel{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}
+\right).
+\label{eq:product_rule_result}
+\end{equation}
+
+Finally, substituting Eqs.~\eqref{eq:transport_vel} and \eqref{eq:product_rule_result} back into Eq.~\eqref{eq:acc_step1} gives the acceleration of the mass element, expressed in the body frame, as
+\begin{align}
+\aacc{m}{B}
+&=
+\fder{\avel{\origin{B}}{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\avel{\origin{B}}{B}
+\nonumber\\
+&\quad+
+\angacc{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}
++
+\angvel{B}{I}{B}
+\cross
+\left(
+\angvel{B}{I}{B}
+\cross
+\pos{m}{\origin{B}}{B}
+\right).
+\label{eq:acc_massel}
+\end{align}
+
+The first two terms represent the translational acceleration of the body-fixed origin, expressed in the body frame. The third term is the tangential acceleration associated with the angular acceleration of the vehicle, while the fourth term corresponds to the centripetal acceleration resulting from the rotation of the body.
+
+Using the component definitions of Eq.~\eqref{eq:vel_components} and Eq.~\eqref{eq:omega_components}, the body-fixed velocity of the origin and the angular velocity of the vehicle are expressed as
+\begin{equation}
+\avel{\origin{B}}{B}
+=
+U\,\ihat{B}
++
+V\,\jhat{B}
++
+W\,\khat{B},
+\label{eq:vel_components}
+\end{equation}
+
+\begin{equation}
+\angvel{B}{I}{B}
+=
+P\,\ihat{B}
++
+Q\,\jhat{B}
++
+R\,\khat{B}.
+\label{eq:omega_components}
+\end{equation}
+
+Differentiating Eqs.~\eqref{eq:vel_components} and \eqref{eq:omega_components} with respect to time in the body-fixed frame, gives
+\begin{equation}
+\fder{\avel{\origin{B}}{B}}{B}
+=
+\sdot U\,\ihat{B}
++
+\sdot V\,\jhat{B}
++
+\sdot W\,\khat{B},
+\label{eq:vel_deriv}
+\end{equation}
+
+\begin{equation}
+\fder{\angvel{B}{I}{B}}{B}
+=
+\sdot P\,\ihat{B}
++
+\sdot Q\,\jhat{B}
++
+\sdot R\,\khat{B}.
+\label{eq:omega_deriv}
+\end{equation}
+
+% Here, the overdot denotes the ordinary time derivative of the corresponding scalar component. Since the components $U$, $V$, $W$, $P$, $Q$, and $R$ are scalar quantities, they are independent of the choice of reference frame; the transport-theorem correction applies to the vector quantities constructed from these components, rather than to the scalar components themselves.
+
+\subsection{Translational Equations of Motion}
+\label{sec:rb-translational}
+
+Having derived the mass element kinematics, this section presents the derivation of the dynamics. Newton's second law, applied to an individual mass element and integrated over all mass elements of the vehicle, gives the resultant external force $\force{}{\mathcal V}{B}$:
+\begin{equation}
+  \force{}{\mathcal V}{B} = \int_{\mathcal V} \aacc{m}{B} \, dm .
+  \label{eq:newton2-start}
+\end{equation}
+
+Substituting the mass-element acceleration and carrying the integral through the sum term by term, since $\fder{\avel{\origin{B}}{B}}{B}$, $\angvel{B}{I}{B}$ and $\angacc{B}{I}{B}$ do not depend on the mass element being integrated,
+\begin{equation}
+  \force{}{\mathcal V}{B}
+  = \Big[\fder{\avel{\origin{B}}{B}}{B} + \angvel{B}{I}{B}\cross\avel{\origin{B}}{B}\Big]\!\int_{\mathcal V}\! dm
+    + \angacc{B}{I}{B}\cross\!\int_{\mathcal V}\!\pos{m}{\origin{B}}{B}\,dm
+    + \angvel{B}{I}{B}\cross\Big(\angvel{B}{I}{B}\cross\!\int_{\mathcal V}\!\pos{m}{\origin{B}}{B}\,dm\Big).
+  \label{eq:newton2-integrated}
+\end{equation}
+
+The first integral is, by the constant-mass assumption, the total vehicle mass $m_T$. For the remaining two integrals, recall that the origin $\origin{B}$ of the body frame has been placed at the vehicle's centre of mass. By definition of the centre of mass, this means
+\begin{equation}
+  \int_{\mathcal V}\pos{m}{\origin{B}}{B}\,dm = \vect 0.
+  \label{eq:cm-at-origin}
+\end{equation}
+
+Substituting $\int_{\mathcal V} dm = m_T$ and Eq.~\eqref{eq:cm-at-origin} into Eq.~\eqref{eq:newton2-integrated}, the tangential and centripetal terms vanish identically, since each is proportional to $\int_{\mathcal V}\pos{m}{\origin{B}}{B}\,dm$. This gives
+\begin{equation}
+  \force{}{\mathcal V}{B}
+  = m_T\Big[\fder{\avel{\origin{B}}{B}}{B}+\angvel{B}{I}{B}\cross\avel{\origin{B}}{B}\Big].
+  \label{eq:newton2-final}
+\end{equation}
+
+Locating the body-frame origin at the centre of mass therefore eliminates the tangential and centripetal terms from the outset, so that the resultant external force is simply the total mass times the acceleration of $\origin{B}$, in the form given by the transport theorem.
+
+Equation~\eqref{eq:newton2-final} is now expanded into scalar body-axis components, with
+\begin{equation}
+  \avel{\origin{B}}{B}=\begin{bmatrix}U\\V\\W\end{bmatrix},\qquad
+  \angvel{B}{I}{B}=\begin{bmatrix}P\\Q\\R\end{bmatrix},\qquad
+  \crossmat{\angvel{B}{I}{B}}=
+  \begin{bmatrix}
+    0 & -R & Q\\
+    R & 0 & -P\\
+    -Q & P & 0
+  \end{bmatrix},
+  \label{eq:skew-def}
+\end{equation}
+the second term of Eq.~\eqref{eq:newton2-final} becomes
+\begin{equation}
+  \angvel{B}{I}{B}\cross\avel{\origin{B}}{B}
+  =\crossmat{\angvel{B}{I}{B}}\,\avel{\origin{B}}{B}
+  =\begin{bmatrix}QW-RV\\ RU-PW\\ PV-QU\end{bmatrix}.
+  \label{eq:omega-cross-v}
+\end{equation}
+
+Adding this to Eq.~\eqref{eq:vel_deriv} and multiplying by $m_T$, the force equations follow as
+\begin{align}
+  F_x &= m_T\big(\sdot U + QW - RV\big),
+  \label{eq:Fx}\\
+  F_y &= m_T\big(\sdot V + RU - PW\big),
+  \label{eq:Fy}\\
+  F_z &= m_T\big(\sdot W + PV - QU\big).
+  \label{eq:Fz}
+\end{align}
+Only the axial ($F_x$) and normal ($F_z$) components, Eqs.~\eqref{eq:Fx} and \eqref{eq:Fz}, are needed for the pitch-plane equations of motion. The lateral component $F_y$, Eq.~\eqref{eq:Fy}, is retained here for completeness.
+
+\subsection{Rotational Equations of Motion}
+\label{sec:rb-angmom}
+
+For the derivation of the rotational equation of motion, since the origin $\origin{B}$ is accelerating, it must be derived for a moving reference point. Because $\origin{B}$ is located at the vehicle's mass centre, it can be shown from first principles (Appendix~\ref{app:moment-angmom-proof}) that the moment of the external forces about $\origin{B}$ equals the inertial rate of change of the angular momentum about $\origin{B}$,
+\begin{equation}
+  \moment{}{\mathcal V}{\origin{B}}{} = \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} ,
+  \label{eq:euler-vector}
+\end{equation}
+where the angular momentum about $\origin{B}$ is defined as
+\begin{equation}
+  \angmom{\mathcal V}{\origin{B}}{}
+  = \int_{\mathcal V}\pos{m}{\origin{B}}{}\cross\vel{m}{\origin{B}}{}\,dm .
+  \label{eq:H-OB-def}
+\end{equation}
+
+Defining the vehicle as a rigid body, and its motion is expressed in the body-fixed frame $B$. Substituting the rigidity relation of Eq.~\eqref{eq:transport_pos} into Eq.~\eqref{eq:H-OB-def} gives
+\begin{equation}
+  \angmom{\mathcal V}{\origin{B}}{B}
+  = \int_{\mathcal V}\pos{m}{\origin{B}}{B}\cross\big(\angvel{B}{I}{B}\cross\pos{m}{\origin{B}}{B}\big)\,dm
+  = \int_{\mathcal V}\Big[\angvel{B}{I}{B}\,\norm{\pos{m}{\origin{B}}{B}}^2 - \pos{m}{\origin{B}}{B}\big(\angvel{B}{I}{B}\cdot\pos{m}{\origin{B}}{B}\big)\Big]\,dm ,
+  \label{eq:H-vector-triple}
+\end{equation}
+where the second equality follows from the vector triple-product identity $\vect a\cross(\vect b\cross\vect a)=\norm{\vect a}^2\vect b-\vect a(\vect a\cdot\vect b)$.
+
+Carrying out the integration in Eq.~\eqref{eq:H-vector-triple} leads to
+\begin{equation}
+    \angmom{\mathcal V}{\origin{B}}{B}=\inertia{\mathcal V}{B}\,\angvel{B}{I}{B},
+  \label{eq:H-standard}
+\end{equation}
+which expanded into components is
+\begin{equation}
+  \begin{pmatrix}H_x\\H_y\\H_z\end{pmatrix}
+  = \begin{pmatrix}
+      I_{xx} & -I_{xy} & -I_{xz}\\
+      -I_{xy} & I_{yy} & -I_{yz}\\
+      -I_{xz} & -I_{yz} & I_{zz}
+    \end{pmatrix}
+    \begin{pmatrix}P\\Q\\R\end{pmatrix},
+  \label{eq:H-components}
+\end{equation}
+with the moments and products of inertia, taken about the mass centre $\origin{B}$, given by
+\begin{equation}
+  I_{xx} = \int_{\mathcal V}(y^2+z^2)\,dm, \qquad
+  I_{yy} = \int_{\mathcal V}(x^2+z^2)\,dm, \qquad
+  I_{zz} = \int_{\mathcal V}(x^2+y^2)\,dm,
+  \label{eq:moments-of-inertia}
+\end{equation}
+\begin{equation}
+  I_{xy} = \int_{\mathcal V} xy\,dm, \qquad
+  I_{xz} = \int_{\mathcal V} xz\,dm, \qquad
+  I_{yz} = \int_{\mathcal V} yz\,dm .
+  \label{eq:products-of-inertia}
+\end{equation}
+
+Taking the inertial-frame derivative of $\angmom{\mathcal V}{\origin{B}}{B}$ follows as
+\begin{equation}
+  \fder{\angmom{\mathcal V}{\origin{B}}{B}}{I}
+  = \fder{\angmom{\mathcal V}{\origin{B}}{B}}{B}
+    + \angvel{B}{I}{B}\cross\angmom{\mathcal V}{\origin{B}}{B},
+  \label{eq:H-transport}
+\end{equation}
+with
+\begin{equation}
+  \fder{\angmom{\mathcal V}{\origin{B}}{B}}{B}
+  = \sdot H_x\,\ihat B + \sdot H_y\,\jhat B + \sdot H_z\,\khat B .
+  \label{eq:H-body-deriv}
+\end{equation}
+
+Substituting Eq.~\eqref{eq:H-transport} into Eq.~\eqref{eq:euler-vector} gives the vector form of Euler's equation about the vehicle's mass centre,
+\begin{equation}
+  \moment{}{\mathcal V}{\origin{B}}{B}
+  = \fder{\angmom{\mathcal V}{\origin{B}}{B}}{B}
+    + \angvel{B}{I}{B}\cross\angmom{\mathcal V}{\origin{B}}{B} .
+  \label{eq:euler-final}
+\end{equation}
+
+Equation~\eqref{eq:euler-final} is expanded into scalar body-axis components using Eqs.~\eqref{eq:H-components} through \eqref{eq:H-body-deriv}, together with the skew-symmetric cross-product expansion of Eq.~\eqref{eq:skew-def}, and treating $I_{xx},I_{yy},I_{zz},I_{xy},I_{xz},I_{yz}$ as constant, consistent with the rigid, constant-mass vehicle assumed throughout. This yields the roll-, pitch-, and yaw-moment equations,
+\begin{align}
+  M_x &= I_{xx}\,\sdot P - I_{xy}\big(\sdot Q - PR\big) - I_{xz}\big(\sdot R + PQ\big)
+         + (I_{zz}-I_{yy})\,QR - I_{yz}\big(Q^2-R^2\big),
+  \label{eq:Gx}\\
+  M_y &= I_{yy}\,\sdot Q - I_{yz}\big(\sdot R - PQ\big) - I_{xy}\big(\sdot P + QR\big)
+         + (I_{xx}-I_{zz})\,PR + I_{xz}\big(P^2-R^2\big),
+  \label{eq:Gy}\\
+  M_z &= I_{zz}\,\sdot R - I_{xz}\big(\sdot P - QR\big) - I_{yz}\big(\sdot Q + PR\big)
+         + (I_{yy}-I_{xx})\,PQ - I_{xy}\big(P^2-Q^2\big),
+  \label{eq:Gz}
+\end{align}
+where $M_x,M_y,M_z$ denote the components of $\moment{}{\mathcal V}{\origin{B}}{B}$ along $\ihat B,\jhat B,\khat B$, respectively, that is, the resultant external moments about the mass centre $\origin{B}$. Only the pitching-moment equation, Eq.~\eqref{eq:Gy}, is needed for the pitch-plane equations of motion.
+
+
+
+\subsection{Attitude kinematics}
+\label{sec:rb-euler}
+
+The equations above describe translational and angular rates. Relating the angular rate $Q$ to the pitch attitude $\theta$ requires an Euler-angle parametrization of the vehicle orientation. Let $B_1$ denote the orientation of the body frame at one time instant, and let the orientation $B_2$ at another time instant be reached from $B_1$ by three successive rotations, in order:
+\begin{enumerate}
+  \item rotate $B_1$ about its $Z'$ axis by the yaw angle $\psi$, giving an intermediate frame $1$;
+  \item then rotate frame $1$ about its $Y''$ axis by the pitch angle $\theta$, giving an intermediate frame $2$;
+  \item then rotate frame $2$ about its $X'''$ axis by the roll angle $\varphi$, giving the frame $B_2$;
+\end{enumerate}
+each rotation positive by the right-hand rule.
+
+By the DCM composition rule established previously, the overall transformation from $B_1$ to $B_2$ is the product of the three elementary DCMs, applied in the order the rotations were performed,
+\begin{equation}
+  \dcm{B_2}{B_1} = \dcm{B_2}{2}(\varphi)\,\dcm{2}{1}(\theta)\,\dcm{1}{B_1}(\psi) .
+  \label{eq:euler-dcm-compose}
+\end{equation}
+
+Carrying out the matrix product in Eq.~\eqref{eq:euler-dcm-compose}, writing $c(\cdot)=\cos(\cdot)$ and $s(\cdot)=\sin(\cdot)$, gives
+\begin{align}
+  \dcm{B_2}{B_1}
+  &=
+  \begin{bmatrix}
+    1 & 0 & 0\\
+    0 & c\varphi & s\varphi\\
+    0 & -s\varphi & c\varphi
+  \end{bmatrix}
+  \begin{bmatrix}
+    c\theta & 0 & -s\theta\\
+    0 & 1 & 0\\
+    s\theta & 0 & c\theta
+  \end{bmatrix}
+  \begin{bmatrix}
+    c\psi & s\psi & 0\\
+    -s\psi & c\psi & 0\\
+    0 & 0 & 1
+  \end{bmatrix} \nonumber\\[4pt]
+  &=
+  \begin{bmatrix}
+    c\theta\,c\psi & c\theta\,s\psi & -s\theta \\
+    s\varphi\,s\theta\,c\psi - c\varphi\,s\psi &
+      s\varphi\,s\theta\,s\psi + c\varphi\,c\psi & s\varphi\,c\theta \\
+    c\varphi\,s\theta\,c\psi + s\varphi\,s\psi &
+      c\varphi\,s\theta\,s\psi - s\varphi\,c\psi & c\varphi\,c\theta
+  \end{bmatrix}.
+  \label{eq:euler-dcm-matrix}
+\end{align}
+
+To relate the body rates $(P,Q,R)$ to the Euler-angle rates $(\sdot\varphi,\sdot\theta,\sdot\psi)$, the angular velocity of $B_2$ relative to $B_1$ is resolved along the rotation sequence. Each elementary rotation contributes its own rate about its own instantaneous axis, and angular velocities compose additively,
+\begin{equation}
+  \angvel{B_2}{B_1}{}
+  = \sdot\varphi\,\ihat 3
+  + \sdot\theta\,\jhat 2
+  + \sdot\psi\,\khat 1 ,
+  \label{eq:euler-omega-compose}
+\end{equation}
+where $\ihat 3$ is the roll axis (the final body $x$-axis), $\jhat 2$ is the pitch axis (the $y$-axis of frame $2$), and $\khat 1$ is the yaw axis (the $z$-axis of frame $1$). Expressing all three unit vectors in $B_2$ components,
+\begin{equation}
+  \ihat 3^{B_2} = \begin{pmatrix}1\\0\\0\end{pmatrix}, \qquad
+  \jhat 2^{B_2} = \begin{pmatrix}0\\ \cos\varphi\\ -\sin\varphi\end{pmatrix}, \qquad
+  \khat 1^{B_2} = \begin{pmatrix}-\sin\theta\\ \sin\varphi\,\cos\theta\\ \cos\varphi\,\cos\theta\end{pmatrix} .
+  \label{eq:euler-axes-body}
+\end{equation}
+
+Substituting Eq.~\eqref{eq:euler-axes-body} into Eq.~\eqref{eq:euler-omega-compose}, and identifying $\angvel{B_2}{B_1}{B_2}=(P,Q,R)$, gives
+\begin{align}
+  P &= \sdot\varphi - \sdot\psi\,\sin\theta, \label{eq:euler-P}\\
+  Q &= \sdot\theta\,\cos\varphi + \sdot\psi\,\cos\theta\,\sin\varphi, \label{eq:euler-Q}\\
+  R &= \sdot\psi\,\cos\theta\,\cos\varphi - \sdot\theta\,\sin\varphi. \label{eq:euler-R}
+\end{align}
+
+\subsection{Perturbation decomposition and linearized equations of motion}
+\label{sec:rb-linearized}
+
+The translational, rotational, and attitude-kinematic relations derived above are nonlinear, but for them to be suitable for control design or stability analysis, they need to be linearized. In this way, the set of translational and angular velocities have been divided into a steady-state (or trimmed) value, denoted by $\ssv{(\cdot)}$, and a small perturbation about it,
+\begin{equation}
+\begin{gathered}
+  U=\ssv U + u,\quad V=\ssv V+v,\quad W=\ssv W+w, \\
+  P=\ssv P+p,\quad Q=\ssv Q+q,\quad R=\ssv R+r,
+\end{gathered}
+  \label{eq:pert-decomp}
+\end{equation}
+where the perturbation quantities $u,v,w,p,q,r$ and their time derivatives are all assumed small.
+
+Substituting Eq.~\eqref{eq:pert-decomp} into the axial and normal force equations, Eqs.~\eqref{eq:Fx} and \eqref{eq:Fz}, and the pitching-moment equation, Eq.~\eqref{eq:Gy}, and removing the steady-state and nonlinear terms leads to
+\begin{align}
+  \Sigma \Delta F_x &= m_T\big(\sdot u + \ssv Q w + \ssv W q - \ssv R v - \ssv V r\big),
+    \label{eq:lin-Fx-first}\\
+  \Sigma \Delta F_z &= m_T\big(\sdot w + \ssv P v + \ssv V p - \ssv Q u - \ssv U q\big),
+    \label{eq:lin-Fz-first}\\
+  \Sigma \Delta M_y &= I_{yy}\,\sdot q - I_{xy}\big(\sdot p+\ssv Q r+\ssv R q\big)
+                - I_{yz}\big(\sdot r-\ssv P q-\ssv Q p\big) \nonumber\\
+             &\quad + (I_{xx}-I_{zz})\big(\ssv P r+\ssv R p\big)
+                + 2I_{xz}\big(\ssv P p-\ssv R r\big) .
+    \label{eq:lin-My-first}
+\end{align}
+
+For a launch vehicle trimmed close to a nominally straight, $\ssv V,\ssv W,\ssv P,\ssv Q,\ssv R$ are in the same order of magnitude as the perturbation variables. Consequently, dropping the steady-state rate terms paired with perturbation quantities reduces the force and moment equations to
+\begin{align}
+  \Sigma \Delta F_x &= m_T\,\sdot u,
+    \label{eq:lin-Fx}\\
+  \Sigma \Delta F_z &= m_T\big(\sdot w - \ssv U q\big),
+    \label{eq:lin-Fz}\\
+  \Sigma \Delta M_y &= I_{yy}\,\sdot q - I_{xy}\,\sdot p - I_{yz}\,\sdot r .
+    \label{eq:lin-My}
+\end{align}
+
+The left-hand sides of Eqs.~\eqref{eq:lin-Fx}--\eqref{eq:lin-My} are the perturbation components of the resultant external forces and moments about the mass centre of the vehicle (TBC). For the case of a launch vehicle in the ascent phase, these are due to gravity, thrust, aerodynamics, sloshing, nozzle inertia, and jet damping. These can be written as 
+\begin{align}
+  \Sigma \Delta F_x &= \Delta F_{x,g} + \Delta F_{x,T} + \Delta F_{x,a} + \Delta F_{x,s} + \Delta F_{x,N} + \Delta F_{x,J},
+    \label{eq:lin-Fx-sources}\\
+  \Sigma \Delta F_z &= \Delta F_{z,g} + \Delta F_{z,T} + \Delta F_{z,a} + \Delta F_{z,s} + \Delta F_{z,N} + \Delta F_{z,J},
+    \label{eq:lin-Fz-sources}\\
+  \Sigma \Delta M_y &= \Delta M_{y,g} + \Delta M_{y,T} + \Delta M_{y,a} + \Delta M_{y,s} + \Delta M_{y,N} + \Delta M_{y,J}.
+    \label{eq:lin-My-sources}
+\end{align}
+
+
+
+From the Euler kinematic relations, exposed in Section~\ref{sec:rb-euler}, if $B_1$ is defined as $\ssv B$ and $B_2$ as $B$, the equations are reduced under the perturbation assumption. Considering the Euler angles $\varphi,\theta,\psi$ and their rates $\sdot\varphi,\sdot\theta,\sdot\psi$ as small perturbation angles, the equations reduce to their linear form,
+\begin{equation}
+  \dcm{B}{\ssv B} \approx
+  \begin{bmatrix} 1 & \psi & -\theta \\ -\psi & 1 & \varphi \\ \theta & -\varphi & 1 \end{bmatrix} ,
+  \label{eq:lin-dcm}
+\end{equation}
+\begin{equation}
+  P = \sdot\varphi = p, \qquad
+  Q = \sdot\theta = q, \qquad
+  R = \sdot\psi = r .
+  \label{eq:lin-euler-final}
+\end{equation}
+
+
+% \subsection{Summary: pitch-plane rigid-body equations}
+% \label{sec:rb-summary}
+
+% Collecting Eqs.~\eqref{eq:rb-45}, \eqref{eq:rb-47}, \eqref{eq:rb-49}
+% and the attitude relation \eqref{eq:rb-57}, the rigid-body contribution
+% to the pitch-plane short-period dynamics is
+% \begin{align}
+%   \Sigma F_x &= m_o\big(\sdot u - y_{cg}\,\sdot r + z_{cg}\,\sdot q\big), \tag{\ref{eq:rb-45}}\\
+%   \Sigma F_z &= m_o\big(\sdot w - \ssv U q - x_{cg}\,\sdot q + y_{cg}\,\sdot p\big), \tag{\ref{eq:rb-47}}\\
+%   \Sigma M_y &= I_{yy}\,\sdot q - I_{xy}\,\sdot p - I_{yz}\,\sdot r
+%                 - m_o x_{cg}\big(\sdot w-\ssv U q\big) + m_o z_{cg}\,\sdot u, \tag{\ref{eq:rb-49}}\\
+%   q &= \sdot\theta . \tag{\ref{eq:rb-57}}
+% \end{align}
+% The left-hand sides, $\Sigma F_x$, $\Sigma F_z$ and $\Sigma M_y$, are
+% resultants: they still need to be populated with the actual physical
+% contributions (gravity, thrust, aerodynamics, propellant sloshing,
+% engine inertia) before Eqs.~\eqref{eq:rb-45}--\eqref{eq:rb-49} become a
+% closed, solvable system. That decomposition,
+% \[
+%   \Sigma F_x = F_{xg}+F_{xT}+F_{xa}+F_{xs}+F_{xE}, \quad\text{etc.},
+% \]
+% is the subject of the next sections.

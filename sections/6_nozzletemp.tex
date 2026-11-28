@@ -1,0 +1,362 @@
+\section{Engine Inertia (Pitch Plane)}
+\label{sec:enginein}
+
+This section derives the pitch-plane engine-inertia force and moment
+for the same $N_e$-engine cluster, following the Lagrangian procedure
+of Greensite (1967), Sec.~3.3.4, applied directly to the multi-nozzle
+configuration and including each engine's transverse mounting offset
+$z_B^{(j)}$ from the outset. As in the source, absolute inertial-frame
+position coordinates are required for each engine's translational
+kinetic energy, since the Lagrangian must be formed in a non-rotating
+frame; these are written as scalar inertial coordinates $(X,Z)$ (the
+pitch-plane components of $\apos{(\cdot)}{I}$).
+
+\subsection{Assumptions}
+\label{sec:enginein-assumptions}
+In addition to A1--A7 of Section~\ref{sec:thrust-assumptions}, the
+following are adopted:
+\begin{enumerate}
+  \item[B1.] All $N_e$ engines are mechanically identical: common mass
+    $M_R$, common c.g.-to-gimbal distance $\ell_R$, common own-c.g.\
+    moment of inertia $I_o$, and hence common $I_R\equiv I_o+M_R\ell_R^2$
+    (parallel-axis theorem, about the gimbal point). Only the mounting
+    geometry ($\ell_T^{(j)},\ell_c^{(j)},z_B^{(j)}$) and the actuation
+    state ($\delta_p^{(j)}$) vary across engines.
+  \item[B2.] Each engine is actuated by its own independent gimbal
+    actuator, with its own generalized coordinate $\delta_p^{(j)}$.
+    Lagrange's equation is applied once per engine to obtain each
+    engine's own gimbal-torque relation.
+  \item[B3.] The only coupling between engines is through the
+    coordinates they all share with the rest of the vehicle -- the
+    rigid-body states $u,w,\theta$ and the bending modal coordinates
+    $q_p^{(i)}$ -- since these appear in every engine's kinetic-energy
+    term. There is no direct engine-to-engine coupling through
+    $\delta_p^{(j)}$ itself, since $\delta_p^{(j)}$ appears in no other
+    engine's kinematics.
+  \item[B4.] The vehicle-side reference point $\origin B$ is common to
+    all engines; each engine's gimbal point relates to $\origin B$
+    through its own axial arm $\ell_c^{(j)}$ and its own total
+    transverse offset $\zeta^{(j)}(t)$ of Eq.~\eqref{eq:t-zeta}.
+  \item[B5.] The trim pitch angle $\ssv\theta$ is small (the vehicle
+    ascends close to the local vertical), and steady-state and
+    higher-order terms are dropped after the Lagrangian
+    differentiation, consistent with the linearization used throughout
+    the flexible-vehicle model.
+  \item[B6.] $z_B^{(j)}$ is a fixed geometric constant
+    ($\dot z_B^{(j)}=0$), in contrast to the dynamic elastic deflection
+    $\xi_p(\ell_T^{(j)},t)$, and is retained as an $O(1)$ quantity
+    throughout the linearization (not expanded as a small angle).
+\end{enumerate}
+
+\subsection{Setup and position kinematics}
+\label{sec:enginein-kinematics}
+For engine $j$, let $E_j$ denote its center of mass and $P_g^{(j)}$ its
+gimbal (swivel) point, with common $M_R,\ell_R,I_o,I_R$ (B1). Let
+$X_e^{(j)},Z_e^{(j)}$ be the inertial coordinates of $E_j$ and
+$X_G^{(j)},Z_G^{(j)}$ those of $P_g^{(j)}$. Define the engine's total
+inertial-frame pointing angle
+\begin{equation}
+  \Phi^{(j)} \equiv \delta_{po}^{(j)}+\delta_p^{(j)}-\theta_o-\theta
+    +\frac{\partial\xi_p(\ell_T^{(j)},t)}{\partial\ell} ,
+  \label{eq:ei-Phi}
+\end{equation}
+composed of the commanded gimbal deflection $\delta_p^{(j)}$ (about its
+trim value $\delta_{po}^{(j)}$), the vehicle attitude $\theta$ (about
+its trim $\theta_o$), and the local structural bending slope at engine
+$j$'s station. Then
+\begin{align}
+  X_e^{(j)} &= X_G^{(j)} - \ell_R\cos\Phi^{(j)} ,
+    \label{eq:ei-Xe}\\
+  Z_e^{(j)} &= Z_G^{(j)} - \ell_R\sin\Phi^{(j)} .
+    \label{eq:ei-Ze}
+\end{align}
+Relating engine $j$'s gimbal point to the common vehicle reference
+point $\origin B$, with inertial coordinates $X_c,Z_c$,
+\begin{align}
+  X_c &= X_G^{(j)} + \ell_c^{(j)}\cos(\theta_o+\theta) - (z_E^{(j)}-\xi_p(\ell_T^{(j)},t))\sin(\theta_o+\theta) ,
+    \label{eq:ei-Xc}\\
+  Z_c &= Z_G^{(j)} - \ell_c^{(j)}\sin(\theta_o+\theta) - (z_E^{(j)}-\xi_p(\ell_T^{(j)},t))\cos(\theta_o+\theta) ,
+    \label{eq:ei-Zc}
+\end{align}
+for every $j=1,\dots,N_e$ ($X_c,Z_c$ are the same physical point for
+every engine, but each engine relates to it through its own
+$\ell_c^{(j)}$ and its own total transverse offset $(z_E^{(j)}-\xi_p(\ell_T^{(j)},t))$.
+
+Introducing Eqs.~\eqref{eq:ei-Xc}-\eqref{eq:ei-Zc} to Eqs.~\eqref{eq:ei-Xe}-~\eqref{eq:ei-Ze}, the following expressions are obtained
+\begin{align}
+  X_e^{(j)} &= X_c - \ell_c^{(j)}\cos(\theta_o+\theta)
+    + \left(z_E^{(j)}-\xi_p(\ell_T^{(j)},t)\right)\sin(\theta_o+\theta)
+    - \ell_R\cos\Phi^{(j)} ,
+    \label{eq:ei-Xe-final}\\
+  Z_e^{(j)} &= Z_c + \ell_c^{(j)}\sin(\theta_o+\theta)
+    + \left(z_E^{(j)}-\xi_p(\ell_T^{(j)},t)\right)\cos(\theta_o+\theta)
+    - \ell_R\sin\Phi^{(j)} .
+    \label{eq:ei-Ze-final}
+\end{align}
+
+Differentiating Eqs.~\eqref{eq:ei-Xe-final}-\eqref{eq:ei-Ze-final} with
+respect to time yields the inertial velocity components of $E_j$. The
+following abbreviations are introduced for compactness:
+\begin{align}
+  \dot\xi_p(\ell_T^{(j)},t) &\equiv \frac{\partial\xi_p}{\partial t}\bigg|_{\ell_T^{(j)}} ,
+  &
+  \dot\xi_p'(\ell_T^{(j)},t) &\equiv \frac{\partial^2\xi_p}{\partial\ell\,\partial t}\bigg|_{\ell_T^{(j)}} ,
+\end{align}
+denoting, respectively, the local bending deflection rate and the time
+derivative of the local bending slope at engine $j$'s station. Recall
+that $\ell_c^{(j)},z_E^{(j)},\theta_o,\delta_{po}^{(j)}$ are constant
+(trim or geometric) quantities, so that only
+$X_c,Z_c,\theta,\xi_p(\ell_T^{(j)},t),\delta_p^{(j)}$ contribute
+time-dependent terms. Differentiating Eq.~\eqref{eq:ei-Phi},
+\begin{equation}
+  \dot\Phi^{(j)} = \dot\delta_p^{(j)} - \dot\theta + \dot\xi_p'(\ell_T^{(j)},t) .
+  \label{eq:ei-Phi-dot}
+\end{equation}
+
+Applying the chain rule to Eq.~\eqref{eq:ei-Xe-final}, the term
+$-\ell_c^{(j)}\cos(\theta_o+\theta)$ contributes
+$\ell_c^{(j)}\dot\theta\sin(\theta_o+\theta)$; the product term
+$(z_E^{(j)}-\xi_p(\ell_T^{(j)},t))\sin(\theta_o+\theta)$ contributes
+both a rate-of-rotation term and a bending-rate term through its two
+time-varying factors; and the term $-\ell_R\cos\Phi^{(j)}$
+contributes, via Eq.~\eqref{eq:ei-Phi-dot}, a term proportional to
+$\sin\Phi^{(j)}$. Collecting all contributions,
+\begin{equation}
+\begin{aligned}
+  \dot X_e^{(j)} &=
+    \dot X_c
+    + \ell_c^{(j)}\dot\theta\sin(\theta_o+\theta)
+    - \left(\xi_p(\ell_T^{(j)},t)-z_E^{(j)}\right)\dot\theta\cos(\theta_o+\theta) \\
+    &\quad - \dot\xi_p(\ell_T^{(j)},t)\sin(\theta_o+\theta)
+    + \ell_R\left(\dot\delta_p^{(j)}-\dot\theta+\dot\xi_p'(\ell_T^{(j)},t)\right)
+      \sin\Phi^{(j)} .
+\end{aligned}
+\label{eq:ei-Xe-dot}
+\end{equation}
+
+The same procedure applied to Eq.~\eqref{eq:ei-Ze-final} gives
+\begin{equation}
+\begin{aligned}
+  \dot Z_e^{(j)} &=
+    \dot Z_c
+    + \ell_c^{(j)}\dot\theta\cos(\theta_o+\theta)
+    + \left(\xi_p(\ell_T^{(j)},t)-z_E^{(j)}\right)\dot\theta\sin(\theta_o+\theta) \\
+    &\quad - \dot\xi_p(\ell_T^{(j)},t)\cos(\theta_o+\theta)
+    - \ell_R\left(\dot\delta_p^{(j)}-\dot\theta+\dot\xi_p'(\ell_T^{(j)},t)\right)
+      \cos\Phi^{(j)} ,
+\end{aligned}
+\label{eq:ei-Ze-dot}
+\end{equation}
+with $\Phi^{(j)}$ given by Eq.~\eqref{eq:ei-Phi}.
+
+In both expressions, the first line collects the contributions of the
+rigid-body translation and rotation of the vehicle reference point
+($\dot X_c,\dot Z_c,\dot\theta$) together with the transport of the
+constant offsets $\ell_c^{(j)}$ and $z_E^{(j)}-\xi_p(\ell_T^{(j)},t)$;
+the term proportional to $\dot\xi_p(\ell_T^{(j)},t)$ accounts for the
+local structural deflection rate at the engine station; and the last
+term captures the velocity contribution of the engine mass rotating
+about the gimbal point, driven jointly by the gimbal rate
+$\dot\delta_p^{(j)}$, the vehicle pitch rate $\dot\theta$, and the
+bending-slope rate $\dot\xi_p'(\ell_T^{(j)},t)$, all combined through
+$\dot\Phi^{(j)}$ as defined in Eq.~\eqref{eq:ei-Phi-dot}.
+
+\subsection{Kinetic energy}
+\label{sec:enginein-KE}
+Each engine's kinetic energy is
+\begin{equation}
+  T''^{(j)} = \tfrac12 M_R\big[\sdot X_e^{(j)2}+\sdot Z_e^{(j)2}\big]
+        + \tfrac12 I_o\Big(\sdot\delta_p^{(j)}-\sdot\theta
+          +\tfrac{\partial^2\xi_p(\ell_T^{(j)},t)}{\partial\ell\,\partial t}\Big)^2 ,
+  \label{eq:ei-KEj}
+\end{equation}
+the second term being the engine's own rotational kinetic energy about
+its c.g., with angular rate given by the gimbal rate $\sdot\delta_p^{(j)}$
+relative to the vehicle, corrected for the vehicle's own pitch rate
+$\sdot\theta$ and the local bending-slope rate at engine $j$'s station.
+The cluster kinetic energy is the sum over engines,
+\begin{equation}
+  T'' = \sum_{j=1}^{N_e} T''^{(j)} .
+  \label{eq:ei-KEtot}
+\end{equation}
+There is no potential energy associated with the engine motion. The
+generalized forces exerted \emph{on the engine by the vehicle}
+(through $X_c,Z_c$, i.e.\ through the mounting structure) follow from
+Lagrange's equation applied to $X_c$ and $Z_c$; since these are shared
+by all engines (B4), applying Lagrange's equation to the total $T''$
+naturally sums the per-engine contributions.
+
+\subsection{Linearized kinematics}
+\label{sec:enginein-linearized}
+Inverting Eqs.~\eqref{eq:ei-Xc}--\eqref{eq:ei-Zc} for
+$X_G^{(j)},Z_G^{(j)}$, substituting into
+Eqs.~\eqref{eq:ei-Xe}--\eqref{eq:ei-Ze}, differentiating, and
+linearizing with $\cos(\cdot)\approx1$, $\sin(\cdot)\approx(\cdot)$ for
+the small angles $\theta_o+\theta$ and $\Phi^{(j)}$ -- while retaining
+$z_B^{(j)}$ as an $O(1)$ coefficient, per B6 -- gives
+\begin{align}
+  \sdot X_e^{(j)} &\approx \sdot X_c - z_B^{(j)}\,\sdot\theta ,
+    \label{eq:ei-Xedot}\\
+  \sdot Z_e^{(j)} &\approx \sdot Z_c - \big(\ell_c^{(j)}-\ell_R\big)\sdot\theta
+    - \ell_R\sdot\delta_p^{(j)}
+    + \sum_i \sdot q_p^{(i)}\big[\varphi_p^{(i)}(\ell_T^{(j)})-\ell_R\sigma_p^{(i)}(\ell_T^{(j)})\big] .
+    \label{eq:ei-Zedot}
+\end{align}
+The term $z_B^{(j)}\sdot\theta$ in Eq.~\eqref{eq:ei-Xedot} arises from
+differentiating $\sin(\theta_o+\theta)$ against the $O(1)$ coefficient
+$\zeta^{(j)}$ in Eq.~\eqref{eq:ei-Xc}: the elastic part
+$\xi_p(\ell_T^{(j)},t)$ of $\zeta^{(j)}$ contributes only a
+second-order term here (a small quantity multiplying an already-small
+rate) and is dropped, but the rigid offset $z_B^{(j)}$, being $O(1)$,
+survives at first order. No analogous $z_B^{(j)}$ term appears in
+Eq.~\eqref{eq:ei-Zedot}: the corresponding cross term in the
+$Z$-kinematics arises from differentiating $\cos(\theta_o+\theta)$,
+which is itself already second-order small, so even multiplied by the
+$O(1)$ coefficient $z_B^{(j)}$ it remains negligible.
+
+\subsection{Engine-inertia force}
+\label{sec:enginein-force}
+Applying Lagrange's equation to $X_c,Z_c$ using the total kinetic
+energy of Eq.~\eqref{eq:ei-KEtot}, under B5, and resolving through the
+small $(\theta_o+\theta)$ rotation relating $X_c,Z_c$ to body axes,
+gives the reaction force exerted by engine $j$ on the vehicle:
+\begin{align}
+  F_{xE}^{(j)} &= -M_R\,\sdot u + M_R\,z_B^{(j)}\,\sddot\theta ,
+    \label{eq:ei-FxEj}\\
+  F_{zE}^{(j)} &= M_R\Big\{\ell_R\sddot\delta_p^{(j)}
+    + (\ell_c^{(j)}-\ell_R)\sddot\theta - \sdot w + \ssv U\sdot\theta
+    - \sum_i\big[\varphi_p^{(i)}(\ell_T^{(j)})+\ell_R\sigma_p^{(i)}(\ell_T^{(j)})\big]\sddot q_p^{(i)}\Big\} .
+    \label{eq:ei-FzEj}
+\end{align}
+Since $u,w,\theta,q_p^{(i)}$ are shared across the cluster (B3),
+$F_{zE}^{(j)}$ differs across engines only through $\delta_p^{(j)}$,
+$\ell_c^{(j)}$, and the station-sampled mode data; $F_{xE}^{(j)}$
+differs only through the transverse offset $z_B^{(j)}$, which couples
+the vehicle's pitch angular acceleration into an axial reaction force
+at each offset engine.
+
+Summing over the cluster,
+\begin{align}
+  F_{xE} &= \sum_{j=1}^{N_e} F_{xE}^{(j)}
+    = -N_e M_R\,\sdot u + M_R\Big(\sum_{j=1}^{N_e} z_B^{(j)}\Big)\sddot\theta ,
+    \label{eq:ei-Fxtot}\\
+  F_{zE} &= \sum_{j=1}^{N_e} F_{zE}^{(j)}
+    = M_R\ell_R\sum_{j=1}^{N_e}\sddot\delta_p^{(j)}
+      + M_R\Big[\sum_{j=1}^{N_e}\ell_c^{(j)} - N_e\ell_R\Big]\sddot\theta
+      - N_e M_R\,\sdot w + N_e M_R\,\ssv U\sdot\theta \nonumber\\
+    &\qquad - M_R\sum_{j=1}^{N_e}\sum_i\big[\varphi_p^{(i)}(\ell_T^{(j)})+\ell_R\sigma_p^{(i)}(\ell_T^{(j)})\big]\sddot q_p^{(i)} .
+    \label{eq:ei-Fztot}
+\end{align}
+
+\subsection{Engine-inertia moment}
+\label{sec:enginein-moment}
+Because each $\delta_p^{(j)}$ appears only in $T''^{(j)}$ (B3),
+Lagrange's equation applied to $\delta_p^{(j)}$ involves only engine
+$j$'s own kinematics and yields a gimbal-actuator torque
+$M_{yE}^{(1,j)}$. The reaction on the vehicle from engine $j$ is the
+sum of this torque and the moment of the reaction force about
+$\origin B$, evaluated via $M_y = z\,F_x - x\,F_z$ with
+$x^{(j)}=-\ell_c^{(j)}$, $z^{(j)}=z_B^{(j)}$:
+\begin{equation}
+  M_{yE}^{(j)} = M_{yE}^{(1,j)} + \ell_c^{(j)}F_{zE}^{(j)} + z_B^{(j)}F_{xE}^{(j)} .
+  \label{eq:ei-MyEj-def}
+\end{equation}
+Carrying out the same Lagrangian differentiation and linearization
+that produced Eqs.~\eqref{eq:ei-FxEj}--\eqref{eq:ei-FzEj}, the axial-arm
+part of Eq.~\eqref{eq:ei-MyEj-def} (i.e.\ $M_{yE}^{(1,j)}+\ell_c^{(j)}F_{zE}^{(j)}$)
+evaluates to
+\begin{align}
+  M_{yE,\text{arm}}^{(j)} ={}& \big(I_R+M_R\ell_R\ell_c^{(j)}\big)\sddot\delta_p^{(j)}
+              + M_R\ell_R\,\ssv U\,\delta_p^{(j)}
+              - \big(I_R-M_R\ell_c^{(j)2}\big)\sddot\theta \nonumber\\
+            & - M_R(\ell_R+\ell_c^{(j)})\,\sdot w + M_R\ell_c^{(j)}\,\ssv U\,\theta
+              - M_R\ell_R\,\ssv U\sum_i \sigma_p^{(i)}(\ell_T^{(j)})\,q_p^{(i)} \nonumber\\
+            & - \sum_i\Big[M_R(\ell_R+\ell_c^{(j)})\,\varphi_p^{(i)}(\ell_T^{(j)})
+                + \big(I_R+M_R\ell_R\ell_c^{(j)}\big)\sigma_p^{(i)}(\ell_T^{(j)})\Big]\sddot q_p^{(i)} ,
+  \label{eq:ei-Marm}
+\end{align}
+and the offset part evaluates, using Eq.~\eqref{eq:ei-FxEj}, to
+\begin{equation}
+  z_B^{(j)}F_{xE}^{(j)} = -M_R z_B^{(j)}\,\sdot u + M_R\,z_B^{(j)2}\,\sddot\theta .
+  \label{eq:ei-Moffset}
+\end{equation}
+Hence the total engine-inertia moment from engine $j$ is
+\begin{equation}
+  M_{yE}^{(j)} = M_{yE,\text{arm}}^{(j)} - M_R z_B^{(j)}\,\sdot u + M_R z_B^{(j)2}\,\sddot\theta .
+  \label{eq:ei-MyEj}
+\end{equation}
+
+\paragraph{Physical reading of the offset terms.}
+\begin{itemize}
+  \item $M_R z_B^{(j)2}\sddot\theta$ is a parallel-axis-theorem
+    contribution: an engine mass offset by $z_B^{(j)}$ from the pitch
+    axis through $\origin B$ adds $M_Rz_B^{(j)2}$ to the effective
+    pitch inertia the vehicle must overcome to accelerate that mass
+    angularly. It is always positive, regardless of the sign of
+    $z_B^{(j)}$.
+  \item $-M_Rz_B^{(j)}\sdot u$ is an inertial-coupling term: axial
+    (forward) acceleration of the vehicle, combined with a laterally
+    offset engine mass, produces a pitching moment through the same
+    mechanism as a d'Alembert inertial force $-M_R\sdot u$ acting at
+    the offset arm $z_B^{(j)}$. Its sign depends on the sign of
+    $z_B^{(j)}$: engines offset to $+\khat B$ and $-\khat B$ contribute
+    opposite-signed moments for the same $\sdot u$.
+\end{itemize}
+
+Summing over the cluster,
+\begin{equation}
+  M_{yE} = \sum_{j=1}^{N_e} M_{yE}^{(j)}
+    = \sum_{j=1}^{N_e} M_{yE,\text{arm}}^{(j)}
+      - M_R\,\sdot u\sum_{j=1}^{N_e} z_B^{(j)}
+      + M_R\,\sddot\theta\sum_{j=1}^{N_e} z_B^{(j)2} .
+  \label{eq:ei-MyEtot}
+\end{equation}
+As with the axial arm (Section~\ref{sec:thrust-cluster}), the
+coefficients of the shared rigid-body states $\sddot\theta,\sdot w,\theta$
+in $\sum_j M_{yE,\text{arm}}^{(j)}$ do not collapse to a single common
+value unless all $\ell_c^{(j)}$ coincide. If the cluster is symmetric
+about the centerline (matched $\pm z_B^{(j)}$ pairs at matched axial
+stations, as required by the roll/yaw decoupling of A3),
+$\sum_j z_B^{(j)}=0$, and the $\sdot u$-coupling term vanishes
+identically from both Eq.~\eqref{eq:ei-Fxtot} and
+Eq.~\eqref{eq:ei-MyEtot}, leaving only the strictly positive
+parallel-axis term $M_R\sddot\theta\sum_j z_B^{(j)2}$ as the net effect
+of the transverse offsets. For an asymmetric configuration (e.g.\
+engine-out), both terms persist.
+
+\subsection{Sign check}
+\label{sec:enginein-sign}
+The leading $\delta_p^{(j)}$-dependent term of Eq.~\eqref{eq:ei-Marm}
+is $\big(I_R+M_R\ell_R\ell_c^{(j)}\big)\sddot\delta_p^{(j)}$, positive
+for every engine (given $\ell_R,\ell_c^{(j)}>0$). A positive
+$\sddot\delta_p^{(j)}$ therefore produces a positive (nose-up)
+$M_{yE}^{(j)}$ contribution from each engine independently, matching
+the sense established for the thrust-force moment in
+Section~\ref{sec:thrust-sign}, and, by summation in
+Eq.~\eqref{eq:ei-MyEtot}, for the assembled cluster moment as well.
+This is a consistency check on the assembled result, not an
+independent re-derivation of the angle composition in
+Eq.~\eqref{eq:ei-Phi}.
+
+\subsection{Summary}
+The cluster engine-inertia contribution to the pitch-plane equations
+is
+\begin{equation}
+  F_{xE} = -N_e M_R\,\sdot u + M_R\Big(\sum_j z_B^{(j)}\Big)\sddot\theta, \qquad
+  F_{zE}\ \text{per Eq.~\eqref{eq:ei-Fztot}}, \qquad
+  M_{yE}\ \text{per Eq.~\eqref{eq:ei-MyEtot}} ,
+\end{equation}
+built from a sum over $N_e$ identical, independently actuated engines,
+coupled to one another only through the shared rigid-body states
+$u,w,\theta$ and bending coordinates $q_p^{(i)}$, with each engine
+sampling the bending mode shapes and slopes at its own station
+$\ell_T^{(j)}$, coupling to the vehicle through its own axial arm
+$\ell_c^{(j)}$, and contributing a parallel-axis pitch-inertia term and
+an axial-acceleration/pitch-moment coupling term through its own
+transverse offset $z_B^{(j)}$. The parallel-axis term
+$M_R\sum_j z_B^{(j)2}\sddot\theta$ is unconditionally present for any
+cluster with nonzero offsets; the $\sum_j z_B^{(j)}$-weighted coupling
+terms vanish for a roll/yaw-symmetric cluster and are otherwise a
+direct diagnostic of allocation asymmetry (e.g.\ under an engine-out
+condition), consistent with the corresponding bias term identified in
+the thrust-force moment, Eq.~\eqref{eq:t-My-tot}.

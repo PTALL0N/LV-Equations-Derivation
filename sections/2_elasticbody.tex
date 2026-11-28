@@ -1,0 +1,134 @@
+\section{Elastic Vibration Equations}
+\label{sec:elastic}
+
+This section presents the pitch-plane elastic vibration equations used
+throughout this report. The vehicle's flexible response is represented,
+following the modal-coordinate approach standard in launch vehicle
+flight dynamics, as a superposition of the rigid-body motion already
+derived in Section~\ref{sec:rigidbody} and a set of independent elastic
+normal modes. This superposition is not an ad hoc simplification: under
+the assumptions of small structural damping and small elastic
+deformations relative to the vehicle's overall dimensions, the coupled
+structural response can be shown to decompose into a linear combination
+of time-invariant mode shapes, each governed by an uncoupled
+single-degree-of-freedom oscillator equation, as established by Likins
+(1970) and Noll and Zvara (1969) and used extensively since in launch
+vehicle control design.
+
+The vehicle is discretised into a finite set of $N$ structural nodes,
+indexed $n=1,\dots,N$, placed at the specific points of interest, such
+as propellant slosh mass locations, sensor bays, or engine gimbal
+points. A sketch of this discretisation can be seen in
+Figure~\ref{fig:eb-nodes}.
+% ADD SOME INFO ABOUT WHY LIKE THIS
+
+
+\begin{figure}[htpb]
+    \centering
+    \includegraphics[width=\textwidth]{figures/flex/M5NodeDiscretization.pdf}
+    \caption{Vehicle discretized into  nodes located at the
+    points of interest: slosh mass, sensor, and gimbal locations.}
+    \label{fig:eb-nodes}
+\end{figure}
+
+Now, for a flexible vehicle, the position of a node can be defined as the composition of a fixed reference position and an elastic deviation from it. Because a physical node is not a point but a small element of structure with its own orientation, the same deformation that displaces node $n$ also introduces a local rotation, as well as the derivatives of both. These are obtained following a superposition of the mode shapes evaluated at each node, weighted by the generalised modal coordinates $\eta^{(i)}$ of the bending mode $i$
+\begin{align}
+  \bm\xi^B[n] &= \sum_{i=1}^{N_{m}} \eta^{(i)}\, \bm\psi^{(i)B}[n],
+  &\vect\vartheta^B[n] &= \sum_{i=1}^{N_{m}} \eta^{(i)}\, \bm\sigma^{(i)B}[n],
+  \label{eq:eb-58-disp}\\[2pt]
+  \dot{\bm\xi}^B[n] &= \sum_{i=1}^{N_{m}} \sdot{\eta}^{(i)}\, \bm\psi^{(i)B}[n],
+  &\dot{\vect\vartheta}^B[n] &= \sum_{i=1}^{N_{m}} \sdot{\eta}^{(i)}\, \bm\sigma^{(i)B}[n],
+  \label{eq:eb-58-vel}\\[2pt]
+  \ddot{\bm\xi}^B[n] &= \sum_{i=1}^{N_{m}} \sddot{\eta}^{(i)}\, \bm\psi^{(i)B}[n],
+  &\ddot{\vect\vartheta}^B[n] &= \sum_{i=1}^{N_{m}} \sddot{\eta}^{(i)}\, \bm\sigma^{(i)B}[n],
+  \label{eq:eb-58-acc}
+\end{align}
+where $\bm\xi^B[n]$ is the elastic translational displacement of
+node $n$ and $\vect\vartheta^B[n]$ is the local elastic rotation of
+node $n$, $\bm\psi^{(i)B}[n]$ and
+$\bm\sigma^{(i)B}[n]$ are, respectively, the translational and
+rotational eigenvectors of mode $i$ evaluated at node $n$, and $\eta^{(i)}$
+is the scalar generalised modal coordinate of mode $i$. Furthermore,
+$n=1,\dots,N_n$ indexes the structural nodes and $i=1,\dots,N_m$
+indexes the retained elastic modes.
+
+For the case of generalised mass equal to unity, the governing
+equation for each generalised modal coordinate reduces to
+\begin{equation}
+  \sddot{\eta}^{(i)} + 2\,\zeta^{(i)}\,\omega^{(i)}\,\sdot{\eta}^{(i)}
+    + \big[\omega^{(i)}\big]^{2}\,\eta^{(i)} = Q^{(i)},
+  \label{eq:eb-59-vec}
+\end{equation}
+where $\omega^{(i)}$ and $\zeta^{(i)}$ are the natural
+frequency and damping ratio of mode $i$ and $Q^{(i)}$ is the generalised force of mode $i$. The generalised force is defined as 
+\begin{equation}
+  Q^{(i)} = \sum_{n=1}^{N} \Big( \bm\psi^{(i)}[n]\cdot \vect{f}^{B}[n]
+    + \bm\sigma^{(i)}[n]\cdot \vect{g}^{B}[n] \Big),
+  \label{eq:eb-60-vec}
+\end{equation}
+where $\vect{f}^{B}[n]$ is the external load vector at node $n$ and $\vect{g}^{B}[n]$ is the external moment vector at node
+$n$, both expressed in $B$. 
+
+The previous expressions refer to the flexibility effects on all axes; however, reducing the system to single-plane dynamics is a standard simplification for slender launch vehicles, as exposed in
+% \parencite{greensite_analysis_1967, saussie_selfscheduled_2013}
+. For near-axisymmetric structures operating under low or negligible roll rates, the lateral bending modes are dynamically decoupled from torsional (roll) modes at leading order
+% \parencite{elmelhi_modified_2014, maces_ascent_2021} 
+. Furthermore, the axial elastic modes possess natural frequencies significantly higher than those of the transverse bending modes, placing them well beyond the attitude control loop bandwidth and allowing longitudinal vibrations to be analysed independently
+% \parencite{greensite_analysis_1967, saussie_selfscheduled_2013}
+. Under these assumptions, Eqs.~\eqref{eq:eb-58-disp}-- \eqref{eq:eb-60-vec} can be restricted to the transverse component of the pitch plane, leading to
+\begin{align}
+  \xi_z[n] &= \sum_{i=1}^{N_m} \eta^{(i)}\, \psi_z^{(i)}[n],
+  &\vartheta_y[n] &= \sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_y^{(i)}[n],
+  \label{eq:eb-61-disp}\\[2pt]
+  \dot\xi_z[n] &= \sum_{i=1}^{N_m} \sdot{\eta}^{(i)}\, \psi_z^{(i)}[n],
+  &\dot\vartheta_y[n] &= \sum_{i=1}^{N_m} \sdot{\eta}^{(i)}\, \sigma_y^{(i)}[n],
+  \label{eq:eb-61-vel}\\[2pt]
+  \ddot\xi_z[n] &= \sum_{i=1}^{N_m} \sddot{\eta}^{(i)}\, \psi_z^{(i)}[n],
+  &\ddot\vartheta_y[n] &= \sum_{i=1}^{N_m} \sddot{\eta}^{(i)}\, \sigma_y^{(i)}[n],
+  \label{eq:eb-61-acc}
+\end{align}
+\begin{equation}
+  \sddot{\eta}_p^{(i)} + 2\,\zeta_p^{(i)}\,\omega_p^{(i)}\,\sdot{\eta}_p^{(i)}
+    + \big[\omega_p^{(i)}\big]^{2} \eta_p^{(i)} = Q_p^{(i)} ,
+  \label{eq:eb-59}
+\end{equation}
+\begin{equation}
+  Q_p^{(i)} = \sum_{n=1}^{N_n} \Big( \psi_z^{(i)}[n]\,f_z[n]
+    + \sigma_y^{(i)}[n]\,g_y[n] \Big) ,
+  \label{eq:eb-60-node}
+\end{equation}
+where $\psi_z^{(i)}[n]$ and $\sigma_y^{(i)}[n]$ are the in-plane
+components of $\bm\psi^{(i)B}[n]$ and $\bm\sigma^{(i)B}[n]$, $f_z[n]$
+and $g_y[n]$ are the in-plane components of $\vect f^B[n]$.
+
+Similarly to the rigid body equation, the generalised force is composed of all the external
+forces and moment applied at the specific positions of the vehicle. It is of ultimate importance to understand that the position of application of these forces impacts the generated flexible response, and thus using resultants of forces at the centre of mass is not a valid approach, as it is for the rigid body case. With this in mind, the components of the forces and moments are defined as
+\begin{align}
+  f_z[n] &= f_{z,T}[n] + f_{z,s}[n] + f_{z,N}[n],
+    \label{eq:flex-fz-sources}\\
+  g_y[n] &= g_{y,T}[n] + g_{y,s}[n] + g_{y,N}[n],
+    \label{eq:flex-gy-sources}
+\end{align}
+where flexibility effects are only considered for the thrust $f_{z,T}/g_{y,T}$, sloshing $f_{z,s}/g_{y,s}$ and nozzle $f_{z,N}/g_{y,N}$ effects. In this case, gravity and aerodynamics do not play a role. 
+
+The variation of the gravitational acceleration along the vehicle is negligible, so,
+to first order, the gravity load on node $n$ is proportional to its mass,
+$f_{z,g}[n]=m[n]\,g_z^B$, and produces no moment at the node. Its generalised force
+is then $Q_{p,g}^{(i)}=g_z^B\sum_{n}m[n]\,\psi_z^{(i)}[n]=0$, since the free-free
+modes are mass-orthogonal to the rigid-body translation. Equivalently, a uniform field
+accelerates the unrestrained vehicle as a whole without deforming it. This argument
+relies on the vehicle being unsupported. Prior to lift-off the vehicle is restrained (hold-down clamps connected) meaning
+the free-free assumption no longer holds, and the gravity load causes initial bending
+that may be relevant to characterise.
+
+With respect to aerodynamics, the effects are not considered due to the scope that has been selected regarding the aeroelastic effects. Since no distributed aerodynamics have been considered, using the resultant of the dynamics in the centre of pressure would have generated an unrealistic force concentrated in one point, whereas in the real case, each section of the vehicle will generate a specific aerodynamic load.  
+
+All in all, since the nodal loads of Eqs.~\eqref{eq:flex-fz-sources}--\eqref{eq:flex-gy-sources}
+enter Eq.~\eqref{eq:eb-60-node} linearly, the generalised force of mode $i$
+separates into one contribution per source,
+\begin{equation}
+  Q_p^{(i)} = Q_{p,T}^{(i)} + Q_{p,s}^{(i)} + Q_{p,N}^{(i)},
+  \label{eq:eb-Q-sources}
+\end{equation}
+with $Q_{p,T}^{(i)}$, $Q_{p,s}^{(i)}$ and $Q_{p,N}^{(i)}$ the thrust, sloshing and
+nozzle contributions, respectively.

@@ -1,0 +1,107 @@
+% ============================================================
+%  COMMANDS.TEX
+%  Multibody / classical-mechanics notation macros.
+%
+%  Convention (full explanation in sections/notation.tex):
+%    - vectors            : bold italic
+%    - matrices / tensors : bold upright
+%    - point-referenced quantities (r, v, a, omega, alpha, H, G):
+%         SUBSCRIPT   = reference point(s) / body(ies)  -> "P/Q"
+%         SUPERSCRIPT = frame in which components are expressed
+%    - DCMs                : R^{output frame / input frame}
+%
+%  Edit ONLY this file to change how a quantity renders EVERYWHERE
+%  in the document.
+% ============================================================
+
+% ---- Base object types ------------------------------------------------------
+\newcommand{\vect}[1]{\bm{#1}}          % generic vector, bold italic
+\newcommand{\tens}[1]{\mathbf{#1}}      % generic 2nd-order tensor / matrix, bold upright
+\newcommand{\eye}{\tens{1}}             % identity matrix (kept distinct from the inertia-tensor symbol I)
+
+% ---- Frames -------------------------------------------------------------
+\newcommand{\frm}[1]{#1}                % frame-label wrapper (currently a no-op; lets the
+                                         % typographic style of frame labels I, A, B, ... be
+                                         % changed globally later, e.g. to calligraphic)
+\newcommand{\origin}[1]{O_{\frm{#1}}}   % origin of frame #1, e.g. \origin{I} -> O_I
+
+% ---- Basis vectors -----------------------------------------------------
+\newcommand{\ihat}[1]{\vect{i}_{\frm{#1}}}
+\newcommand{\jhat}[1]{\vect{j}_{\frm{#1}}}
+\newcommand{\khat}[1]{\vect{k}_{\frm{#1}}}
+
+% ---- Generic vector expressed in a frame (no point reference needed) -------
+\newcommand{\vecf}[2]{\vect{#1}^{\frm{#2}}}   % e.g. \vecf{F}{I} -> F^I
+
+% ---- Point-to-point kinematic quantities ------------------------------------
+% Pattern: symbol_{ref1/ref2}^{expression frame}
+\newcommand{\pos}[3]{\vect{r}_{#1/#2}^{\frm{#3}}}     % position of point #1 rel. to point #2, in frame #3
+\newcommand{\vel}[3]{\vect{v}_{#1/#2}^{\frm{#3}}}     % velocity of point #1 rel. to point #2, in frame #3
+\newcommand{\acc}[3]{\vect{a}_{#1/#2}^{\frm{#3}}}     % acceleration of point #1 rel. to point #2, in frame #3
+
+% Absolute (i.e. relative to the inertial origin) velocity / acceleration
+% shorthand, as defined in the notation section:
+%   \avel{P}{I} := \vel{P}{\origin{I}}{I}
+\newcommand{\avel}[2]{\vect{v}_{#1}^{\frm{#2}}}
+\newcommand{\aacc}[2]{\vect{a}_{#1}^{\frm{#2}}}
+\newcommand{\apos}[2]{\vect{r}_{#1}^{\frm{#2}}}
+
+% ---- Dotted kinematic quantities (Time derivatives) -------------------------
+% These ensure the dot is placed directly over the symbol (r, v, omega) 
+% and not over the frame superscripts or point subscripts.
+
+% Dotted version of \pos: \dpos{P}{Q}{B} -> \dot{r}_{P/Q}^B
+\newcommand{\dpos}[3]{\dot{\vect{r}}_{#1/#2}^{\frm{#3}}}
+% Double-dotted version of \pos: \ddpos{P}{Q}{B} -> \ddot{r}_{P/Q}^B
+\newcommand{\ddpos}[3]{\ddot{\vect{r}}_{#1/#2}^{\frm{#3}}}
+
+% Dotted version of \apos: \dapos{P}{B} -> \dot{r}_{P}^B
+\newcommand{\dapos}[2]{\dot{\vect{r}}_{#1}^{\frm{#2}}}
+
+% Double-dotted version of \apos: \ddapos{P}{B} -> \ddot{r}_{P}^B
+\newcommand{\ddapos}[2]{\ddot{\vect{r}}_{#1}^{\frm{#2}}}
+
+% Dotted version of \avel: \davel{P}{B} -> \dot{v}_{P}^B
+\newcommand{\davel}[2]{\dot{\vect{v}}_{#1}^{\frm{#2}}}
+
+% Dotted version of \angvel: \dangvel{A}{B}{C} -> \dot{\omega}_{A/B}^C
+\newcommand{\dangvel}[3]{\dot{\vect{\omega}}_{#1/#2}^{\frm{#3}}}
+
+% ---- Angular velocity / angular acceleration --------------------------------
+% Pattern: omega_{body A / body B}^{expression frame}
+\newcommand{\angvel}[3]{\vect{\omega}_{#1/#2}^{\frm{#3}}}
+\newcommand{\angacc}[3]{\vect{\alpha}_{#1/#2}^{\frm{#3}}}
+
+% ---- Direction cosine (rotation) matrix -------------------------------------
+% R^{A/B}: converts components from frame B (input) to frame A (output)
+\newcommand{\dcm}[2]{\tens{R}^{\frm{#1}/\frm{#2}}}
+
+% ---- Time-derivative operator, with frame explicitly indicated -------------
+\newcommand{\fder}[2]{\left(\dfrac{\mathrm{d} #1}{\mathrm{d}t}\right)^{\!\frm{#2}}}
+
+% ---- Scalar time derivatives (frame-independent, e.g. generalized coords) --
+\newcommand{\sdot}[1]{\dot{#1}}
+\newcommand{\sddot}[1]{\ddot{#1}}
+
+% ---- Cross product -----------------------------------------------------
+\newcommand{\cross}{\times}
+\newcommand{\crossmat}[1]{\left[#1\right]^{\cross}}   % skew-symmetric matrix equivalent of #1 x (.)
+
+% ---- Force, moment, angular momentum, inertia (dynamics quantities) --------
+\newcommand{\force}[3]{\vect{F_{#1}}_{#2}^{\frm{#3}}}            % force with symbol F{#3} acting at/on reference #1, expressed in frame #2
+\newcommand{\moment}[4]{\vect{M_{#1}}_{#2/#3}^{\frm{#4}}}         % moment of forces on #1 about point #2, in frame #3
+\newcommand{\angmom}[3]{\vect{H}_{#1/#2}^{\frm{#3}}}         % angular momentum of #1 about point #2, in frame #3
+\newcommand{\dangmom}[3]{\dot{\vect{H}}_{#1/#2}^{\frm{#3}}}   % d/dt of ang. momentum of #1 about #2, in frame #3
+\newcommand{\dmoment}[3]{\dot{\vect{G}}_{#1/#2}^{\frm{#3}}}   % d/dt of moment of forces on #1 about #2, in frame #3
+
+\newcommand{\inertia}[2]{\tens{I}_{#1}^{\frm{#2}}}           % inertia tensor of body #1, expressed in frame #2
+
+% ---- Steady-state / perturbation split (needed later for the short-period
+%      perturbation equations; orthogonal to the frame/point convention) ----
+\newcommand{\ssv}[1]{{#1}_{0}}          % steady-state (trim) value of a scalar quantity
+
+% ---------------------------------------------------------------------
+% Vector norm
+% \norm{\vect a} -> |a|
+% ---------------------------------------------------------------------
+\newcommand{\norm}[1]{\lVert #1 \rVert}

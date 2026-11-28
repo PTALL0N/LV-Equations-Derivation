@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+%  PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{bm}                 % bold symbols (needed for bold Greek, e.g. \bm{\omega})
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+% ============================================================
+%  NOTATION MACROS  (edit commands.tex to restyle everything)
+% ============================================================
+\input{sections/0_commands}
+
+\title{Pitch-Plane Equations of Motion for a Flexible Launch Vehicle}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\pagebreak
+
+% ============================================================
+%  SECTIONS  (one file per section; add new \input lines here
+%  as the derivation grows)
+% ============================================================
+\input{sections/0_notations}
+\pagebreak
+\input{sections/1_rigidbody}        
+\pagebreak
+\input{sections/2_elasticbody}
+\pagebreak
+\input{sections/3_gravity}
+\pagebreak
+\input{sections/4_thrust}
+\pagebreak
+\input{sections/5_slosh}
+\pagebreak
+\input{sections/6_nozzle}
+\pagebreak
+\input{sections/7_aero}
+\pagebreak
+\input{sections/8_allocation}
+\pagebreak
+\input{sections/9_outputs}
+\pagebreak
+\input{sections/10_uncertainty}
+\pagebreak
+\input{sections/11_jetdamping}
+\pagebreak
+\appendix
+
+\input{appendix/0_angmomproof}
+\pagebreak
+
+
+
+\end{document}

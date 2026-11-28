@@ -1,0 +1,68 @@
+\section{Gravitational Force}
+\label{sec:gravity}
+
+This section derives the force associated with the gravitational perturbation in the pitch plane. A sketch of this problem is exposed in Figure \ref{fig:gravforcepitch}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/grav/M5GravDiagram.pdf}
+    \caption{Gravity force perturbation in the pitch plane.}
+    \label{fig:gravforcepitch}
+\end{figure}
+
+In the steady state, considering the pitch plane has been selected such that no roll and yaw angles contribute, i.e. $\ssv\psi=\ssv\varphi=0$, as expected in a nominal ascent trajectory, gravity resolved along the
+steady body axes $\ssv B$ is
+\begin{equation}
+  \force{g}{CM}{\ssv B}
+  =
+  \begin{pmatrix}\ssv{F}_{xg}\\ \ssv{F}_{yg}\\ \ssv{F}_{zg}\end{pmatrix}
+  =
+  -m_T g
+  \begin{pmatrix}\cos\ssv\theta\\ 0\\ \sin\ssv\theta\end{pmatrix},
+  \label{eq:gr-steady}
+\end{equation}
+where $m_T$ is the total vehicle mass and $g$ the gravitational acceleration.
+
+The gravity force in the perturbed body frame is defined as
+\begin{equation}
+  \force{g}{CM}{B}
+  = \dcm{B}{\ssv B} \force{g}{CM}{\ssv B},
+\end{equation}
+and to extract the force variation between the perturbed attitude and the trimmed condition, the subtraction of the gravitational force in the steady and perturbed body axes is performed. This leads to the following expression
+\begin{align}
+  \Delta \force{g}{CM}{B} = \force{g}{CM}{B} - \force{g}{CM}{\ssv B}
+  =
+  \big(\dcm{B}{\ssv B}-\eye\big)\, \force{g}{CM}{\ssv B} =
+  \begin{bmatrix}
+    0 & \psi & -\theta \\
+    -\psi & 0 & \varphi \\
+    \theta & -\varphi & 0
+  \end{bmatrix}
+  \begin{pmatrix}-\cos\ssv\theta\\ 0\\ -\sin\ssv\theta\end{pmatrix} m_T g.
+  \label{eq:gr-pert-setup}
+\end{align}
+
+Carrying out the matrix–vector product row by row gives
+\begin{align}
+  \Delta F_{xg} &= m_T g\,\theta\sin\ssv\theta, \label{eq:gr-71}\\
+  \Delta F_{yg} &= m_T g\,(\psi\cos\ssv\theta - \varphi\sin\ssv\theta), \label{eq:gr-72}\\
+  \Delta F_{zg} &= -m_T g\,\theta\cos\ssv\theta. \label{eq:gr-73}
+\end{align}
+Of these, only Eqs.~\eqref{eq:gr-71} and~\eqref{eq:gr-73} are pitch-plane quantities; the lateral force
+$F_{yg}$, Eq.~\eqref{eq:gr-72}, is omitted from further use here.
+
+With respect to the moment computation, the distributed gravitational
+loading on the vehicle is statically equivalent to a single resultant
+force acting at the mass centre, which corresponds with $\origin{B}$. The moment of this force about $\origin{B}$ is
+\begin{equation}
+  \Delta \moment{g}{B}{\origin{B}}{B}
+  =
+  \pos{CM}{\origin{B}}{B} \cross \Delta \force{g}{CM}{B},
+  \label{eq:gr-moment-def}
+\end{equation}
+and since the body-frame origin is placed at the vehicle mass centre,
+$\pos{CM}{\origin{B}}{B}=\vect 0$, which leads to
+\begin{equation}
+  \Delta\moment{g}{B}{\origin{B}}{B} = \vect 0, \qquad \Delta M_{xg}=\Delta M_{yg}=\Delta M_{zg}=0.
+  \label{eq:gr-moment-zero}
+\end{equation}

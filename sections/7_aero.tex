@@ -1,0 +1,182 @@
+\section{Aerodynamic Force and Moment}
+\label{sec:aero}
+
+This section develops the pitch-plane aerodynamic force and moment acting on the launch vehicle. Quasi-steady aerodynamic theory is used so that the aerodynamic loads at each instant are taken to depend only on the instantaneous flow geometry in terms of angle of attack, sideslip, and their spatial/temporal distribution along the vehicle. This is a common assumption taken to derive the short-period dynamics of the vehicle, provided low frequencies of oscillation, a condition satisfied for large booster vehicles. Moreover, aeroelastic effects have been accounted for in the derivation but are dropped at the end of it as will not be considered for the present work and left for future consideration. A sketch of the relevant parameters is illustrated in Figure \ref{fig:aeroforcepitch}.
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/aero/M5AeroDiagram.pdf}
+    \caption{Aerodynamic perturbation diagram in the pitch plane.}
+    \label{fig:aeroforcepitch}
+\end{figure}
+
+With the previous in mind, the rigid body aerodynamic force and moment
+are typically defined as the resultant of an axial and a normal
+aerodynamic force acting at a single aerodynamic reference point, the
+centre of pressure $P$, together with the moment this force produces
+about $\origin{B}$. Because aeroelastic effects are excluded, $P$ can
+be defined as a fixed point on the undeformed vehicle centreline
+defined as
+\begin{equation}
+  \pos{P}{\origin{B}}{B} = \begin{pmatrix} l_P \\ 0 \\ 0 \end{pmatrix} ,
+  \label{eq:aero-pos}
+\end{equation}
+where $l_P$ is the distance from $\origin B$ to $P$ along the
+longitudinal axis.
+
+The aerodynamic force at $P$ in body axes is defined as
+\begin{equation}
+  \force{A}{P}{B}
+  = \tfrac12\rho U^2
+    \begin{pmatrix} A_1 C_A \\ A_2 C_Y \\ A_3 C_N \end{pmatrix} ,
+  \label{eq:aero-force-def}
+\end{equation}
+where $\rho$ is the atmospheric density, $U$ the total airspeed,
+$A_1,A_2,A_3$ are reference areas, and $C_A,C_Y,C_N$ are the axial,
+side and normal-force coefficients. The small-perturbation
+approximation $(U^2+V^2+W^2)^{1/2}\approx U$ has been employed for the
+airspeed definition.
+
+The aerodynamic force and moment coefficients are usually linearised
+as a function of the angle of attack, angle of sideslip, the
+derivatives of both, and also the angular rates $p$, $q$ and $r$.
+However, for launch vehicles, the most important stability derivatives
+are usually the ones associated with the angle of attack $C_{N\alpha}$
+and the sideslip $C_{N\beta}$ for pitch and yaw, respectively. For
+long, slender structures, these are usually a function of the vehicle
+section, and thus the global $C_N$ coefficient is defined as
+\begin{equation}
+  C_N = \int_0^L \frac{\partial C_N(x)}{\partial\alpha}\,\alpha'(x)\,dx ,
+  \label{eq:aero-CN-def}
+\end{equation}
+with
+\begin{equation}
+  \alpha'(x)= \ssv{\alpha} + \alpha + \frac{x}{U}\sdot{\theta}
+    - \vartheta_{y}(x) - \frac{\sdot{\xi_z}(x)}{U} - \alpha_w ,
+  \label{eq:aero-alphaprime}
+\end{equation}
+where $\ssv{\alpha}$ and $\alpha$ are, respectively, the trimmed and
+perturbed rigid body angles of attack, $x$ is the axial distance
+relative to $\origin{B}$ positive forward, $\vartheta_{y}(x)$ and
+$\frac{\sdot{\xi_z}(x)}{U}$ are the elastic rotation and velocity at $x$, and
+$\alpha_w = w_w/U$ is the wind angle of attack disturbance. Dropping
+the steady-state terms and expanding the pitch-relevant terms of
+Eq.~\eqref{eq:aero-force-def} leads to
+\begin{align}
+  \ssv{C_N} &= \ssv{\alpha}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx ,
+    \label{eq:aero-CN-trim}\\[4pt]
+  \Delta C_N &= C_N - \ssv{C_N} \notag\\
+  &= \int_0^L\frac{\partial C_N(x)}{\partial\alpha}
+     \left[\ssv{\alpha}+\alpha+\frac{x}{U}\sdot{\theta}
+       -\vartheta_y(x)-\frac{\sdot{\xi_z}(x)}{U}-\alpha_w\right]dx
+     -\ssv{\alpha}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx \notag\\
+  &= \alpha\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx
+     +\frac{\sdot{\theta}}{U}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx
+     -\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,\vartheta_y(x)\,dx \notag\\
+     & -\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,\frac{\sdot{\xi_z}(x)}{U}\,dx
+     -\alpha_w\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx,
+  \label{eq:aero-DeltaCN}
+\end{align}
+
+With respect to the axial aerodynamic perturbation force, the value is usually considered negligible. Considering the vehicle as a rigid body and discarding the aeroelastic effects, the elastic-rotation and elastic-velocity integrals of Eq.~\eqref{eq:aero-DeltaCN} are dropped, leaving
+\begin{equation}
+  \Delta C_N = \alpha\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx
+     +\frac{\sdot{\theta}}{U}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx
+     -\alpha_w\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx .
+  \label{eq:aero-DeltaCN-rigid}
+\end{equation}
+Recalling the centre of pressure definition
+\begin{equation}
+  l_P = \frac{\displaystyle\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx}
+                   {\displaystyle\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx},
+  \label{eq:aero-lP-def}
+\end{equation}
+Eq.~\eqref{eq:aero-DeltaCN-rigid} is defined as
+\begin{equation}
+    \Delta C_N = \alpha\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx
+     +\frac{\sdot{\theta}l_P}{U}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx
+     -\alpha_w\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,dx .
+     \label{eq:aero-DeltaCN-rigid-end}
+\end{equation}
+Substituting Eq.~\eqref{eq:aero-DeltaCN-rigid-end} into
+Eq.~\eqref{eq:aero-force-def}, the perturbation aerodynamic force at
+$P$ follows component-wise as
+\begin{align}
+  \Delta F_{xa} &= 0 , \label{eq:aero-FxA}\\
+  \Delta F_{ya} &= 0 , \label{eq:aero-FyA}\\
+  \Delta F_{za} &= \tfrac12\rho U^2 A_3\,\Delta C_N
+    = \tfrac12\rho U^2 A_3
+      \left[\alpha C_{N\alpha}
+      +\frac{\sdot{\theta}l_p}{U}C_{N\alpha}\,
+      -\alpha_wC_{N\alpha}\,\right],
+  \label{eq:aero-FzA}
+\end{align}
+where $C_{N\alpha}=\int_0^L\frac{\partial C_N(x)}{\partial\alpha}dx$.
+
+To extract the aerodynamic moment, since the forces are distributed along the vehicle length, the force contribution to the moment about $\origin{B}$ at each vehicle section shall be considered. In this way, a station at $x$ contributes a differential normal force equal to the
+corresponding differential contribution to $C_N$, scaled by the same
+dynamic-pressure and reference-area factor used in
+Eq.~\eqref{eq:aero-force-def},
+\begin{equation}
+  dF_{za}(x) = \tfrac12\rho U^2 A_3\,\frac{\partial C_N(x)}{\partial\alpha}\,\alpha'(x)\,dx ,
+  \label{eq:aero-dFza}
+\end{equation}
+applied at the position $(x,0,0)^{T}$ relative to $\origin{B}$. The
+differential moment this contributes about $\origin{B}$ follows the
+general moment relation, expanded as
+\begin{equation}
+  \begin{pmatrix} x\\0\\0\end{pmatrix}
+  \cross
+  \begin{pmatrix}0\\0\\dF_{za}(x)\end{pmatrix}
+  = \begin{pmatrix}0\\-x\,dF_{za}(x)\\0\end{pmatrix} ,
+  \label{eq:aero-dMya-cross}
+\end{equation}
+so that the differential moment about $\jhat{B}$ is $dM_{ya}(x) =
+-x\,dF_{za}(x)$. Integrating over the vehicle length and substituting
+Eq.~\eqref{eq:aero-dFza} gives the total pitching moment in terms of a
+global moment coefficient $C_m$, defined analogously to
+Eq.~\eqref{eq:aero-CN-def} but with the local derivative additionally
+weighted by the moment arm $x$ of each station
+\begin{align}
+  M_{ya} &= -\int_0^L x\,dF_{za}(x)
+  = -\tfrac12\rho U^2 A_3 \int_0^L \frac{\partial C_N(x)}{\partial\alpha}\,x\,\alpha'(x)\,dx
+  = -\tfrac12\rho U^2 A_3\,C_m ,
+  \label{eq:aero-Cm-def}
+\end{align}
+with $\alpha'(x)$ as given in Eq.~\eqref{eq:aero-alphaprime}.
+
+Following the same
+steps as in Eq.~\eqref{eq:aero-DeltaCN}, the perturbation moment
+coefficient is defined as
+\begin{align}
+  \Delta C_m &= C_m - \ssv{C_m} \notag\\
+  &= \int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,
+     \left[\ssv{\alpha}+\alpha+\frac{x}{U}\sdot{\theta}
+       -\vartheta_y(x)-\frac{\sdot{\xi_z}(x)}{U}-\alpha_w\right]dx
+     -\ssv{\alpha}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx \notag\\
+  &= \alpha\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx
+     +\frac{\sdot{\theta}}{U}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x^2\,dx
+     -\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,\vartheta_y(x)\,dx \notag \\
+     &-\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,\frac{\sdot{\xi_z}(x)}{U}\,dx
+     -\alpha_w\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx.
+  \label{eq:aero-DeltaCm}
+\end{align}
+
+Consistent with the rigid-vehicle assumption, the elastic terms are dropped, leaving
+\begin{equation}
+  \Delta C_m = \alpha\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx
+     +\frac{\sdot{\theta}}{U}\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x^2\,dx
+     -\alpha_w\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x\,dx .
+  \label{eq:aero-DeltaCm-rigid}
+\end{equation}
+Substituting Eq.~\eqref{eq:aero-DeltaCm-rigid} in Eq.~\eqref{eq:aero-Cm-def} the perturbed moment follows componentwise as
+\begin{align}
+  \Delta M_{xa} &= 0 , \label{eq:aero-MxA}\\
+  \Delta M_{ya} &= -\tfrac12\rho U^2 A_3\,\Delta C_m
+    = -\tfrac12\rho U^2 A_3
+      \left[l_P\,C_{N\alpha}\left(\alpha-\alpha_w\right)
+      + \frac{\sdot\theta}{U}\,C_{mq}\right] , \label{eq:aero-MyA}\\
+  \Delta M_{za} &= 0, \label{eq:aero-MzA}
+\end{align}
+where $C_{mq}=\int_0^L\frac{\partial C_N(x)}{\partial\alpha}\,x^2\,dx$.

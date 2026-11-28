@@ -1,0 +1,117 @@
+\section{Proof: moment about the mass centre equals the inertial rate of change of angular momentum}
+\label{app:moment-angmom-proof}
+
+This appendix proves the result used in Section~\ref{sec:rb-angmom}, namely that when the reference point $\origin{B}$ coincides with the vehicle's mass centre,
+\begin{equation}
+  \moment{\mathcal V}{\origin{B}}{} = \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} .
+\end{equation}
+
+For the derivation of the rotational equation of motion, since the origin $\origin{B}$ is accelerating, it must be derived for a moving reference point. With this in mind, the equation is derived from first principles, defining the angular momentum of the vehicle about the fixed point $\origin{I}$ as
+\begin{equation}
+  \angmom{\mathcal V}{\origin{I}}{}
+  = \int_{\mathcal V}
+    \pos{m}{\origin{I}}{}
+    \cross
+    \vel{m}{\origin{I}}{}\,dm .
+  \label{eq:H-OI-general-app}
+\end{equation}
+
+Let $\pos{m}{\origin{B}}{}$ be the position of the mass element $dm$ relative to the moving point $\origin{B}$, and let $\apos{\origin{B}}{}$ denote the position of $\origin{B}$ relative to $\origin{I}$. The absolute position of the mass element is then $\pos{m}{\origin{I}}{}=\apos{\origin{B}}{}+\pos{m}{\origin{B}}{}$, with corresponding absolute velocity $\vel{m}{\origin{I}}{}=\avel{\origin{B}}{}+\vel{m}{\origin{B}}{}$. Substituting these into Eq.~\eqref{eq:H-OI-general-app}, the angular momentum expands as
+\begin{equation}
+  \angmom{\mathcal V}{\origin{I}}{}
+  = \int_{\mathcal V}
+    \big(\apos{\origin{B}}{}+\pos{m}{\origin{B}}{}\big)
+    \cross
+    \big(\avel{\origin{B}}{}+\vel{m}{\origin{B}}{}\big)\,dm .
+  \label{eq:H-OI-start-app}
+\end{equation}
+
+Expanding the cross product and carrying the integral through each term,
+\begin{equation}
+\begin{aligned}
+  \angmom{\mathcal V}{\origin{I}}{}
+  ={}& \apos{\origin{B}}{}\cross\avel{\origin{B}}{}\!\int_{\mathcal V}\!dm
+     + \apos{\origin{B}}{}\cross\!\int_{\mathcal V}\!\vel{m}{\origin{B}}{}\,dm \\
+     &+ \Big[\int_{\mathcal V}\!\pos{m}{\origin{B}}{}\,dm\Big]\cross\avel{\origin{B}}{}
+     + \int_{\mathcal V}\pos{m}{\origin{B}}{}\cross\vel{m}{\origin{B}}{}\,dm .
+\end{aligned}
+\label{eq:H-OI-expand-app}
+\end{equation}
+
+Since $\origin{B}$ is located at the mass centre, the third term of Eq.~\eqref{eq:H-OI-expand-app} vanishes by Eq.~\eqref{eq:cm-at-origin}. Differentiating that same relation with respect to time shows that the second term also vanishes,
+\begin{equation}
+  \int_{\mathcal V}\vel{m}{\origin{B}}{}\,dm
+  = \fder{}{I}\int_{\mathcal V}\pos{m}{\origin{B}}{}\,dm
+  = \vect 0 .
+  \label{eq:cm-zero-dot-app}
+\end{equation}
+Physically, this is expected, as when $\origin{B}$ coincides with the mass centre, the mass-weighted position moment about $\origin{B}$ is identically zero, and so is its time derivative.
+
+Using $\int_{\mathcal V}dm=m_T$, Eq.~\eqref{eq:H-OI-expand-app} then reduces to
+\begin{equation}
+  \angmom{\mathcal V}{\origin{I}}{}
+  = m_T\,\apos{\origin{B}}{}\cross\avel{\origin{B}}{}
+    + \angmom{\mathcal V}{\origin{B}}{},
+  \label{eq:H-OI-reduced-app}
+\end{equation}
+where the angular momentum about the moving point $\origin{B}$ is defined as
+\begin{equation}
+  \angmom{\mathcal V}{\origin{B}}{}
+  \equiv \int_{\mathcal V}\pos{m}{\origin{B}}{}\cross\vel{m}{\origin{B}}{}\,dm .
+  \label{eq:H-OB-def-app}
+\end{equation}
+
+Differentiating Eq.~\eqref{eq:H-OI-reduced-app} with respect to time in the inertial frame,
+\begin{equation}
+  \fder{\angmom{\mathcal V}{\origin{I}}{}}{I}
+  = m_T\Big(\avel{\origin{B}}{}\cross\avel{\origin{B}}{}
+    + \apos{\origin{B}}{}\cross\aacc{\origin{B}}{}\Big)
+    + \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} .
+  \label{eq:H-OI-dot-raw-app}
+\end{equation}
+
+Noting that $\avel{\origin{B}}{}\cross\avel{\origin{B}}{}=\vect 0$, Eq.~\eqref{eq:H-OI-dot-raw-app} reduces to
+\begin{equation}
+  \fder{\angmom{\mathcal V}{\origin{I}}{}}{I}
+  = m_T\,\apos{\origin{B}}{}\cross\aacc{\origin{B}}{}
+    + \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} .
+  \label{eq:H-OI-dot-app}
+\end{equation}
+
+The moment of the external forces about the fixed point $\origin{I}$ is
+\begin{equation}
+  \moment{\mathcal V}{\origin{I}}{}
+  = \int_{\mathcal V}\big(\apos{\origin{B}}{}+\pos{m}{\origin{B}}{}\big)\cross d\vect F
+  = \apos{\origin{B}}{}\cross\force{}{\mathcal V}{}
+    + \moment{\mathcal V}{\origin{B}}{},
+  \label{eq:M-OI-def-app}
+\end{equation}
+where the moment about the moving point $\origin{B}$ is defined as
+\begin{equation}
+  \moment{\mathcal V}{\origin{B}}{}
+  = \int_{\mathcal V}\pos{m}{\origin{B}}{}\cross d\vect F .
+  \label{eq:M-OB-def-app}
+\end{equation}
+
+Newton's law for angular momentum about the fixed point $\origin{I}$ defines
+\begin{equation}
+  \moment{\mathcal V}{\origin{I}}{} = \fder{\angmom{\mathcal V}{\origin{I}}{}}{I} .
+  \label{eq:newton-angmom-app}
+\end{equation}
+
+Substituting Eqs.~\eqref{eq:H-OI-dot-app} and \eqref{eq:M-OI-def-app} into Eq.~\eqref{eq:newton-angmom-app} gives
+\begin{equation}
+  \apos{\origin{B}}{}\cross\force{}{\mathcal V}{}
+  + \moment{\mathcal V}{\origin{B}}{}
+  = m_T\,\apos{\origin{B}}{}\cross\aacc{\origin{B}}{}
+    + \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} .
+  \label{eq:combine-app}
+\end{equation}
+
+By the translational equation of motion, Eq.~\eqref{eq:newton2-final}, the term $\apos{\origin{B}}{}\cross\force{}{\mathcal V}{}$ on the left of Eq.~\eqref{eq:combine-app} is identical to the term $m_T\,\apos{\origin{B}}{}\cross\aacc{\origin{B}}{}$ on the right. The two cancel, leaving
+\begin{equation}
+  \moment{\mathcal V}{\origin{B}}{} = \fder{\angmom{\mathcal V}{\origin{B}}{}}{I} .
+  \label{eq:euler-vector-app}
+\end{equation}
+
+Equation~\eqref{eq:euler-vector-app} is the moment equation about the vehicle's mass centre. Because $\origin{B}$ is located at the mass centre, the equation takes the same form as for a fixed point, namely moment equals the inertial rate of change of angular momentum, with no additional correction term, even though $\origin{B}$ is itself accelerating.

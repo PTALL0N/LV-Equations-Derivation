@@ -1,0 +1,118 @@
+\subsection{The jet damping effect}
+
+\paragraph{Setup.}
+Let $B$ be a rigid body (e.g.\ a rocket or thruster-equipped vehicle) of
+instantaneous mass $m(t)$, expelling propellant through a nozzle located at
+the body-fixed point $N$. Let $G$ denote the instantaneous center of mass of
+$B$, and let $\pos{N}{G}{B}$ be the (body-fixed, hence constant) position of
+the nozzle exit relative to $G$. Mass leaves the control volume (the
+instantaneous body, including any propellant still onboard) at the rate
+\[
+\sdot{m}_e \equiv -\sdot m > 0,
+\]
+with exit velocity, relative to the body, $\vecf{u}{B}$ (typically directed
+along the nozzle axis).
+
+\paragraph{Angular momentum of a variable-mass system.}
+Euler's second law applies exactly to a fixed material system, not to an
+open control volume. Consider the material system $S(t)$ consisting of all
+matter inside the control volume (CV) at time $t$. At time $t+dt$ this same
+matter occupies the (now slightly less massive) CV together with the
+infinitesimal slug of mass $\sdot m_e\,dt$ that has just exited through the
+nozzle. Hence
+\[
+\angmom{S}{G}{I}(t+dt) = \angmom{CV}{G}{I}(t+dt) + d\angmom{e}{G}{I},
+\qquad
+\angmom{S}{G}{I}(t) = \angmom{CV}{G}{I}(t),
+\]
+where $d\angmom{e}{G}{I} = \sdot m_e\,dt\,\left(\pos{N}{G}{I}\cross
+\vecf{v_N}{I}\right)$ is the angular momentum carried away by the exhaust
+slug, with $\vecf{v_N}{I}$ the absolute (inertial-frame) velocity of the
+exhaust particle at the instant it leaves the nozzle, taken about $G$.
+
+Applying $\moment{ext}{S}{G}{I} = \fder{\angmom{S}{G}{}}{I}$ to the system and
+taking the limit $dt\to 0$ gives the \textbf{moment equation for the control
+volume}:
+\[
+\boxed{
+\moment{ext}{B}{G}{I}
+=
+\fder{\angmom{CV}{G}{}}{I}
++
+\sdot m_e\left(\pos{N}{G}{I}\cross\vecf{v_N}{I}\right).
+}
+\]
+
+\paragraph{Decomposing the exit velocity.}
+The exhaust particle's absolute velocity at the nozzle is the rigid-body
+transport velocity of point $N$ plus the velocity relative to the body:
+\[
+\vecf{v_N}{I} = \angvel{B}{I}{I}\cross\pos{N}{G}{I} + \vecf{u}{I}.
+\]
+Substituting,
+\[
+\sdot m_e\left(\pos{N}{G}{I}\cross\vecf{v_N}{I}\right)
+=
+\underbrace{\sdot m_e\,\pos{N}{G}{I}\cross\left(\angvel{B}{I}{I}\cross\pos{N}{G}{I}\right)}_{\text{jet damping moment}}
++
+\underbrace{\sdot m_e\left(\pos{N}{G}{I}\cross\vecf{u}{I}\right)}_{\text{thrust/misalignment moment}}.
+\]
+The second term is the ordinary moment produced by an off-axis thrust vector
+(vanishes if the nozzle axis passes through $G$). The first term, denoted
+\[
+\boxed{
+\moment{jd}{B}{G}{I} \equiv \sdot m_e\,\pos{N}{G}{I}\cross\left(\angvel{B}{I}{I}\cross\pos{N}{G}{I}\right)
+= \sdot m_e\,\crossmat{\pos{N}{G}{I}}\crossmat{\pos{N}{G}{I}}\left(-\angvel{B}{I}{I}\right),
+}
+\]
+is linear in $\angvel{B}{I}{I}$ and enters the equations of motion with the
+same structure as a viscous damping torque — hence the name \emph{jet
+damping moment}: mass leaving a rotating body carries away angular momentum
+proportional to the body's own spin rate, opposing that spin.
+
+\paragraph{Resulting Euler equation.}
+Treating the CV as instantaneously rigid, $\angmom{CV}{G}{} =
+\inertia{B}{}\,\angvel{B}{I}{}$, and expanding the inertial derivative with
+the transport theorem in the body frame $B$,
+\[
+\fder{\angmom{CV}{G}{}}{I}
+=
+\inertia{B}{B}\angacc{B}{I}{B}
++
+\fder{\inertia{B}{}}{I}\angvel{B}{I}{B}
++
+\angvel{B}{I}{B}\cross\left(\inertia{B}{B}\angvel{B}{I}{B}\right),
+\]
+where $\fder{\inertia{B}{}}{I}\neq\tens{0}$ because the mass distribution
+changes as propellant is consumed. The complete moment equation for the
+variable-mass rigid body is therefore
+\[
+\boxed{
+\moment{ext}{B}{G}{I}
+=
+\inertia{B}{B}\angacc{B}{I}{B}
++
+\fder{\inertia{B}{}}{I}\angvel{B}{I}{B}
++
+\angvel{B}{I}{B}\cross\left(\inertia{B}{B}\angvel{B}{I}{B}\right)
++
+\moment{jd}{B}{G}{B}
++
+\sdot m_e\left(\pos{N}{G}{B}\cross\vecf{u}{B}\right).
+}
+\]
+
+\paragraph{Remarks.}
+\begin{itemize}
+\item The jet damping term $\moment{jd}{B}{G}{}$ is present even for a
+centered, perfectly aligned nozzle ($\vecf{u}{B}\parallel \pos{N}{G}{B}$,
+so the misalignment term vanishes) — it depends only on $\sdot m_e$,
+$\pos{N}{G}{}$, and $\angvel{B}{I}{}$.
+\item For a spin-stabilized vehicle, $\moment{jd}{B}{G}{}$ effectively
+adds to $\fder{\inertia{B}{}}{I}\angvel{B}{I}{B}$ and can dominate the
+transient attitude response during high mass-flow burns; neglecting it is
+a common source of error in early-phase rocket attitude dynamics.
+\item If $\pos{N}{G}{B}=\vect 0$ (thrust line through the center of mass)
+or $\sdot m_e = 0$ (no mass expulsion), $\moment{jd}{B}{G}{}$ vanishes and
+the equation reduces to the standard rigid-body Euler equation.
+\end{itemize}

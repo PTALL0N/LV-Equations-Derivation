@@ -1,0 +1,178 @@
+\usepackage{booktabs} % ensure this is in the preamble
+
+\section{Uncertainty Definitions}
+
+\begin{table}[H]
+\centering
+\caption{Rigid-body parameters and associated uncertainty ranges}
+\label{tab:lv_rigid_parameters}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Uncertainty Range} \\
+\midrule
+Total vehicle mass                          & $m_T$                & $\pm2\%$  \\
+Pitch mass moment of inertia (about $O_B$)  & $I_{yy}$             & $\pm2\%$  \\
+Trim forward velocity                       & $U_0$                & $\pm10\%$ \\
+Trim axial acceleration                     & $\bar a_x$           & $\pm10\%$ \\
+Center-of-mass station                      & $x_{CM}$             & $\pm2\%$  \\
+Center-of-pressure station                  & $x_{CP}$             & $\pm20\%$ \\
+Center-of-thrust (gimbal) station           & $x_{G}^{(j)}$        & $\pm10\%$ \\
+Sensors station                             & $x_{INS}$            & $\pm10\%$ \\
+Dynamic pressure                            & $\bar q$             & $\pm20\%$ \\
+Reference area (normal force)               & $A_3$                & $\pm20\%$ \\
+Normal-force coefficient slope              & $C_{N\alpha}$        & $\pm20\%$ \\
+Nominal per-engine thrust                   & $T_c^{(j)}$          & $\pm10\%$ \\
+Nozzle gimbal-to-CM distance                & $\ell_R$             & $\pm10\%$ \\
+Nozzle mass                                 & $M_R$                & $\pm2\%$  \\
+Nozzle inertia about gimbal                 & $I_R$                & $\pm2\%$  \\
+TVC actuator damping ratio                  & $\zeta_a^{(j)}$      & $\pm10\%$ \\
+TVC actuator natural frequency              & $\omega_a^{(j)}$     & $\pm10\%$ \\
+Total system delay                          & $\tau$             & $\pm15$ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Flexible-body parameters and associated uncertainty ranges}
+\label{tab:lv_flex_parameters}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Uncertainty Range} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Mode 1}} \\
+\midrule
+Bending mode damping ratio       & $\zeta^{(1)}$                & $[0.01,\ 0.025]$ \\
+Bending mode natural frequency   & $\omega^{(1)}$               & $\pm20\%$ \\
+Mode shape at engine gimbal      & $\psi^{(1)}_{zG^{(j)}}$      & -- \\
+Mode slope at engine gimbal      & $\sigma^{(1)}_{yG^{(j)}}$    & -- \\
+Mode shape at IMU/INS            & $\psi^{(1)}_{z,INS}$         & -- \\
+Mode slope at IMU/INS            & $\sigma^{(1)}_{y,INS}$       & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Mode 2}} \\
+\midrule
+Bending mode damping ratio       & $\zeta^{(2)}$                & $[0.01,\ 0.025]$ \\
+Bending mode natural frequency   & $\omega^{(2)}$               & $\pm20\%$ \\
+Mode shape at engine gimbal      & $\psi^{(2)}_{zG^{(j)}}$      & -- \\
+Mode slope at engine gimbal      & $\sigma^{(2)}_{yG^{(j)}}$    & -- \\
+Mode shape at IMU/INS            & $\psi^{(2)}_{z,INS}$         & -- \\
+Mode slope at IMU/INS            & $\sigma^{(2)}_{y,INS}$       & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Sloshing parameters and associated uncertainty ranges}
+\label{tab:lv_slosh_parameters}
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Uncertainty Range} \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tank 1}} \\
+\midrule
+Slosh mass                         & $m_s^{(1)}$              & $\pm20\%$ \\
+Slosh offset with respect to CM    & $l_{sx}^{(1)}$           & $\pm30\%$ \\
+Slosh damping ratio                & $\zeta_s^{(1)}$          & $\pm30\%$ \\
+Slosh natural frequency            & $\omega_s^{(1)}$         & $\pm20\%$ \\
+Mode shape at slosh mount (mode 1) & $\psi^{(1)}_{zS^{(1)}}$  & -- \\
+Mode shape at slosh mount (mode 2) & $\psi^{(2)}_{zS^{(1)}}$  & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tank 2}} \\
+\midrule
+Slosh mass                         & $m_s^{(2)}$              & $\pm20\%$ \\
+Slosh offset with respect to CM    & $l_{sx}^{(2)}$           & $\pm30\%$ \\
+Slosh damping ratio                & $\zeta_s^{(2)}$          & $\pm30\%$ \\
+Slosh natural frequency            & $\omega_s^{(2)}$         & $\pm20\%$ \\
+Mode shape at slosh mount (mode 1) & $\psi^{(1)}_{zS^{(2)}}$  & -- \\
+Mode shape at slosh mount (mode 2) & $\psi^{(2)}_{zS^{(2)}}$  & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tank 3}} \\
+\midrule
+Slosh mass                         & $m_s^{(3)}$              & $\pm20\%$ \\
+Slosh offset with respect to CM    & $l_{sx}^{(3)}$           & $\pm30\%$ \\
+Slosh damping ratio                & $\zeta_s^{(3)}$          & $\pm30\%$ \\
+Slosh natural frequency            & $\omega_s^{(3)}$         & $\pm20\%$ \\
+Mode shape at slosh mount (mode 1) & $\psi^{(1)}_{zS^{(3)}}$  & -- \\
+Mode shape at slosh mount (mode 2) & $\psi^{(2)}_{zS^{(3)}}$  & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Tank 4}} \\
+\midrule
+Slosh mass                         & $m_s^{(4)}$              & $\pm20\%$ \\
+Slosh offset with respect to CM    & $l_{sx}^{(4)}$           & $\pm30\%$ \\
+Slosh damping ratio                & $\zeta_s^{(4)}$          & $\pm30\%$ \\
+Slosh natural frequency            & $\omega_s^{(4)}$         & $\pm20\%$ \\
+Mode shape at slosh mount (mode 1) & $\psi^{(1)}_{zS^{(4)}}$  & -- \\
+Mode shape at slosh mount (mode 2) & $\psi^{(2)}_{zS^{(4)}}$  & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Translational equation ($m_T\ddot z_T = F_r+F_f+F_s+F_a$):}
+\begin{align}
+m_T\ddot z_T ={}& \left(\sum_{j=1}^{N_e}T_c^{(j)} + C_{N\alpha}\bar q A_3 - C_A\bar q A_1\right)\theta_T
+- C_{N\alpha}\frac{\bar q A_3}{U_0}\dot z_T
+- C_{N\alpha}\frac{\bar q A_3}{U_0}l_P \dot \theta_T - C_{N\alpha}\bar q A_3\,\alpha_w \notag\\
+&+ \sum_{j=1}^{N_e} T_c^{(j)}\beta^{(j)}
++ \sum_{j=1}^{N_e} \ell_R M_R\ddot\beta^{(j)} \notag\\
+&+ \sum_{j=1}^{N_e} T_c^{(j)}\sum_{i=1}^{N_m}\sigma^{(i)}_{yG^{(j)}}\eta^{(i)}
+- \sum_{k=1}^{N_s} m_s^{(k)}\ddot\delta_s^{(k)}. \label{eq:transl-full}
+\end{align}
+
+\paragraph{Rotational equation ($I_{yy}\ddot\theta_T = M_r+M_f+M_s+M_a$):}
+\begin{align}
+I_{yy}\ddot\theta_T ={}& C_{N\alpha}\bar q A_3\,l_P\,\theta_T
+- C_{N\alpha}\frac{\bar q A_3}{U_0}\,l_P\,\dot z_T
+- C_{N\alpha}\bar q A_3\,l_P\,\alpha_w \notag\\
+&- \sum_{j=1}^{N_e} l_G^{(j)} T_c^{(j)}\beta^{(j)}
+- \sum_{j=1}^{N_e} \big(l_G^{(j)}\ell_R M_R + I_R\big)\ddot\beta^{(j)} \notag\\
+&- \sum_{j=1}^{N_e} T_c^{(j)}\,l_G^{(j)}\sum_{i=1}^{N_m}\sigma^{(i)}_{yG^{(j)}}\eta^{(i)}
+- \sum_{j=1}^{N_e} T_c^{(j)}\sum_{i=1}^{N_m}\psi^{(i)}_{zG^{(j)}}\eta^{(i)} \notag\\
+&- \sum_{k=1}^{N_s} m_s^{(k)} l_{sx}^{(k)}\ddot\delta_s^{(k)}
+- \bar g\sum_{k=1}^{N_s} m_s^{(k)}\delta_s^{(k)}.
+\label{eq:rot-full}
+\end{align}
+
+\paragraph{Bending equation, per mode $i=1,\dots,N_m$:}
+\begin{align}
+^{(i)}\ddot\eta^{(i)}  +2^{(i)}\zeta^{(i)}\omega^{(i)}\dot\eta^{(i)}
++ ^{(i)}\big[\omega^{(i)}\big]^{2}\eta^{(i)} ={}&
+ \sum_{j=1}^{N_e} T_c^{(j)}\,\psi^{(i)}_{zG^{(j)}}\,\beta^{(j)}
++ \sum_{j=1}^{N_e} T_c^{(j)}\,\psi^{(i)}_{zG^{(j)}}\sum_{l=1}^{N_m}\sigma^{(l)}_{yG^{(j)}}\eta^{(l)} \notag\\
+&+ \sum_{j=1}^{N_e}\big(\ell_R M_R\,\psi^{(i)}_{zG^{(j)}} - I_R\,\sigma^{(i)}_{yG^{(j)}}\big)\ddot\beta^{(j)}
+- \sum_{k=1}^{N_s} m_s^{(k)}\,\psi^{(i)}_{zS^{(k)}}\,\ddot\delta_s^{(k)}. \label{eq:bend-full}
+\end{align}
+
+\paragraph{Slosh equation, per tank $k=1,\dots,N_s$:}
+\begin{align}
+\ddot\delta_s^{(k)} +2\zeta_s^{(k)}\omega_s^{(k)}\dot\delta_s^{(k)}
++ \big[\omega_s^{(k)}\big]^{2}\delta_s^{(k)} =
+- \ddot z_T - l_{sx}^{(k)}\ddot\theta_T + \bar g\,\theta_T
+- \sum_{i=1}^{N_m}\psi^{(i)}_{zS^{(k)}}\ddot\eta^{(i)}.
+\label{eq:slosh-full}
+\end{align}
+
+\paragraph{Nozzle equation, per engine $n=1,\dots,N_e$:}
+\begin{align}
+I_R\ddot\beta^{(n)} = {}&-2\zeta_a\omega_a I_R\dot\beta^{(n)} - \omega_a^{2} I_R\beta^{(n)}
++ \ell_R M_R\ddot z_T - \ell_R M_R\bar g\,\theta_T
+- \big(l_G^{(n)}\ell_R M_R+I_R\big)\ddot\theta_T \notag\\
+&+ \sum_{i=1}^{N_m}\big(\ell_R M_R\,\psi^{(i)}_{zG^{(n)}}-I_R\,\sigma^{(i)}_{yG^{(n)}}\big)\ddot\eta^{(i)}
++ \rho\big(\beta^{(n)},\dots,\beta_{yc}^{(n)}\big).
+\label{eq:nozzle-full}
+\end{align}
+
+
+% Signals
+\begin{equation}
+  \vect{y}_m =
+  \begin{bmatrix} y_{m,1} \\ y_{m,2} \\ \vdots \\ y_{m,n} \end{bmatrix}
+  \in \mathbb{R}^{n\times 1}
+\end{equation}
+
+% Controller (static gain case)
+\begin{equation}
+  K(s) = \begin{bmatrix} K_1(s) & K_2(s) & \cdots & K_n(s) \end{bmatrix} \in \mathbb{R}(s)^{1\times n}
+\end{equation}
+
