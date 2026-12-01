@@ -36,7 +36,7 @@ where $\rho$ is the atmospheric density, $U$ the total airspeed,
 $A_1,A_2,A_3$ are reference areas, and $C_A,C_Y,C_N$ are the axial,
 side and normal-force coefficients. The small-perturbation
 approximation $(U^2+V^2+W^2)^{1/2}\approx U$ has been employed for the
-airspeed definition.
+airspeed definition. Additionally, since only the normal force equation is derived for this study, the longitudinal velocity is approximated as $U \approx \ssv{U}$.
 
 The aerodynamic force and moment coefficients are usually linearised
 as a function of the angle of attack, angle of sideslip, the
@@ -60,7 +60,7 @@ where $\ssv{\alpha}$ and $\alpha$ are, respectively, the trimmed and
 perturbed rigid body angles of attack, $x$ is the axial distance
 relative to $\origin{B}$ positive forward, $\vartheta_{y}(x)$ and
 $\frac{\sdot{\xi_z}(x)}{U}$ are the elastic rotation and velocity at $x$, and
-$\alpha_w = w_w/U$ is the wind angle of attack disturbance. Dropping
+$\alpha_w = -w_w/U$ is the wind angle of attack disturbance. Dropping
 the steady-state terms and expanding the pitch-relevant terms of
 Eq.~\eqref{eq:aero-force-def} leads to
 \begin{align}
@@ -105,14 +105,14 @@ $P$ follows component-wise as
 \begin{align}
   \Delta F_{xa} &= 0 , \label{eq:aero-FxA}\\
   \Delta F_{ya} &= 0 , \label{eq:aero-FyA}\\
-  \Delta F_{za} &= \tfrac12\rho U^2 A_3\,\Delta C_N
-    = \tfrac12\rho U^2 A_3
+  \Delta F_{za} &= \tfrac12\rho \ssv{U}^2 A_3\,\Delta C_N
+    = \Bar{q} A_3
       \left[\alpha C_{N\alpha}
-      +\frac{\sdot{\theta}l_p}{U}C_{N\alpha}\,
+      +\frac{\sdot{\theta}l_P}{U}C_{N\alpha}\,
       -\alpha_wC_{N\alpha}\,\right],
   \label{eq:aero-FzA}
 \end{align}
-where $C_{N\alpha}=\int_0^L\frac{\partial C_N(x)}{\partial\alpha}dx$.
+where $C_{N\alpha}=\int_0^L\frac{\partial C_N(x)}{\partial\alpha}dx$ and $\Bar{q}$ is the dynamic pressure at the trimmed condition.
 
 To extract the aerodynamic moment, since the forces are distributed along the vehicle length, the force contribution to the moment about $\origin{B}$ at each vehicle section shall be considered. In this way, a station at $x$ contributes a differential normal force equal to the
 corresponding differential contribution to $C_N$, scaled by the same
@@ -173,8 +173,8 @@ Consistent with the rigid-vehicle assumption, the elastic terms are dropped, lea
 Substituting Eq.~\eqref{eq:aero-DeltaCm-rigid} in Eq.~\eqref{eq:aero-Cm-def} the perturbed moment follows componentwise as
 \begin{align}
   \Delta M_{xa} &= 0 , \label{eq:aero-MxA}\\
-  \Delta M_{ya} &= -\tfrac12\rho U^2 A_3\,\Delta C_m
-    = -\tfrac12\rho U^2 A_3
+  \Delta M_{ya} &= -\tfrac12\rho \ssv{U}^2 A_3\,\Delta C_m
+    = - \Bar{q} A_3
       \left[l_P\,C_{N\alpha}\left(\alpha-\alpha_w\right)
       + \frac{\sdot\theta}{U}\,C_{mq}\right] , \label{eq:aero-MyA}\\
   \Delta M_{za} &= 0, \label{eq:aero-MzA}

@@ -19,12 +19,12 @@ The vehicle carries $N_e$ engines, indexed $j=1,\dots,N_e$, each gimballed indep
 where $\pos{G_0^{(j)}}{\origin{B}}{B}$ is the position of engine $j$'s gimbal point with respect to $\origin{B}$ for the undeformed vehicle, and $\vect{\xi}^B_{G^{(j)}}$ is the flexible displacement of that gimbal point, restricted to the transverse direction since deformation along the body axial direction is not considered. Expanding this expression and retaining the pitch-plane components leads to
 \begin{align}
   \pos{G^{(j)}}{\origin{B}}{B}
-  &= \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} \end{pmatrix}
+  &= \begin{pmatrix} -l_{xG^{(j)}} \\ 0 \\ l_{zG^{(j)}} \end{pmatrix}
      + \begin{pmatrix} 0 \\ 0 \\ \xi_{zG^{(j)}} \end{pmatrix}
-  = \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} + \xi_{zG^{(j)}} \end{pmatrix} ,
+  = \begin{pmatrix} -l_{xG^{(j)}} \\ 0 \\ l_{zG^{(j)}} + \xi_{zG^{(j)}} \end{pmatrix} ,
   \label{eq:t-pos-comp}
 \end{align}
-where $l_{G^{(j)}}$ and $z_{G^{(j)}}$ are the distances between the centre of mass and engine $j$'s gimbal point along the longitudinal and transverse axes, respectively, of the undeformed vehicle.
+where $l_{xG^{(j)}}$ and $l_{zG^{(j)}}$ are the distances between the centre of mass and engine $j$'s gimbal point along the longitudinal and transverse axes, respectively, of the undeformed vehicle.
 
 The total angle of engine $j$'s thrust vector relative to the undeformed vehicle centreline, about $\jhat B$, is
 \begin{equation}
@@ -126,14 +126,14 @@ Substituting the undeformed position of Eq.~\eqref{eq:t-pos-comp}, the perturbat
   \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
   &= \pos{G_0^{(j)}}{\origin{B}}{B}\cross\Delta\force{T}{G^{(j)}}{B}
      + \vect{\xi}^B_{G^{(j)}}\cross\ssv{\force{T}{G^{(j)}}{B}} \notag\\
-  &= \begin{pmatrix} -l_{G^{(j)}} \\ 0 \\ z_{G^{(j)}} \end{pmatrix}
+  &= \begin{pmatrix} -l_{xG^{(j)}} \\ 0 \\ l_{zG^{(j)}} \end{pmatrix}
      \cross
      \begin{pmatrix} 0 \\ 0 \\ \Delta F_{zT}^{(j)} \end{pmatrix}
      +
      \begin{pmatrix} 0 \\ 0 \\ \xi_{zG^{(j)}} \end{pmatrix}
      \cross
      \begin{pmatrix} 1 \\ 0 \\ -\beta_{y0}^{(j)} \end{pmatrix} T_c^{(j)} \notag\\
-  &= \begin{pmatrix} 0 \\ l_{G^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)} \\ 0 \end{pmatrix} .
+  &= \begin{pmatrix} 0 \\ l_{xG^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)} \\ 0 \end{pmatrix} .
   \label{eq:t-moment-per-engine}
 \end{align}
 The perturbation moment for engine $j$ is therefore purely about $\jhat B$, and combines the moment of the perturbation force due to nozzle deflection with the moment caused by the elastic displacement of the gimbal point.
@@ -142,14 +142,14 @@ Under the same independence assumption used for the force, the total perturbatio
 \begin{equation}
   \Delta\moment{T}{}{\origin{B}}{B}
   = \sum_{j=1}^{N_e} \Delta\moment{T}{G^{(j)}}{\origin{B}}{B}
-  = \begin{pmatrix} 0 \\[0.3ex] \displaystyle\sum_{j=1}^{N_e}\Big[l_{G^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)}\Big] \\[1.5ex] 0 \end{pmatrix} .
+  = \begin{pmatrix} 0 \\[0.3ex] \displaystyle\sum_{j=1}^{N_e}\Big[l_{xG^{(j)}}\,\Delta F_{zT}^{(j)} + \xi_{zG^{(j)}}\,T_c^{(j)}\Big] \\[1.5ex] 0 \end{pmatrix} .
   \label{eq:t-moment-cluster}
 \end{equation}
 
 Written per component and expanding the lumped terms give
 \begin{align}
   \Delta M_{xT} &= 0 , \label{eq:t-MxT-cluster}\\
-  \Delta M_{yT} &= \sum_{j=1}^{N_e} \Big[-l_{G^{(j)}}\,  T_c^{(j)}    \left[\beta_{y}^{(j)} + \beta_{dy}^{(j)} + \sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)}\right]  +\sum_{i=1}^{N_m} \eta^{(i)}\, \psi_{zG^{(j)}}^{(i)} \,T_c^{(j)}\Big] , \label{eq:t-MyT-cluster}\\
+  \Delta M_{yT} &= \sum_{j=1}^{N_e} \Big[-l_{xG^{(j)}}\,  T_c^{(j)}    \left[\beta_{y}^{(j)} + \beta_{dy}^{(j)} + \sum_{i=1}^{N_m} \eta^{(i)}\, \sigma_{yG^{(j)}}^{(i)}\right]  +\sum_{i=1}^{N_m} \eta^{(i)}\, \psi_{zG^{(j)}}^{(i)} \,T_c^{(j)}\Big] , \label{eq:t-MyT-cluster}\\
   \Delta M_{zT} &= 0 . \label{eq:t-MzT-cluster}
 \end{align}
 

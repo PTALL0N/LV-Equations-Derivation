@@ -52,6 +52,21 @@ is the scalar generalised modal coordinate of mode $i$. Furthermore,
 $n=1,\dots,N_n$ indexes the structural nodes and $i=1,\dots,N_m$
 indexes the retained elastic modes.
 
+It should be noted that this implementation has a particularity since the launch vehicle free-free modes are considered mass orthogonal, which leads to
+\begin{equation}
+  \bm\xi^{B}_{\origin{B}} = \dot{\bm\xi}^{B}_{\origin{B}}
+    = \ddot{\bm\xi}^{B}_{\origin{B}} = \bm 0,
+  \qquad
+  \vect\vartheta^{B}_{\origin{B}} = \dot{\vect\vartheta}^{B}_{\origin{B}}
+    = \ddot{\vect\vartheta}^{B}_{\origin{B}} = \bm 0.
+  \label{eq:eb-cg-disp}
+\end{equation}
+For additional information one may refer to
+% \parencite{barrows_orr_2021}
+.
+
+
+
 For the case of generalised mass equal to unity, the governing
 equation for each generalised modal coordinate reduces to
 \begin{equation}

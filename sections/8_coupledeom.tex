@@ -1,0 +1,238 @@
+\section{Pitch-Plane Equations of Motion and Flight-Point Reduction}
+\label{sec:eom}
+
+After deriving the set of force and moment terms that affect the launcher vehicle's flight, this section aims to couple all the equations of motion and reduce the set by implementing typical reductions of the problem.
+
+\subsection{Coupled Equations of Motion}
+\label{subsec:coupledeom}
+
+Collecting the contributions of Sections~\ref{sec:rigidbody}--\ref{sec:aero} the coupled pitch-plane equations of motion are defined as follows.
+
+% TODO: alpha kept as in Sec. aero; fix its relation to w (sign of
+% Eq. aero-alphaprime) before closing the system.
+
+\paragraph{Kinematics:}
+\begin{equation}
+  q = \sdot{\theta}.
+  \label{eq:eom-kin}
+\end{equation}
+
+\paragraph{Normal equation ($m_T(\sdot w-\ssv U q)=\Sigma\Delta F_z$):}
+\begin{align}
+  &m_T\big(\sdot{w}-\ssv{U}\,\sdot{\theta}\big) =
+    - m_T\,g\cos\ssv{\theta}\;\theta
+    + \bar q A_3 C_{N\alpha}\Big(\alpha + \frac{l_P}{\ssv{U}}\,\sdot{\theta} - \alpha_w\Big)
+    - \sum_{k=1}^{N_s} m_s^{(k)}\,\sddot{\delta}_s^{(k)} \notag\\
+  &\qquad - \sum_{j=1}^{N_e} T_c^{(j)}\Big[\beta_y^{(j)} + \beta_{dy}^{(j)}
+      + \sum_{i=1}^{N_m}\sigma_{yG^{(j)}}^{(i)}\eta^{(i)}\Big]
+   - \sum_{j=1}^{N_e} m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)} .
+  \label{eq:eom-normal}
+\end{align}
+
+\paragraph{Rotational equation ($I_{yy}\sddot\theta=\Sigma\Delta M_y$):}
+\begin{align}
+  &I_{yy}\,\sddot{\theta} =
+    - \bar q A_3\Big[l_P\,C_{N\alpha}\left(\alpha-\alpha_w\right)
+      + \frac{C_{mq}}{\ssv{U}}\,\sdot{\theta}\Big]
+    - \sum_{j=1}^{N_e} T_c^{(j)}\,l_{G^{(j)}}\big(\beta_y^{(j)} + \beta_{dy}^{(j)}\big) \notag\\
+  &\qquad - \sum_{j=1}^{N_e} T_c^{(j)}\sum_{i=1}^{N_m}\big(l_{G^{(j)}}\sigma_{yG^{(j)}}^{(i)} - \psi_{zG^{(j)}}^{(i)}\big)\eta^{(i)}
+   + \sum_{k=1}^{N_s} m_s^{(k)}\Big[l_{xS^{(k)}}\,\sddot{\delta}_s^{(k)}
+      - \big(g\cos\ssv{\theta} + \ssv{\sdot{U}}\big)\delta_s^{(k)}\Big] \notag\\
+  &\qquad - \sum_{j=1}^{N_e}\Big[\big(I_{yyG^{(j)}} + m_{E^{(j)}}l_{E^{(j)}}l_{G^{(j)}}\big)\sddot{\beta}_y^{(j)}
+      + m_{E^{(j)}}l_{E^{(j)}}\big(g+\ssv{\sdot{U}}\big)\beta_y^{(j)}\Big] .
+  \label{eq:eom-rot}
+\end{align}
+
+\paragraph{Bending equation, per mode $i=1,\dots,N_m$:}
+\begin{align}
+  &\sddot{\eta}^{(i)} + 2\zeta^{(i)}\omega^{(i)}\sdot{\eta}^{(i)}
+    + \big[\omega^{(i)}\big]^{2}\eta^{(i)} =
+  - \sum_{j=1}^{N_e} T_c^{(j)}\psi_{zG^{(j)}}^{(i)}\Big[\beta_y^{(j)} + \beta_{dy}^{(j)}
+      + \sum_{l=1}^{N_m}\sigma_{yG^{(j)}}^{(l)}\eta^{(l)}\Big] \notag\\
+  &\qquad - \sum_{k=1}^{N_s} m_s^{(k)}\Big[\psi_{zT^{(k)}}^{(i)}\sddot{\delta}_s^{(k)}
+      + \sigma_{yT^{(k)}}^{(i)}\big(g\cos\ssv{\theta} + \ssv{\sdot{U}}\big)\delta_s^{(k)}\Big] \notag\\
+  &\qquad - \sum_{j=1}^{N_e}\Big[\big(m_{E^{(j)}}l_{E^{(j)}}\psi_{zG^{(j)}}^{(i)}
+      + I_{yyG^{(j)}}\sigma_{yG^{(j)}}^{(i)}\big)\sddot{\beta}_y^{(j)}
+      + m_{E^{(j)}}l_{E^{(j)}}\big(g+\ssv{\sdot{U}}\big)\sigma_{yG^{(j)}}^{(i)}\beta_y^{(j)}\Big] .
+  \label{eq:eom-bend}
+\end{align}
+
+\paragraph{Slosh equation, per tank $k=1,\dots,N_s$:}
+\begin{equation}
+  \sddot{\delta}_s^{(k)} + 2\zeta_s^{(k)}\omega_s^{(k)}\sdot{\delta}_s^{(k)}
+    + \big[\omega_s^{(k)}\big]^{2}\delta_s^{(k)} =
+  - \big(\sdot{w}-\ssv{U}\sdot{\theta}\big)
+  + l_{xS^{(k)}}\,\sddot{\theta}
+  - g\cos\ssv{\theta}\;\theta
+  - \sum_{i=1}^{N_m}\psi_{zT^{(k)}}^{(i)}\sddot{\eta}^{(i)} .
+  \label{eq:eom-slosh}
+\end{equation}
+
+\paragraph{Nozzle equation (prescribed motion), per engine $j=1,\dots,N_e$:}
+\begin{equation}
+  \sddot{\beta}_y^{(j)} + 2\zeta_a\omega_a\sdot{\beta}_y^{(j)} + \omega_a^{2}\beta_y^{(j)}
+  = \omega_a^{2}\beta_{yc}^{(j)} .
+  \label{eq:eom-nozzle}
+\end{equation}
+
+\subsection{Reduction to a Flight Point}
+\label{subsec:flightpoint}
+
+As described previously, the derived equations of motion represent the dynamics of a vehicle contained in the navigation pitch plane, which is considered .
+
+
+\subsubsection{Gravity Turn}
+\label{subsubsec:gravityturn}
+
+Due to the nature of the launch vehicle ascent, for the present case, additional simplifications can be made. To start off, the reference trajectory is considered to follow a gravity turn. This type of trajectory is characterised by having a pitch rate reference law so that the gravitational force component in the transverse direction of the vehicle is annulated. Following from Eq.~\eqref{eq:gr-steady}, a centripetal acceleration can be defined such that this force is compensated as
+\begin{align}
+    m_T \cdot U \cdot Q &= m_T g \sin{\left( \ssv{\theta} + \theta\right)} \notag \\
+    Q &= \frac{g}{U} \sin{\left( \ssv{\theta} + \theta\right)}.
+\end{align}
+Now, to be able to make use of this assumption, it should be translated into a perturbation linearisation. This is obtained straightforward as
+\begin{align}
+    \ssv{Q} + \sdot{\theta} - \ssv{Q} &= \frac{g}{\ssv{U} + u} \sin{\left( \ssv{\theta} + \theta\right)} - \frac{g}{\ssv{U}} \sin{\left( \ssv{\theta}\right)} \notag \\
+    \sdot{\theta} &= \frac{g}{\ssv{U} + u} \left[ \sin{\ssv{\theta}} \cos{\theta} + \cos{\ssv{\theta}} \sin{\theta} \right] - \frac{g}{\ssv{U}} \sin{\left( \ssv{\theta}\right)} \notag \\
+    \sdot{\theta} &= \frac{g}{\ssv{U}} \left[ \sin{\ssv{\theta}} + \cos{\ssv{\theta}}\theta \right] - \frac{g}{\ssv{U}} \sin{\left( \ssv{\theta}\right)} \notag \\
+    \sdot{\theta} &= \frac{g}{\ssv{U}}  \theta\cos{\ssv{\theta}},
+    \label{eq:gravityturn}
+\end{align}
+where $\theta$ has been considered small and $U\approx\ssv{U}$. By analysing the equations exposed in Section \ref{subsec:coupledeom}, this simplification allows to remove the centripetal term of the acceleration, with the gravitational effects.
+
+Additionally, this simplification, allows to remove the dependency of the vehicle's roll orientation on the vehicle dynamics. The gravity is the only derived force, which depends on the vehicle's orientation with respect to the inertial space. This causes that if this effect is accounted for in the equations, for each roll orientation a different controller should be obtained
+
+% TODO EXPLAIN STRATEGIES FOLLOWED IN THE LITERATURE ABOUT THE GRAVITY
+
+\subsubsection{Effective Acceleration}
+\label{subsubsec:effacc}
+
+When deriving the equations of motion, the acceleration considered affecting the propellant and engine bodies has been the inertial acceleration. This obligated to include all the external forces acting on the bodies when computing the equations, i.e. the gravity. A typical approach is to assume the gravity is not affecting the bodies, and instead use the non-gravitational acceleration.
+
+From the obtained equations of motion, this assumption is recovered by deriving the axial force equation of the  trimmed condition, which follows as
+\begin{align}
+    m_T \sdot{\ssv U} &= -m_T g \cos{\ssv\theta} + T - D \notag \\
+    \Bar{g} &= \sdot{\ssv U} + g \cos{\ssv\theta}  = \frac{\left( T - \ssv{D} \right)}{m_T},
+    \label{eq:effacc}
+\end{align}
+where $\ssv{D}$ represents the drag force in the trimmed condition.
+
+Introducing this definition, allows the reduction of required parameters of the model and ease the computation of the term.
+
+\subsubsection{Trajectory Frame Transformation}
+\label{subsubsec:trajframe}
+
+To simplify the resulting set of equations and to align the model with the literature, a trajectory frame $T$ is introduced.
+
+The frame $T$ is non-rotating: its orientation is fixed in the inertial frame $I$, with $\ihat{T}$ tangent to the ascent trajectory, while its origin $\origin{T}$ translates axially with the vehicle. The nominal ascent trajectory is fixed in $I$ and is collinear with the local vertical at the launch site at lift-off. A sketch of the trajectory frame at several flight points is exposed in Figure~\ref{fig:trajectoryframe}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/trajectory/M5trajectoryframe.png}
+    \caption{Trajectory frame definitions at different flight points.}
+    \label{fig:trajectoryframe}
+\end{figure}
+
+With the previous in consideration, the launcher's short-period dynamics problem is now redefined as perturbations of the vehicle with respect to the respective flight point trajectory frame, which relates as if the trimmed condition is selected at a specific reference trajectory point.
+
+This redefinition of the selected frame, allows several advantages. To start off, the direct comparison between the obtained results of the derived model with respect to the literature examples. Which reduced significantly the validation effort. Moreover, it allows to use directly the results obtained in terms of drift for example or of pitch angle error with respect to the trajectory.
+
+Following the sketch of Figure~\ref{fig:trajectoryframeValues}, the trajectory generalised coordinates can be defined as
+\begin{equation}
+     \theta_T = - \theta,
+     \label{eq:thetaT}
+\end{equation}
+as the angle increases for a negative $\jhat{B}$ rotation.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/trajectory/M5trajectoryframeValues.png}
+    \caption{Trajectory frame and vehicle body frame with the generalised coordinates relating them.}
+    \label{fig:trajectoryframeValues}
+\end{figure}
+
+Additionally, since the $\khat{T}$ direction is now rotated, the forces of $\ihat{B}$ need to be projected and added to the $\khat{B}$ equations. Leveraging the results obtained from the previous section and assuming $\theta_T$ a small angle, the following is obtained
+\begin{equation}
+    \sdot{w}_T =  \sdot{w}+\theta_T \Bar{g}.
+    \label{eq:wT}
+\end{equation}
+
+Finally, since the trimmed conditions have been selected to be at the trajectory, the longitudinal velocity is parallel to $\ihat{T}$. Therefore, the rigid body angle of attack is defined as
+\begin{equation}
+    \alpha = \theta_T -\frac{\sdot{z}_T}{\ssv{U}},
+    \label{eq:alphaT}
+\end{equation}
+where $\ssv{U} \gg \sdot{z}_T$.
+
+% =====================================================================
+\subsection{Reduced Equations of Motion}
+\label{subsec:reducedeom}
+
+The reductions of Section~\ref{subsec:flightpoint} are now introduced into the coupled set of Section~\ref{subsec:coupledeom}, with all coefficients frozen at the selected flight point. 
+
+The reduced pitch-plane equations of motion at a flight point follow as
+\paragraph{Kinematics:}
+\begin{equation}
+  q = -\sdot{\theta}_T.
+  \label{eq:red-kin}
+\end{equation}
+
+\paragraph{Drift equation:}
+\begin{align}
+  &m_T\,\sddot{z}_T =
+    m_T\,\Bar{g}\;\theta_T
+    + \bar q A_3 C_{N\alpha}\Big(\theta_T - \frac{\sdot{z}_T}{\ssv{U}} - \frac{l_P}{\ssv{U}}\,\sdot{\theta}_T - \alpha_w\Big)
+    - \sum_{k=1}^{N_s} m_s^{(k)}\,\sddot{\delta}_s^{(k)} \notag\\
+  &\qquad - \sum_{j=1}^{N_e} T_c^{(j)}\Big[\beta_y^{(j)} + \beta_{dy}^{(j)}
+      + \sum_{i=1}^{N_m}\sigma_{yG^{(j)}}^{(i)}\eta^{(i)}\Big]
+   - \sum_{j=1}^{N_e} m_{E^{(j)}}\,l_{E^{(j)}}\,\sddot{\beta}_y^{(j)} .
+  \label{eq:red-normal}
+\end{align}
+
+\paragraph{Rotational equation:}
+\begin{align}
+  &I_{yy}\,\sddot{\theta}_T =
+    \bar q A_3\Big[l_P\,C_{N\alpha}\Big(\theta_T - \frac{\sdot{z}_T}{\ssv{U}} - \alpha_w\Big)
+      - \frac{C_{mq}}{\ssv{U}}\,\sdot{\theta}_T\Big]
+    + \sum_{j=1}^{N_e} T_c^{(j)}\,l_{G^{(j)}}\big(\beta_y^{(j)} + \beta_{dy}^{(j)}\big) \notag\\
+  &\qquad + \sum_{j=1}^{N_e} T_c^{(j)}\sum_{i=1}^{N_m}\big(l_{G^{(j)}}\sigma_{yG^{(j)}}^{(i)} - \psi_{zG^{(j)}}^{(i)}\big)\eta^{(i)}
+   - \sum_{k=1}^{N_s} m_s^{(k)}\Big[l_{xS^{(k)}}\,\sddot{\delta}_s^{(k)}
+      - \Bar{g}\,\delta_s^{(k)}\Big] \notag\\
+  &\qquad + \sum_{j=1}^{N_e}\Big[\big(I_{yyG^{(j)}} + m_{E^{(j)}}l_{E^{(j)}}l_{G^{(j)}}\big)\sddot{\beta}_y^{(j)}
+      + m_{E^{(j)}}l_{E^{(j)}}\,\Bar{g}\,\beta_y^{(j)}\Big] .
+  \label{eq:red-rot}
+\end{align}
+
+\paragraph{Bending equation, per mode $i=1,\dots,N_m$:}
+\begin{align}
+  &\sddot{\eta}^{(i)} + 2\zeta^{(i)}\omega^{(i)}\sdot{\eta}^{(i)}
+    + \big[\omega^{(i)}\big]^{2}\eta^{(i)} =
+  - \sum_{j=1}^{N_e} T_c^{(j)}\psi_{zG^{(j)}}^{(i)}\Big[\beta_y^{(j)} + \beta_{dy}^{(j)}
+      + \sum_{l=1}^{N_m}\sigma_{yG^{(j)}}^{(l)}\eta^{(l)}\Big] \notag\\
+  &\qquad - \sum_{k=1}^{N_s} m_s^{(k)}\Big[\psi_{zT^{(k)}}^{(i)}\sddot{\delta}_s^{(k)}
+      + \sigma_{yT^{(k)}}^{(i)}\,\Bar{g}\,\delta_s^{(k)}\Big] \notag\\
+  &\qquad - \sum_{j=1}^{N_e}\Big[\big(m_{E^{(j)}}l_{E^{(j)}}\psi_{zG^{(j)}}^{(i)}
+      + I_{yyG^{(j)}}\sigma_{yG^{(j)}}^{(i)}\big)\sddot{\beta}_y^{(j)}
+      + m_{E^{(j)}}l_{E^{(j)}}\,\Bar{g}\,\sigma_{yG^{(j)}}^{(i)}\beta_y^{(j)}\Big] .
+  \label{eq:red-bend}
+\end{align}
+
+\paragraph{Slosh equation, per tank $k=1,\dots,N_s$:}
+\begin{equation}
+  \sddot{\delta}_s^{(k)} + 2\zeta_s^{(k)}\omega_s^{(k)}\sdot{\delta}_s^{(k)}
+    + \big[\omega_s^{(k)}\big]^{2}\delta_s^{(k)} =
+  - \sddot{z}_T
+  + \Bar{g}\,\theta_T
+  - l_{xS^{(k)}}\,\sddot{\theta}_T
+  - \sum_{i=1}^{N_m}\psi_{zT^{(k)}}^{(i)}\sddot{\eta}^{(i)} .
+  \label{eq:red-slosh}
+\end{equation}
+
+\paragraph{Nozzle equation (prescribed motion), per engine $j=1,\dots,N_e$:}
+\begin{equation}
+  \sddot{\beta}_y^{(j)} + 2\zeta_a\omega_a\sdot{\beta}_y^{(j)} + \omega_a^{2}\beta_y^{(j)}
+  = \omega_a^{2}\beta_{yc}^{(j)} .
+  \label{eq:red-nozzle}
+\end{equation}
+
+The set of equations represents the launch vehicle dynamics along the flight and includes the couplings between all the relevant dynamics, except the aeroelastic and nozzle dynamics, which have been avoided to reduce complexity and, in the general case, may not be required for the controller design. It should be noted, these dynamics have been considered through the modelling procedure and may be added in future implementations.
+

@@ -1,113 +1,54 @@
-\section{Output Measurement Equations}
+\section{Output Models}
 \label{sec:output_measurements}
 
-The state-space model is completed by an output equation of the form
-\begin{equation}
-    \mathbf{y} = C\,\mathbf{x} + D\,\mathbf{u},
-    \label{eq:output_general}
-\end{equation}
-where $\mathbf{x}$ is the augmented state vector containing the rigid-body, flexible-body, and slosh states, and $\mathbf{u}$ is the input vector. The vehicle motion is described by rigid-body dynamics with small perturbations due to elastic motion, so each sensed quantity is formed as the superposition of the rigid-body (truth) value at the vehicle center of mass with the contribution of the flexible-body motion evaluated at the node where the sensor is located.
+In the previous section, the launcher vehicle dynamics were developed; however, whatever drives the dynamics is not directly what can be observed or what is needs to be monitored. With this in mind, the generation of a set of output models is required to be able to generate the feedback signals of the control synthesis framework. This section covers the derivation of the sensor measurements and the performance outputs.
 
-Each row of the output matrices $C$ and $D$ corresponds to a single sensor. The instrumentation suite is composed of $p$ attitude (angle) sensors, $q$ attitude-rate (angle-rate) sensors, and $r$ accelerometers, so that $C$ and $D$ have $p+q+r$ rows in total. Each row $C_m$ is a $1\times(3+2k+2n)$ vector and each row $D_m$ is a $1\times 2$ vector, where $k$ is the number of retained bending modes and $n$ is the number of retained slosh modes. The following subsections define the measurement equations for each of the three sensor types.
-
-\subsection{Angle Sensors}
+\subsection{Sensor Measurements}
 \label{subsec:angle_sensors}
 
-The sensed attitude angle of the $m^{\text{th}}$ angle sensor, $m = 1 \dots p$, is obtained by superimposing the rigid-body attitude angle $\theta$ with the local elastic slope contribution of every retained bending mode at the sensor location,
+As exposed at the start of the report, the sensor availability for the controller feedback is contained in the results obtained by an IMU placed at a location in the forward section of the launcher vehicle. A sketch of the sensor dynamics is exposed in Figure~\ref{fig:imuSketch}. 
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/output/M5ImuPert.png}
+    \caption{Representation of the IMU location with the relevant trajectory frame generalised coordinates.}
+    \label{fig:imuSketch}
+\end{figure}
+
+
+The sensed attitude angle at the $IMU$ station is obtained by superimposing the trajectory-based attitude angle $\theta_T$ with the local elastic slope contribution of every retained bending mode at the sensor location,
 \begin{equation}
-    \theta_{INS} = \theta_T +&\vartheta_{yINS},
+    \theta_{IMU} = \theta_T -&\vartheta_{yIMU} = \theta_T - \sum_{i=1}^{N_m}\sigma_{yIMU}^{(i)}\eta^{(i)} ,
     \label{eq:angle_sensor}
 \end{equation}
-where $\eta_i$ is the modal coordinate of the $i^{\text{th}}$ bending mode and $\psi'_{\theta m i}$ is the slope of the $i^{\text{th}}$ mode shape at the location of the $m^{\text{th}}$ angle sensor.
+where $\vartheta_{yIMU}$ adopts a negative sign due to the adopted convention of the trajectory-based pitch angle.
 
-Since Eq.~\eqref{eq:angle_sensor} involves no direct dependence on the slosh states, the corresponding row of $C$ has zero entries over the slosh partition of the state vector, and no sensor-input coupling is present. The $m^{\text{th}}$ row of $C$ associated with an angle sensor is therefore
+Analogously, the sensed attitude rate at the $IMU$ station is obtained by superimposing the attitude rate $\dot{\theta}_T$ superimposed with the local elastic slope rate contribution of every retained bending mode at the sensor location,
 \begin{equation}
-    C_{\theta m} = \begin{bmatrix} 1 & 0 & 0 & \psi'_{\theta m 1} & \psi'_{\theta m 2} & \cdots & \psi'_{\theta m k} & \mathbf{0}_{1\times k} & \mathbf{0}_{1\times 2n} \end{bmatrix},
-    \label{eq:C_angle}
-\end{equation}
-with the corresponding feedthrough row
-\begin{equation}
-    D_{\theta m} = \begin{bmatrix} 0 & 0 \end{bmatrix}.
-    \label{eq:D_angle}
-\end{equation}
-
-\subsection{Angle Rate Sensors}
-\label{subsec:rate_sensors}
-
-Analogously, the sensed attitude rate of the $m^{\text{th}}$ rate sensor, $m = 1 \dots q$, is formed from the rigid-body attitude rate $\dot{\theta}$ superimposed with the local elastic slope rate contribution of every retained bending mode at the sensor location,
-\begin{equation}
-    \dot\theta_{INS} = \dot\theta_T +&\dot\vartheta_{yINS}
+    \dot\theta_{IMU} = \dot\theta_T -&\dot\vartheta_{yIMU} = \dot\theta_T -\sum_{i=1}^{N_m}\sigma_{yIMU}^{(i)}\sdot{\eta}^{(i)}.
     \label{eq:rate_sensor}
 \end{equation}
-where $\dot{\eta}_i$ is the modal velocity of the $i^{\text{th}}$ bending mode.
 
-As with the angle sensors, Eq.~\eqref{eq:rate_sensor} has no slosh-state dependence, so the $m^{\text{th}}$ row of $C$ for a rate sensor is
-\begin{equation}
-    C_{\dot{\theta} m} = \begin{bmatrix} 0 & 1 & 0 & \mathbf{0}_{1\times k} & \psi'_{\theta m 1} & \psi'_{\theta m 2} & \cdots & \psi'_{\theta m k} & \mathbf{0}_{1\times 2n} \end{bmatrix},
-    \label{eq:C_rate}
-\end{equation}
-with the corresponding feedthrough row
-\begin{equation}
-    D_{\dot{\theta} m} = \begin{bmatrix} 0 & 0 \end{bmatrix}.
-    \label{eq:D_rate}
-\end{equation}
+Equations~\eqref{eq:angle_sensor} and~\eqref{eq:rate_sensor} describe the physical dynamics associated with the avionics component readings. However, the measurements obtained through this sensor are not directly obtained in continuous time. As a digital component, it provides data at a sampling frequency and may typically include filters, such as anti-aliasing filters, both of which introduce additional dynamics into the loop. In the present work, the IMU is considered to provide a sufficiently high bandwidth for its dynamics to be neglected. Nevertheless, it should be noted that noise inputs are considered in the control loop before they are fed back into the controller.
 
-Note that, for both the angle and rate sensors, the first through $(p+q)^{\text{th}}$ rows of the output matrices carry no slosh-state influence and a null feedthrough, consistent with Eqs.~\eqref{eq:D_angle} and \eqref{eq:D_rate}.
+%% HOW IS NOISE SHAPED
 
-\subsection{Acceleration Sensors}
+
+\subsection{Performance Outputs}
 \label{subsec:accel_sensors}
 
-The construction of the $m^{\text{th}}$ accelerometer output, $\hat{\ddot{y}}_m$, is more involved, since the measured lateral acceleration in the body frame results from the combination of several contributions:
-\begin{enumerate}
-    \item the rigid-body (truth) translational acceleration expressed in the trajectory frame;
-    \item the translational acceleration due to elastic deformation of the node at which the accelerometer is located;
-    \item the transformation of the trajectory-frame acceleration into the body-frame acceleration;
-    \item the translational acceleration induced by the body angular acceleration measured at the accelerometer station; and
-    \item the measurement error caused by dynamic misalignment of the sensor with respect to the thrust axis due to elastic rotation of the accelerometer node.
-\end{enumerate}
+Performance outputs are considered the set of outputs that require monitoring by the control loop and which generally have an associated specific performance requirement. In the present case, the two performance outputs are the $Q \alpha$ and the drift rate channel, as both have to satisfy specific requirements. 
 
-Combining these contributions, the rigid-body measured lateral acceleration of the body frame at the $m^{\text{th}}$ accelerometer location is
+% INCLUDE THE SECTION IN WHICH THE REQUIREMENTS ARE EXPOSED
+
+The linearised, with respect to a reference trajectory, $Q\alpha$ is derived directly, as
 \begin{equation}
-    \ddot{z}_{INS} = \ddot{z}_T +  \ddot\xi_{zINS} - \bar{g}\left(\theta_T +  \vartheta_{yINS} \right) + l_{INS}\,\ddot{\theta}_T, \qquad m = 1 \dots r,
-    \label{eq:accel_sensor}
+    Q\alpha = \Bar{q} \alpha_T = \Bar{q} \left( \theta_T - \frac{\sdot{z}_T}{\ssv{U}} - \frac{l_P}{\ssv{U}}\,\sdot{\theta}_T - \alpha_w \right).
 \end{equation}
-where $\ddot{z}$ is the trajectory-normal perturbation acceleration of the mass center, $\ddot{\eta}_i$ is the modal acceleration of the $i^{\text{th}}$ bending mode, $\psi_{y m i}$ and $\psi'_{y m i}$ are, respectively, the mode shape and mode shape slope of the $i^{\text{th}}$ bending mode at the $m^{\text{th}}$ accelerometer location, $\bar{g}$ is the (trajectory-relative) gravitational acceleration term, and $l_{y m}$ is the distance from the mass center to the $m^{\text{th}}$ accelerometer station.
+It should be noted that the total $Q\alpha$ would need to also consider the trimmed value. For the present case, since the trimmed velocity has been considered as tangential to the $\ihat{T}$ direction $\ssv{Q\alpha} = 0$.
 
-location is
+The drift rate is defined as the velocity of the vehicle normal to the reference trajectory. Within the linearised trajectory-frame formulation, it is obtained by integrating the lateral acceleration given by the translational equation of motion,
 \begin{equation}
-    \dot{z}_{INS}
-=
-\dot{z}_T
-+
-(x_{INS}-x_{CM})\dot{\theta}_T
-+
-\sum_{i=1}^{k} \dot{q}_i \Psi_i(x_{IMU})
-\end{equation}
-
-
-
-Because Eq.~\eqref{eq:accel_sensor} depends on the modal accelerations $\ddot{\eta}_i$ and on the rigid-body angular acceleration $\ddot{\theta}$, which are not themselves state variables, the corresponding row of $C$ cannot be read off by inspection as in the angle and rate cases. Instead, it must be constructed from the numerical entries of the matrices in the implicit augmented-system formulation
-\begin{equation}
-    E\,\dot{\mathbf{x}} = A\,\mathbf{x} + B\,\mathbf{u},
-    \label{eq:implicit_form}
-\end{equation}
-after the explicit form
-\begin{equation}
-    \dot{\mathbf{x}} = \tilde{A}\,\mathbf{x} + \tilde{B}\,\mathbf{u}, \qquad \tilde{A} = E^{-1}A, \quad \tilde{B} = E^{-1}B,
-    \label{eq:explicit_form}
-\end{equation}
-has been obtained by inversion of $E$.
-
-The $m^{\text{th}}$ row of $C$ corresponding to the output of the $m^{\text{th}}$ accelerometer is then given by
-\begin{equation}
-    \begin{aligned}
-    C_{\ddot{y} m} = {}& \tilde{A}_{[3,\,1:N]} + l_{y m}\,\tilde{A}_{[2,\,1:N]} + \begin{bmatrix} \psi_{y m 1} & \psi_{y m 2} & \cdots & \psi_{y m k} \end{bmatrix} \tilde{A}_{[(3+k+1):(3+2k),\,1:N]} \\
-    & - \bar{g}\begin{bmatrix} 1 & 0 & 0 & \psi'_{y m 1} & \psi'_{y m 2} & \cdots & \psi'_{y m k} & \mathbf{0}_{1 \times 2n+k} \end{bmatrix},
-    \end{aligned}
-    \label{eq:C_accel}
-\end{equation}
-where $N = 3+2n+2k$ is the order of the system, and subscripted matrix indexing selects the indicated rows and columns of $\tilde{A}$. The corresponding $m^{\text{th}}$ row of $D$ is
-\begin{equation}
-    D_{\ddot{y} m} = \tilde{B}_{[3,\,1:2]} + l_{y m}\,\tilde{B}_{[2,\,1:2]} + \begin{bmatrix} \psi_{y m 1} & \psi_{y m 2} & \cdots & \psi_{y m k} \end{bmatrix} \tilde{B}_{[(3+k+1):(3+2k),\,1:2]}.
-    \label{eq:D_accel}
+    \sdot{z}_{\mathrm{drift}} = \sdot{z}_T =  \frac{1}{s} \sddot{z}_T.
+    \label{eq:drift_rate_output}
 \end{equation}
